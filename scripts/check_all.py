@@ -46,7 +46,9 @@ def main() -> int:
         ('contrast', [sys.executable, 'scripts/check_contrast.py']),
         ('Gemini theme contrast', [sys.executable, 'scripts/check_gemini_contrast.py']),
         ('Gemini reference audit', [sys.executable, 'scripts/audit_reference.py']),
-        ('pilot freeze dry-run', [sys.executable, 'scripts/freeze_pilot.py', '--dry-run']),
+        ('README links', [sys.executable, 'scripts/check_readme_links.py']),
+        ('teacher packet', [sys.executable, 'scripts/build_teacher_packet.py', '--check']),
+        ('pilot freeze dry-run',[sys.executable, 'scripts/freeze_pilot.py', '--dry-run']),
         ('Python tests', [sys.executable, '-m', 'unittest', 'discover', '-s', 'tests']),
     ]
     for path in app_javascript_files():
@@ -76,10 +78,14 @@ def main() -> int:
                 ('Firefox offline', 'offline'))):
                 jobs.append((label, browser_job(scenario, 8091 + offset)))
         rows=[]; failures=[]
+        # Windows (task 65): children default to cp1251 pipes and crash on «−», «✓», «→».
+        # Force UTF-8 both ways so every gate behaves as on Linux.
+        child_env={**os.environ, 'PYTHONUTF8': '1', 'PYTHONIOENCODING': 'utf-8'}
+        run_kw=dict(cwd=ROOT, text=True, encoding='utf-8', errors='replace', env=child_env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
         for label, command in jobs:
             started=time.monotonic()
             try:
-                proc=subprocess.run(command, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+                proc=subprocess.run(command, **run_kw)
                 ok=proc.returncode == 0; output=proc.stdout
                 # Firefox startup/navigation is occasionally delayed on a
                 # busy desktop. Retry only the browser scenario, on a fresh
@@ -88,7 +94,7 @@ def main() -> int:
                     for retry in (1, 2):
                         retry_command=list(command)
                         retry_command[-1]=str(int(retry_command[-1])+20*retry)
-                        proc=subprocess.run(retry_command, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
+                        proc=subprocess.run(retry_command, **run_kw)
                         ok=proc.returncode == 0; output=proc.stdout
                         if ok: break
             except subprocess.TimeoutExpired as exc:
@@ -96,6 +102,7 @@ def main() -> int:
             status = 'SKIP' if ok and label == 'HMT baseline' and output.startswith('SKIP:') else ('OK' if ok else 'FAIL')
             rows.append((label, status, f'{time.monotonic()-started:.1f}s'))
             if not ok: failures.append((label, output.splitlines()[-15:]))
+    if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
     print('| Перевірка | Результат | Час |\n|---|---:|---:|')
     for label, status, elapsed in rows: print(f'| {label} | {status} | {elapsed} |')
     for label, tail in failures:

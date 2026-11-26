@@ -649,3 +649,22 @@ body[data-palette="axon"] input[type="date"],body[data-palette="axon"] input[typ
 .sus-scale small{font-size:.72rem;line-height:1.2;color:var(--muted,inherit)}
 .sus-scale label:has(input:checked){outline:2px solid var(--accent);outline-offset:-2px}
 @media (max-width:520px){.sus-scale small{display:none}}
+/* SUS dialog (live check 25.11.2026, 375 px): it had no own styles, so the default white border showed,
+   the submit row was clipped below the viewport and two nested scroll areas competed. Header and
+   actions stay put; only the statements scroll. Legends float so long wrapped text does not cross the border. */
+dialog#pilot-sus{width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:22px;color:var(--text);background:var(--surface);box-shadow:0 24px 90px #0008;overflow:hidden}
+dialog#pilot-sus::backdrop{background:#080a12cc;backdrop-filter:blur(5px)}
+#pilot-sus .sus-dialog{display:flex;flex-direction:column;gap:12px;max-height:calc(100dvh - 26px);max-width:none}
+#pilot-sus #pilot-sus-items{flex:1 1 auto;min-height:0;max-height:none}
+#pilot-sus #pilot-sus-error:empty{display:none}
+.sus-item legend{float:left;width:100%;padding:0;margin:0 0 4px}
+.sus-item .sus-scale{clear:both}
+.sus-scale label{min-width:44px;min-height:44px;justify-content:center}
+@media (max-width:520px){#pilot-sus .sus-dialog{padding:16px}.sus-item{padding:8px 10px}.sus-scale{gap:4px}}
+/* Boot watchdog notice from prefetch.js (a module failed to download on first visit). */
+.boot-error{position:fixed;z-index:200;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--text);box-shadow:0 16px 60px #0008}
+.boot-error p{margin:0;line-height:1.5}
+.boot-error button{justify-self:start;min-height:44px}
+/* Lesson illustration stored as an SVG file (course.js courseAssetUrl, task 65): same box as inline figures. */
+.course-svg img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;margin:0 auto;padding:8px;border-radius:12px;background:#fff}
+/* Light plate: file SVGs draw black on transparent and cannot follow the theme colour inside <img>. */

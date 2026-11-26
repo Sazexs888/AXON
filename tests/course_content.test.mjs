@@ -43,3 +43,32 @@ test('normalizeLesson maps both lesson schemas to what the reader renders', asyn
   assert.deepEqual(lesson.worked_examples[1], {title: 'T', steps: ['a'], answer: 'b', check: ''});
   assert.deepEqual(lesson.common_traps, [{trap: 'Пастка', fix: ''}, {trap: 'P', fix: 'F'}]);
 });
+
+// Task 65: 70 lessons store their picture as a file (visualization.asset) and it was never shown.
+test('course asset illustrations resolve inside the app and reject anything else', async () => {
+  const {courseAssetUrl} = await import('../app/course.js');
+  const base = 'https://sazexs888.github.io/AXON/app/course.js';
+  assert.equal(courseAssetUrl('/data/course/math/visuals/math.equations.03.svg', base), 'https://sazexs888.github.io/AXON/data/course/math/visuals/math.equations.03.svg');
+  for (const bad of ['', 'https://evil.example/x.svg', '/data/course/math/visuals/../../../app/app.js', '/data/course/math/x.svg', 'javascript:alert(1)', '/data/course/math/visuals/x.svg" onerror="x']) {
+    assert.equal(courseAssetUrl(bad, base), '', bad);
+  }
+});
+
+test('every lesson picture file referenced by a lesson exists and is accepted', async () => {
+  const {courseAssetUrl} = await import('../app/course.js');
+  const {readFileSync, existsSync, readdirSync} = await import('node:fs');
+  const root = new URL('../', import.meta.url);
+  let assets = 0;
+  for (const subject of ['math', 'ukrainian', 'history', 'english']) {
+    for (const name of readdirSync(new URL(`data/course/${subject}/`, root)).filter(n => n.endsWith('.json') && n !== 'syllabus.json')) {
+      const lesson = JSON.parse(readFileSync(new URL(`data/course/${subject}/${name}`, root), 'utf8'));
+      const asset = lesson?.visualization?.asset;
+      if (!asset || lesson.visualization.kind) continue;
+      assets += 1;
+      assert.ok(courseAssetUrl(asset), `${lesson.id}: asset path rejected: ${asset}`);
+      assert.ok(existsSync(new URL(asset.replace(/^\//, ''), root)), `${lesson.id}: missing file ${asset}`);
+      assert.ok(String(lesson.visualization.alt || '').trim(), `${lesson.id}: picture needs alt text`);
+    }
+  }
+  assert.ok(assets >= 70, `expected ≥70 file illustrations, got ${assets}`);
+});

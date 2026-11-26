@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createPilotCloud, cloudConfigured} from '../app/pilot_cloud.js';
+import {createPilotCloud, cloudConfigured, describeCloudStatus} from '../app/pilot_cloud.js';
 import {susScore, SUS_ITEMS} from '../app/pilot_sus.js';
 import {PILOT_CLOUD} from '../app/pilot_config.js';
 
@@ -74,4 +74,53 @@ test('shipped Supabase key is the public anon role, never service_role', () => {
   const [, body] = PILOT_CLOUD.anonKey.split('.');
   const role = body ? JSON.parse(Buffer.from(body, 'base64url').toString('utf8')).role : null;
   assert.ok(PILOT_CLOUD.anonKey.startsWith('sb_publishable_') || role === 'anon', `unexpected key role: ${role}`);
+});
+
+// Live check 25.11.2026: 20 answers + 1 session row showed «20 відповідей … надіслано (21)».
+test('status counts uploaded answers separately from service rows', async () => {
+  const storage = memoryStorage();
+  const cloud = createPilotCloud({config, storage, fetchImpl: async () => ok(201)});
+  cloud.enqueue('pilot_sessions', {id: 's-P29', participant_code: 'P29', payload: {}});
+  for (let i = 0; i < 20; i++) cloud.enqueue('pilot_attempts', {id: `a${i}`, participant_code: 'P29', payload: {}});
+  cloud.enqueue('pilot_events', {id: 'e1', participant_code: 'P29', payload: {}});
+  assert.equal(cloud.status().pendingAttempts, 20);
+  await cloud.flush();
+  const s = cloud.status();
+  assert.equal(s.synced, 22); assert.equal(s.syncedAttempts, 20); assert.equal(s.pending, 0);
+  assert.equal(describeCloudStatus(s), 'Надіслано в базу дослідження: 20 відповідей, черга порожня.');
+});
+
+test('partial failure still records rows already stored, per table', async () => {
+  const storage = memoryStorage();
+  const fetchImpl = async url => ok(url.endsWith('pilot_events') ? 503 : 201);
+  const cloud = createPilotCloud({config, storage, fetchImpl});
+  cloud.enqueue('pilot_attempts', {id: 'a1', participant_code: 'P29', payload: {}});
+  cloud.enqueue('pilot_events', {id: 'e1', participant_code: 'P29', payload: {}});
+  const r = await cloud.flush();
+  assert.equal(r.error, 503);
+  const s = cloud.status();
+  assert.equal(s.syncedAttempts, 1); assert.equal(s.pending, 1); assert.equal(s.pendingAttempts, 0);
+  assert.equal(describeCloudStatus(s), 'Надіслано в базу дослідження: 1 відповідь; чекають надсилання: 1 запис (надішлються, щойно буде інтернет).');
+});
+
+test('cloud status copy: off, legacy meta without per-table counts, plural forms', () => {
+  assert.equal(describeCloudStatus({enabled: false}), 'Дані зберігаються лише на цьому пристрої.');
+  assert.match(describeCloudStatus({enabled: true, synced: 21, syncedAttempts: null, pending: 0}), /21 відповідь,/);
+  assert.match(describeCloudStatus({enabled: true, synced: 3, syncedAttempts: 3, pending: 2}), /3 відповіді; чекають надсилання: 2 записи/);
+});
+
+// Task 65 stage 6: the consent dialog and docs/PRIVACY.md must list the same uploaded data.
+test('consent dialog and PRIVACY.md name the same uploaded data and the same reader', async () => {
+  const {readFileSync} = await import('node:fs');
+  const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
+  const consent = html.slice(html.indexOf('id="pilot-consent"'), html.indexOf('</dialog>', html.indexOf('id="pilot-consent"')));
+  const privacy = readFileSync(new URL('../docs/PRIVACY.md', import.meta.url), 'utf8');
+  const pilotPrivacy = privacy.slice(privacy.indexOf('## Виняток: дослідницький пілот'), privacy.indexOf('\n## ', privacy.indexOf('## Виняток: дослідницький пілот') + 5));
+  for (const phrase of ['тема й навички', 'завдання', 'відповідь', 'правильність', 'час', 'режим', 'рекомендац', 'анкет', 'час згоди', 'версії застосунку й контенту', 'варіант алгоритму']) {
+    assert.ok(consent.includes(phrase), `consent lacks «${phrase}»`);
+    assert.ok(pilotPrivacy.includes(phrase), `PRIVACY.md pilot section lacks «${phrase}»`);
+  }
+  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  assert.match(app, /Читати їх може лише дослідник/);
+  assert.match(pilotPrivacy, /читати їх може тільки дослідник/);
 });

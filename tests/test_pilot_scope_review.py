@@ -15,14 +15,14 @@ from scripts.import_pilot_review import apply_review
 class MathPilotScopeTests(unittest.TestCase):
     def test_freeze_preview_counts_only_38_math_review_blockers(self):
         result = subprocess.run([sys.executable, 'scripts/freeze_pilot.py', '--dry-run'], cwd=ROOT,
-                                capture_output=True, text=True, check=True)
+                                capture_output=True, text=True, encoding="utf-8", check=True)
         self.assertIn('Пілотний обсяг: математика; уроків: 11; шаблонів: 26; граф навичок: 1', result.stdout)
         self.assertIn('неперевірених блокерів: 38', result.stdout)
         self.assertFalse((ROOT / 'data/pilot/freeze_manifest.json').exists())
 
     def test_review_packet_has_11_lessons_and_one_graph_decision_row(self):
         subprocess.run([sys.executable, 'scripts/build_math_pilot_review.py'], cwd=ROOT,
-                       capture_output=True, text=True, check=True)
+                       capture_output=True, text=True, encoding="utf-8", check=True)
         csv_path = ROOT / 'docs/pilot/math_lessons_graph_review.csv'
         with csv_path.open(encoding='utf-8', newline='') as stream:
             rows = list(csv.DictReader(stream))

@@ -390,7 +390,7 @@ def write_svg(path: Path, title: str, labels: list[str], series: list[tuple[str,
         parts.append(f'<text x="{lx+28}" y="{ly}" font-family="sans-serif" font-size="11">{name}</text>')
     parts.append(f'<text transform="translate(18 {top+plot_h/2}) rotate(-90)" text-anchor="middle" font-family="sans-serif" font-size="12">{ylabel}</text>')
     parts.append('</svg>')
-    path.write_text('\n'.join(parts) + '\n', encoding='utf-8')
+    path.write_text('\n'.join(parts) + '\n', encoding='utf-8', newline='\n')
 
 
 def auc(labels: list[int], scores: list[float]) -> float | None:
@@ -697,7 +697,8 @@ def run(config_path: Path, out_dir: Path) -> dict:
               "diagnostic_results": results, "learning_results": learning_results,
               "limitation": "Синтетична генеративна модель навмисно спрощена; метрики описують лише поведінку за наведеними припущеннями й не є результатами учнів або оцінкою причинного ефекту."}
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "results.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # newline="\n": protocol outputs must be byte-identical on Windows and Linux (task 65: CRLF broke the SHA test).
+    (out_dir / "results.json").write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
     rows = [f"# {BANNER}", "", "Це симуляція, а не дані учнів і не результат пілоту.", "", f"Версія контенту: `{content['content_version']}`; навичок: {len(skills)}; діагностичних питань: {len(questions)}; калібрований `p_init`: {population_prior:.4f}.", "Метрики root gaps рахуються лише для кореневих навичок; any-gap метрики — для всіх неосвоєних навичок.", "", "| Сценарій | Стратегія | Точність, 8 (95% CI) | Точність, 15 (95% CI) | Root P@3, 8 | Root P@3, 15 | Root R@3, 8 | Root R@3, 15 | Any-gap P@3, 8 | Any-gap P@3, 15 | Any-gap R@3, 8 | Any-gap R@3, 15 |", "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for result in results:
         rows.append(f"| {result['condition']} | {result['strategy']} | {metric_with_ci(result, 'classification_accuracy_after_8')} | {metric_with_ci(result, 'classification_accuracy_after_15')} | {metric_with_ci(result, 'precision_at_3_after_8')} | {metric_with_ci(result, 'precision_at_3_after_15')} | {metric_with_ci(result, 'recall_at_3_after_8')} | {metric_with_ci(result, 'recall_at_3_after_15')} | {metric_with_ci(result, 'any_gap_precision_at_3_after_8')} | {metric_with_ci(result, 'any_gap_precision_at_3_after_15')} | {metric_with_ci(result, 'any_gap_recall_at_3_after_8')} | {metric_with_ci(result, 'any_gap_recall_at_3_after_15')} |")
@@ -718,7 +719,7 @@ def run(config_path: Path, out_dir: Path) -> dict:
              "Кореневі пробіли генеруються серед навичок без передумов, а звичайний information_gain обчислює ентропію за незалежними апостеріорними ймовірностями, хоча приховані стани формуються по DAG. Graph-варіант передає posterior за графом після відповіді, але його ціль вибору питання лишається наближенням. Одна відповідь також оновлює всі навички Q-рядка спільною міткою. Тому IG не гарантує оптимум для root top-3; результати зіставляються з random та oracle без підгонки.",
              "Oracle навмисно знає множину кореневих пробілів і є верхньою межею лише для root пошуку, а не реалістичним методом. Перший звіт етапу 14 не слід інтерпретувати як висновок про перевагу random або шкоду графа: там `p_init` не відповідав популяції та graph adjustment накопичувався in-place.",
              "", "## Обмеження імітації", "", output["limitation"], "", "Непотрапляння в top-3 за ліміт відповідей записується як ліміт + 1, а не вилучається. Довірчі інтервали — bootstrap за seed, а не за окремими учнями. BKT окремо перевірено на matched single-skill процесі; багатонавичковий адаптивний Q-рядок додатково порівнюється з base-rate."]
-    (out_dir / "report.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
+    (out_dir / "report.md").write_text("\n".join(rows) + "\n", encoding="utf-8", newline="\n")
     chart_dir = out_dir / "figures"
     chart_dir.mkdir(exist_ok=True)
     baseline_diag = [row for row in results if row["condition"] == "baseline"]
@@ -737,7 +738,7 @@ def run(config_path: Path, out_dir: Path) -> dict:
               [str(point) for point in checkpoints], mastery_series, 1, "частка освоєних кореневих прогалин")
     write_svg(chart_dir / "classification_accuracy.svg", "Точність класифікації навичок",
               strategy_names, [("Точність класифікації, 8 відповідей", [by_strategy[name]["classification_accuracy_after_8"] for name in strategy_names]), ("Точність класифікації, 15 відповідей", [by_strategy[name]["classification_accuracy_after_15"] for name in strategy_names])], 1, "частка правильно класифікованих навичок")
-    with (out_dir / "figures.md").open("w", encoding="utf-8") as stream:
+    with (out_dir / "figures.md").open("w", encoding="utf-8", newline="\n") as stream:
         stream.write(f"# {BANNER}\n\n")
         for figure in ("answers_to_root_detection.svg", "precision_by_graph_error.svg", "mastery_by_practice_count.svg", "classification_accuracy.svg"):
             stream.write(f"![{figure}](figures/{figure})\n\n")

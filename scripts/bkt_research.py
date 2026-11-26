@@ -125,7 +125,7 @@ def _svg_recovery(data: dict, path: Path) -> None:
               f'<text x="640" y="{legend_y+40}" font-size="13">5 наборів істинних параметрів,</text>',
               f'<text x="640" y="{legend_y+58}" font-size="13">20 seed у кожній клітинці</text>',
               '</svg>']
-    path.write_text("\n".join(parts) + "\n", encoding="utf-8")
+    path.write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
 
 
 def _svg_calibration(comparison: dict, path: Path) -> None:
@@ -168,7 +168,7 @@ def _svg_calibration(comparison: dict, path: Path) -> None:
               f'<text x="580" y="{ly+40}" font-size="13">Точка — бін прогнозів шириною 0,1;</text>',
               f'<text x="580" y="{ly+58}" font-size="13">ближче до діагоналі — краще.</text>',
               '</svg>']
-    path.write_text("\n".join(parts) + "\n", encoding="utf-8")
+    path.write_text("\n".join(parts) + "\n", encoding="utf-8", newline="\n")
 
 
 def write_results(recovery: dict, out_dir: Path, seed: int) -> dict:
@@ -176,7 +176,8 @@ def write_results(recovery: dict, out_dir: Path, seed: int) -> dict:
     payload = {"recovery": recovery, "synthetic_comparison": comparison,
                "sha256_input": "generated_by_fit_bkt", "seed": seed}
     out = out_dir / "results.json"
-    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    # newline="\n": on Windows the default would write CRLF and change the SHA-256 of the same results (task 65).
+    out.write_text(json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
     digest = hashlib.sha256(out.read_bytes()).hexdigest()
     _svg_recovery(recovery, out_dir / "recovery_vs_volume.svg")
     _svg_calibration(comparison, out_dir / "calibration_assumed_vs_em.svg")
@@ -209,5 +210,5 @@ def write_results(recovery: dict, out_dir: Path, seed: int) -> dict:
               "", "Калібрування десяти бінів для assumed та em_subject:", "", *calibration_lines, "",
               "Recovery містить MAE і bootstrap CI окремо для кожного параметра, клітинки, EM та grid baseline; усі seed та інтервали — у `results.json`.",
               "", "Фігури: `recovery_vs_volume.svg`, `calibration_assumed_vs_em.svg`. "]
-    (out_dir / "REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8")
+    (out_dir / "REPORT.md").write_text("\n".join(report) + "\n", encoding="utf-8", newline="\n")
     return {"path": str(out), "sha256": digest, "cells": len(recovery["rows"])}

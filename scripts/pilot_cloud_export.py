@@ -4,11 +4,15 @@ Run on the researcher's own computer (the service key must never be committed or
 
     set SUPABASE_URL=https://xxxx.supabase.co          (PowerShell: $env:SUPABASE_URL="...")
     set SUPABASE_SERVICE_KEY=<service_role / secret key>
-    py scripts/pilot_cloud_export.py --out-dir data/pilot/cloud
+    py scripts/pilot_cloud_export.py --out-dir data/pilot/cloud --exclude-codes P29,P30
     py scripts/analyze_pilot.py --input-dir data/pilot/cloud --out-dir docs/research/pilot-real
 
 Writes one `vektor-pilot-<CODE>.json` per participant (same format as the in-app export)
 plus `sus/sus.csv` and `sus/sus_summary.md` for the usability questionnaire.
+
+`--exclude-codes` drops test participants from every table before analysis. P29 was used for the
+live end-to-end check (25.11.2026) and P30 holds the `selftest-anon-insert` row from the RLS check,
+so the real analysis should run with `--exclude-codes P29,P30`. The default excludes nothing.
 """
 from __future__ import annotations
 
@@ -16,6 +20,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import statistics
 import urllib.request
 from collections import defaultdict
@@ -38,6 +43,24 @@ def fetch_table(base: str, key: str, table: str, opener=urllib.request.urlopen) 
         if len(chunk) < PAGE:
             return rows
         offset += PAGE
+
+
+def parse_codes(text: str) -> frozenset[str]:
+    """'P29, p30' -> {'P29', 'P30'}; empty -> empty set. Rejects anything that is not a pilot code."""
+    codes = [part.strip().upper() for part in (text or "").split(",") if part.strip()]
+    bad = [code for code in codes if not re.fullmatch(r"P\d{2}", code)]
+    if bad:
+        raise ValueError(f"not pilot codes: {', '.join(bad)}")
+    return frozenset(codes)
+
+
+def drop_codes(tables: dict[str, list[dict]], exclude: frozenset[str]) -> tuple[dict[str, list[dict]], dict[str, int]]:
+    """Remove every row of the excluded participants; return kept tables and removed row counts per table."""
+    kept, removed = {}, {}
+    for table, rows in tables.items():
+        kept[table] = [row for row in rows if row.get("participant_code") not in exclude]
+        removed[table] = len(rows) - len(kept[table])
+    return kept, removed
 
 
 def build_exports(tables: dict[str, list[dict]], exported_at: str) -> dict[str, dict]:
@@ -98,14 +121,21 @@ def write_outputs(exports: dict[str, dict], out_dir: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--out-dir", type=Path, default=Path("data/pilot/cloud"))
+    parser.add_argument("--exclude-codes", default="", help="comma-separated test codes to drop, e.g. P29,P30 (default: none)")
     args = parser.parse_args()
+    try:
+        exclude = parse_codes(args.exclude_codes)
+    except ValueError as error:
+        parser.error(str(error))
     base = os.environ.get("SUPABASE_URL", "").rstrip("/")
     key = os.environ.get("SUPABASE_SERVICE_KEY", "")
     if not base or not key:
         parser.error("Задай змінні середовища SUPABASE_URL і SUPABASE_SERVICE_KEY (ключ service_role тримай лише локально).")
-    tables = {table: fetch_table(base, key, table) for table in TABLES}
+    tables, removed = drop_codes({table: fetch_table(base, key, table) for table in TABLES}, exclude)
     exported_at = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     summary = write_outputs(build_exports(tables, exported_at), args.out_dir)
+    summary["excluded_codes"] = sorted(exclude)
+    summary["excluded_rows"] = removed
     print(json.dumps(summary, ensure_ascii=False))
     return 0
 

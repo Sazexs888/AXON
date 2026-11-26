@@ -26,7 +26,7 @@ def gen_items():
 
 class MathMockFigures(unittest.TestCase):
     def test_file_is_current(self):
-        r = subprocess.run([sys.executable, 'scripts/build_math_mock_figures.py', '--check'], cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, 'scripts/build_math_mock_figures.py', '--check'], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_visible_caption_does_not_leak_key(self):

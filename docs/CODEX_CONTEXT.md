@@ -251,3 +251,10 @@
 - Нові локальні перевірки: py_compile OK; `tests.test_fit_bkt` 4/4; `tests.test_pilot_analysis` 5/5; synthetic pilot analysis 5 учасників/120 спроб OK; Pages build OK.
 - Recovery 5×3×3×20 ще не завершений через довгий EM runtime; `docs/research/bkt-fit/results.json` не заявляється.
 - Наступний крок: оптимізувати або розпаралелити recovery, запустити його двічі для SHA, потім `check_all --skip-simulation` и browser smoke. Параметри застосунку не змінювати до чесного порівняння на реальному пілоті.
+
+## Поточний стан роботи — після задачі 65 (2026-11-25, Claude Code)
+- Етапи 1–6 `docs/CLAUDE_CODE_TASK_65.md` зроблено. Звіт: `docs/WORK_JOURNAL_65.md`, живий пілот: `docs/pilot/LIVE_CHECK_2026-11.md`.
+- Інструменти на ноутбуці (портативно, `%LOCALAPPDATA%\Programs\dev-tools`): Node 26.13.1, PortableGit 2.56.1, Firefox 161, geckodriver 0.37.1, Lighthouse 12.8.2; pytest у Python 3.13. Шляхи — у PATH користувача.
+- Перевірки: Node 368/368; pytest 279 + 1423 subtests; `check_all.py --browser` 111 OK (10/10 Firefox), HMT SKIP.
+- Відкрите: етап 7 (публікація) чекає «так» автора; автор підтверджує рядки P29 у Supabase; ручна перевірка `start_axon.bat` офлайн; знахідки контенту в `OWNER_NOTES.md` (2026-11-25).
+- Список файлів для публікації: `docs/WORK_JOURNAL_65.md`, розділ «Файли для публікації».

@@ -149,7 +149,7 @@ class RecommenderTests(unittest.TestCase):
                 run = subprocess.run([sys.executable, str(ROOT / "scripts" / "evaluate_recommenders.py"),
                                       "--input", str(fixture_csv), "--seed", "17", "--synthetic",
                                       "--json", str(json_path), "--markdown", str(md_path)],
-                                     cwd=ROOT, capture_output=True, text=True, check=True)
+                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
                 self.assertTrue(run.stdout.startswith("СИНТЕТИЧНІ ДАНІ — НЕ РЕЗУЛЬТАТ ПІЛОТУ"))
                 self.assertTrue(md_path.read_text(encoding="utf-8").startswith("СИНТЕТИЧНІ ДАНІ — НЕ РЕЗУЛЬТАТ ПІЛОТУ"))
                 reports.append(json.loads(json_path.read_text(encoding="utf-8")))
@@ -163,7 +163,7 @@ class RecommenderTests(unittest.TestCase):
             run = subprocess.run([sys.executable, str(ROOT / "scripts" / "evaluate_recommenders.py"),
                                   "--input", str(fixture_csv), "--json", str(Path(folder) / "r.json"),
                                   "--markdown", str(Path(folder) / "r.md")],
-                                 cwd=ROOT, capture_output=True, text=True, check=True)
+                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
             self.assertTrue(run.stdout.startswith("СИНТЕТИЧНІ ДАНІ — НЕ РЕЗУЛЬТАТ ПІЛОТУ"))
 
     def test_pilot_json_import_deduplicates_attempts_and_measures_followup(self):
@@ -350,7 +350,7 @@ class ContentTests(unittest.TestCase):
             output = Path(folder) / "math_review.md"
             run = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_review_packet.py"),
                                   "--subject", "math", "--out", str(output)],
-                                 cwd=ROOT, capture_output=True, text=True, check=True)
+                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
             packet = output.read_text(encoding="utf-8")
             self.assertIn("Пакет предметної перевірки: Математика", packet)
             self.assertIn("**Ключ:**", packet)
@@ -359,7 +359,7 @@ class ContentTests(unittest.TestCase):
             self.assertNotIn("`m1`", packet)
             checked = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_review_packet.py"),
                                       "--subject", "math", "--out", str(output), "--check"],
-                                     cwd=ROOT, capture_output=True, text=True, check=True)
+                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
             self.assertIn("актуальний", checked.stdout)
 
     def test_math_template_packet_contains_skill_map_distractors_and_two_examples(self):
@@ -920,7 +920,7 @@ class ContentTests(unittest.TestCase):
 
     def test_review_packet_matches_content(self):
         import subprocess
-        result = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_review_packet.py"), "--check"], capture_output=True, text=True)
+        result = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_review_packet.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_error_label_shown_to_learner_is_ukrainian(self):

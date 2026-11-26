@@ -22,6 +22,17 @@ export function normalizeLesson(lesson) {
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const urlFor = path => new URL(path, import.meta.url).href;
 
+/**
+ * Lesson illustration stored as a file (`visualization.asset`, e.g. "/data/course/math/visuals/x.svg").
+ * Until 25.11.2026 (task 65) only procedural `kind` figures were shown, so 70 of 77 lessons silently lost
+ * their picture. Only files inside data/course/<subject>/visuals/ are accepted; the leading slash is
+ * resolved against the app folder so the path also works under /AXON/ on GitHub Pages.
+ */
+export function courseAssetUrl(asset, base = import.meta.url) {
+  const match = /^\/?(data\/course\/[a-z]+\/visuals\/[A-Za-z0-9._-]+\.svg)$/.exec(String(asset || ''));
+  return match ? new URL(`../${match[1]}`, base).href : '';
+}
+
 export function createCourse({root, getState, saveState, onProgress = () => {}, onSubjectChange = () => {}}) {
   let subjectId = 'math';
   let syllabus = null;
@@ -156,6 +167,8 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
     const cards = (lesson.cards || []).map((card, index) => `<details class="course-flashcard"><summary>${esc(card.front)}</summary><div><p>${esc(card.back)}</p><div class="course-card-ratings"><button class="text-button" data-course-card-rating="unknown" data-card-index="${index}">Потрібно повторити</button><button class="text-button" data-course-card-rating="known" data-card-index="${index}">Знаю → повторити пізніше</button></div></div></details>`).join('');
     let visualMarkup = '';
     try { if (lesson.visualization?.kind) visualMarkup = renderCourseFigure(lesson.visualization, lesson.title); } catch { visualMarkup = ''; }
+    const assetUrl = visualMarkup ? '' : courseAssetUrl(lesson.visualization?.asset);
+    if (assetUrl) visualMarkup = `<img class="course-visual-img" src="${esc(assetUrl)}" alt="${esc(lesson.visualization.alt || lesson.title)}" loading="lazy" decoding="async">`;
     const visual = visualMarkup ? `<figure class="course-visual"><div class="course-svg">${visualMarkup}</div><figcaption>${esc(lesson.visualization.caption || '')}</figcaption></figure>` : '';
     root.innerHTML = `<article class="course-reader" data-course-reader="${esc(lesson.id)}"><div class="course-reader-top"><button class="text-button" data-course-action="back">← До плану курсу</button><button class="course-bookmark ${p.bookmarked ? 'is-saved' : ''}" data-course-action="bookmark" aria-pressed="${p.bookmarked}">${p.bookmarked ? 'Закладку збережено' : 'Зберегти закладку'}</button></div><div class="course-reader-heading"><div class="eyebrow">${esc(TITLES[lesson.subject_id])} · ${esc(lesson.estimated_minutes || 30)} ХВ</div><h1 id="course-page-title">${esc(lesson.title)}</h1><p class="course-goal">${esc(lesson.goal)}</p>${lesson.why_this_matters && lesson.why_this_matters !== lesson.goal ? `<p>${esc(lesson.why_this_matters)}</p>` : ''}</div>${visual}<div class="course-reader-tools"><button class="secondary-button" data-course-action="highlight">Зберегти виділений фрагмент</button><span class="muted">Виділи потрібні слова в тексті уроку</span></div>${p.highlight ? `<aside class="course-saved-highlight"><b>Моє виділення</b><p>${esc(p.highlight)}</p><button class="text-button" data-course-action="clear-highlight">Прибрати</button></aside>` : ''}<div class="course-reading-column">${theory}${dates ? `<section class="course-key-dates"><h2>Ключові дати</h2><ul>${dates}</ul></section>` : ''}${stimulus}${examples ? `<section><h2>Розібрані приклади</h2>${examples}</section>` : ''}${traps ? `<section><h2>Типові пастки</h2><ul>${traps}</ul></section>` : ''}<section class="course-mini-test"><h2>Коротка перевірка</h2><p>Відповіді перевіряться після натискання кнопки.</p>${questions}<button class="secondary-button" data-course-action="check-quiz">Перевірити відповіді</button><div class="course-quiz-result" aria-live="polite"></div></section>${summary ? `<section><h2>Коротко</h2><ul class="course-summary">${summary}</ul></section>` : ''}${cards ? `<section class="course-cards"><h2>Картки для повторення</h2><p>Відкрий відповідь і познач, чи пам’ятаєш її.</p>${cards}</section>` : ''}<label class="course-note-label">Моя нотатка<textarea data-course-note maxlength="4000" placeholder="Запиши власне пояснення або питання до вчителя">${esc(p.note)}</textarea><small>Нотатка зберігається лише на цьому пристрої.</small></label><button class="primary-button course-complete" data-course-action="complete">${p.completedAt ? 'Урок уже позначено пройденим' : 'Позначити урок пройденим'}</button><p class="course-completion-note">Позначка — твоя власна відмітка, а не оцінка вчителя.</p>${p.completedAt && nextLessonId(lesson.id) ? `<button class="secondary-button course-next-lesson" data-course-open="${esc(nextLessonId(lesson.id))}">Наступний урок: ${esc(lessonCache.get(nextLessonId(lesson.id))?.title || '')} →</button>` : ''}</div></article>`;
     renderMathIn(root);

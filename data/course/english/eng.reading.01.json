@@ -52,7 +52,7 @@
   ],
   "visualization": {
     "type": "svg",
-    "asset": "assets/course/english-reading.svg",
+    "asset": "/data/course/english/visuals/eng.reading.01.svg",
     "alt": "Схема читання: текст, ключові слова, доказ і висновок."
   },
   "worked_examples": [

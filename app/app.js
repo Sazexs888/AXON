@@ -6,7 +6,7 @@ import {initializeAttemptHistory} from './attempt_store.js';
 import {createStateStore} from './state_store.js';
 import {dashboardRecommendations, masteryReviewStatus} from './recommenders.js';
 import {makePilotExport, pilotVariant, shouldRecordRecommendation, validPilotCode, isPilotSubjectInScope, pilotAttemptRow, pilotEventInScope, pilotEventRow} from './pilot.js';
-import {createPilotCloud} from './pilot_cloud.js';
+import {createPilotCloud, describeCloudStatus} from './pilot_cloud.js';
 import {PILOT_CLOUD} from './pilot_config.js';
 import {SUS_ITEMS, susScore} from './pilot_sus.js';
 import {choosePlacementQuestion, placementShouldStop, placementPoolIsSufficient} from './placement.js';
@@ -175,12 +175,9 @@ function renderPilotStatus() {
   const days = Math.max(1, Math.floor((Date.now() - started) / 86400000) + 1);
   const last = state.pilot.lastExportAt ? new Date(state.pilot.lastExportAt).toLocaleDateString('uk-UA') : 'ще не завантажували';
   const count = state.attempts.filter(attempt => attempt.participantId === state.pilot.code).length;
-  const cloud = pilotCloud.status();
-  const where = !cloud.enabled ? 'Дані зберігаються лише на цьому пристрої.'
-    : cloud.pending ? `Надіслано в базу дослідження: ${cloud.synced}; чекають надсилання: ${cloud.pending} (надішлються, щойно буде інтернет).`
-    : `Усі відповіді надіслано в базу дослідження (${cloud.synced}).`;
+  const where = describeCloudStatus(pilotCloud.status());
   const sus = state.pilot.sus ? ` Анкету зручності пройдено.` : count >= 20 ? ' Анкета зручності чекає на тебе — 2 хвилини.' : '';
-  target.textContent = `Код ${state.pilot.code} · пілот лише з математики · день ${days} · ${count} відповідей · останній експорт: ${last}. ${where}${sus}`;
+  target.textContent = `Код ${state.pilot.code} · пілот лише з математики · день ${days} · ${countUk(count, FORMS.answer)} · останній експорт: ${last}. ${where}${sus}`;
   const susButton = $('#pilot-sus-open'); if (susButton) susButton.hidden = !state.pilot.enabled || Boolean(state.pilot.sus);
 }
 
@@ -2857,7 +2854,7 @@ init().catch(error => {
 function applyPilotCloudCopy() {
   if (!pilotCloud.enabled) return;
   const note = $('#pilot-storage-note');
-  if (note) note.textContent = 'Відповіді автоматично надсилаються в захищену базу дослідження лише під твоїм кодом; без інтернету вони чекають на пристрої. Переглядає їх тільки керівник роботи.';
+  if (note) note.textContent = 'Відповіді автоматично надсилаються в захищену базу дослідження лише під твоїм кодом; без інтернету вони чекають на пристрої. Читати їх може лише дослідник у закритій панелі бази.';
   const panel = $('#pilot-panel-note');
   if (panel) panel.textContent = 'Участь добровільна. Відповіді з математики надсилаються в базу дослідження під анонімним кодом.';
 }

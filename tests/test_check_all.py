@@ -18,7 +18,7 @@ class HmtBaselineTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             command, _ = hmt_baseline_command(root / 'Desktop' / 'HMT', root / '.qa' / 'hashes')
-            self.assertIn('SKIP:', __import__('subprocess').check_output(command, text=True))
+            self.assertIn('SKIP:', __import__('subprocess').check_output(command, text=True, encoding="utf-8"))
 
     def test_available_hmt_folder_requires_hash_baseline(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -26,7 +26,7 @@ class HmtBaselineTests(unittest.TestCase):
             hmt = root / 'Desktop' / 'HMT'
             hmt.mkdir(parents=True)
             command, _ = hmt_baseline_command(hmt, root / '.qa' / 'missing.sha256')
-            result = __import__('subprocess').run(command, text=True, capture_output=True)
+            result = __import__('subprocess').run(command, text=True, encoding="utf-8", capture_output=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn('missing .qa/hmt_baseline.sha256', result.stderr)
 

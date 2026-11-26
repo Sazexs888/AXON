@@ -8,6 +8,11 @@ import {activitySummary, attemptsWord, countedSeconds, MAX_COUNTED_SECONDS, bktP
 import {dashboardRecommendations, masteryReviewStatus, predictSkillQuestion, researchRecommendations, updateSkillStates} from '../app/recommenders.js';
 import {choosePlacementQuestion, expectedInformationGain, placementPoolIsSufficient, placementShouldStop} from '../app/placement.js';
 
+// Python interpreter for the cross-language checks. On Windows `python3` is the
+// Microsoft Store stub (exit 9009), so use the `py` launcher there; PYTHON overrides.
+// Changed 25.11.2026 (task 65): only the launcher, assertions are untouched.
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'py' : 'python3');
+
 const fixture = JSON.parse(readFileSync(new URL('./fixtures/bkt_sequence.json', import.meta.url)));
 const content = JSON.parse(readFileSync(new URL('../data/seed_content.json', import.meta.url)));
 // The only set of BKT numbers: the content file the browser and the API read.
@@ -21,7 +26,7 @@ test('research recommender variants match Python on the shared synthetic fixture
   const variants = ['fixed', 'frequency', 'bkt', 'bkt_graph'];
   const js = Object.fromEntries(variants.map(v => [v, researchRecommendations(v, f.topics, attempts, f.params, f.now_ms)]));
   // fileURLToPath keeps Windows drive letters and Cyrillic paths intact.
-  const python = spawnSync('python3', ['-c', `import json,sys; from backend.app.recommenders import recommend; f=json.load(open(sys.argv[1])); a=f['attempts'][:-1]; print(json.dumps({v:recommend(v,f['topics'],a,f['params'],f['now_ms']) for v in ['fixed','frequency','bkt','bkt_graph']}))`, fileURLToPath(new URL('./fixtures/recommender_synthetic.json', import.meta.url))], {cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8'});
+  const python = spawnSync(PYTHON,['-c', `import json,sys; from backend.app.recommenders import recommend; f=json.load(open(sys.argv[1])); a=f['attempts'][:-1]; print(json.dumps({v:recommend(v,f['topics'],a,f['params'],f['now_ms']) for v in ['fixed','frequency','bkt','bkt_graph']}))`, fileURLToPath(new URL('./fixtures/recommender_synthetic.json', import.meta.url))], {cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8'});
   assert.equal(python.status, 0, python.stderr);
   assert.deepEqual(js, JSON.parse(python.stdout));
   assert.deepEqual(js, {fixed: ['c', 'd', 'a'], frequency: ['b', 'c', 'd'], bkt: ['b', 'c', 'd'], bkt_graph: ['b', 'c', 'd']});
@@ -89,7 +94,7 @@ test('skill-level BKT update and graph ranking match Python on a shared syntheti
     states: Object.fromEntries([...updated].map(([id, value]) => [id, Number(value.toFixed(12))])),
     ranking: researchRecommendations('bkt_skill_graph', f.topics, f.attempts, params, f.now_ms, 2, f.skills, f.misconceptions),
   };
-  const python = spawnSync('python3', ['-c', `import json,sys; from backend.app.recommenders import predict_skill_question,update_skill_states,recommend; f=json.load(open(sys.argv[1], encoding='utf-8')); p=json.load(open('data/seed_content.json', encoding='utf-8'))['models']['bkt']; ids=['math.skill.root_method','math.skill.coefficient_reading']; u=update_skill_states(ids,{},False,'mc.test.root',p,f['misconceptions']); print(json.dumps({'prediction':round(predict_skill_question(ids,{},p),12),'states':{k:round(v,12) for k,v in u.items()},'ranking':recommend('bkt_skill_graph',f['topics'],f['attempts'],p,f['now_ms'],2,skill_catalog=f['skills'],misconceptions=f['misconceptions'])},sort_keys=True))`, fileURLToPath(new URL('./fixtures/skill_graph_synthetic.json', import.meta.url))], {cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8'});
+  const python = spawnSync(PYTHON,['-c', `import json,sys; from backend.app.recommenders import predict_skill_question,update_skill_states,recommend; f=json.load(open(sys.argv[1], encoding='utf-8')); p=json.load(open('data/seed_content.json', encoding='utf-8'))['models']['bkt']; ids=['math.skill.root_method','math.skill.coefficient_reading']; u=update_skill_states(ids,{},False,'mc.test.root',p,f['misconceptions']); print(json.dumps({'prediction':round(predict_skill_question(ids,{},p),12),'states':{k:round(v,12) for k,v in u.items()},'ranking':recommend('bkt_skill_graph',f['topics'],f['attempts'],p,f['now_ms'],2,skill_catalog=f['skills'],misconceptions=f['misconceptions'])},sort_keys=True))`, fileURLToPath(new URL('./fixtures/skill_graph_synthetic.json', import.meta.url))], {cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8'});
   assert.equal(python.status, 0, python.stderr);
   assert.deepEqual(js, JSON.parse(python.stdout));
   assert.deepEqual(js.ranking[0], 'math.linear_equations');

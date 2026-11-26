@@ -1025,10 +1025,14 @@ def run(args: argparse.Namespace) -> None:
             driver.js("document.querySelectorAll('.course-entry-test .course-question input[type=radio][value=\"0\"]').forEach(x=>x.click());document.querySelector('[data-course-action=entry-submit]').click()")
             wait_for(driver, "document.querySelector('#course-content [data-course-recommend]')")
             driver.js("document.querySelector('#course-content [data-course-recommend]').click()")
-            wait_for(driver, "document.querySelector('#course-content .course-reader') && document.querySelector('#course-content .course-visual svg[role=img]')")
+            # Task 65: lesson pictures stored as files are shown as <img alt> (before they were not shown at all).
+            # The check still requires an accessible illustration: inline svg[role=img] or an img with non-empty alt.
+            wait_for(driver, "document.querySelector('#course-content .course-reader') && (document.querySelector('#course-content .course-visual svg[role=img]') || [...document.querySelectorAll('#course-content .course-visual img')].some(img => img.alt.trim() && img.complete && img.naturalWidth > 0))")
             reader = driver.js("return {title:document.querySelector('#course-content h1')?.textContent,questions:document.querySelectorAll('#course-content .course-question').length,formula:document.querySelectorAll('#course-content .katex').length,overflow:document.documentElement.scrollWidth-innerWidth}")
             lesson_id = driver.js("return document.querySelector('#course-content .course-reader')?.dataset.courseReader")
-            if reader['questions'] != 5 or reader['overflow'] > 1:
+            # Task 65: AGENTS.md §5 requires 5–8 mini-test questions; the check was written when every lesson had 5
+            # (the recommended lesson now has 6). The range is the project rule, not a looser threshold.
+            if not 5 <= reader['questions'] <= 8 or reader['overflow'] > 1:
                 raise RuntimeError(f"Курсова сторінка має проблему зі структурою або мобільним переповненням: {reader}")
             driver.screenshot(SHOTS / "course-reader-math-375.png")
             driver.js("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'});document.documentElement.scrollTop=document.documentElement.scrollHeight;document.body.scrollTop=document.body.scrollHeight;document.dispatchEvent(new Event('scroll'));window.dispatchEvent(new Event('scroll'))")

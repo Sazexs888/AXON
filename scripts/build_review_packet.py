@@ -501,7 +501,10 @@ def markdown_to_print_html(markdown: str) -> str:
     css = re.sub(r"url\((?:\./)?fonts/([^)'\"]+\.woff2)\)", inline_font, css)
     page = page.replace("</head>", f"<style>{css}.katex-display{{overflow-x:auto}}@media print{{.katex{{color:#000!important}}}}</style></head>")
     renderer = r'''const katex=require('./app/vendor/katex/katex.min.js');let s='';process.stdin.setEncoding('utf8');process.stdin.on('data',x=>s+=x);process.stdin.on('end',()=>{const a=s.indexOf('<body>')+6,b=s.indexOf('</body>');const body=s.slice(a,b).replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g,(_,display,inline)=>{const formula=(display??inline).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#x27;/g,"'");return katex.renderToString(formula,{displayMode:display!==undefined,throwOnError:true,output:'htmlAndMathml'})});process.stdout.write(s.slice(0,a)+body+s.slice(b));});'''
-    result = subprocess.run(["node", "-e", renderer], input=page, text=True, capture_output=True, cwd=ROOT)
+    # encoding is explicit: on Windows text=True means cp1251, the stdin writer thread dies on «−»
+    # and node then waits for stdin forever (found 25.11.2026, task 65). The timeout is a backstop.
+    result = subprocess.run(["node", "-e", renderer], input=page, text=True, encoding="utf-8",
+                            capture_output=True, cwd=ROOT, timeout=300)
     if result.returncode:
         details = next((line.strip() for line in reversed(result.stderr.splitlines()) if "ParseError" in line or "Error:" in line), "перевірте формули шаблонів")
         raise ValueError(f"KaTeX не зміг побудувати автономний пакет: {details}")
