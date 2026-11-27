@@ -315,6 +315,12 @@ class ContentTests(unittest.TestCase):
             self.assertTrue((output / "data/english/vocab_1000.json").is_file())
             self.assertNotIn("'../data/", app)
             self.assertNotIn('"../data/', app)
+            # Task 65: lesson illustrations 404'd on Pages because course.js built `../` + path apart from `data/`,
+            # so the build rewrite missed it. Every built module must point at data/ inside the build folder.
+            course = (output / "course.js").read_text(encoding="utf-8")
+            self.assertIn("`./data/course/${match[1]}`", course)
+            for module in output.rglob("*.js"):
+                self.assertNotRegex(module.read_text(encoding="utf-8"), r"['\"`]\.\./data/", module.name)
             self.assertEqual(manifest["scope"], "./")
             self.assertTrue((output / "index.html").is_file())
             self.assertTrue((output / "data" / "seed_content.json").is_file())

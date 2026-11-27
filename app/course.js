@@ -29,8 +29,9 @@ const urlFor = path => new URL(path, import.meta.url).href;
  * resolved against the app folder so the path also works under /AXON/ on GitHub Pages.
  */
 export function courseAssetUrl(asset, base = import.meta.url) {
-  const match = /^\/?(data\/course\/[a-z]+\/visuals\/[A-Za-z0-9._-]+\.svg)$/.exec(String(asset || ''));
-  return match ? new URL(`../${match[1]}`, base).href : '';
+  const match = /^\/?data\/course\/([a-z]+\/visuals\/[A-Za-z0-9._-]+\.svg)$/.exec(String(asset || ''));
+  // Keep `../data/` literal: build_static.py rewrites it to `./data/` because the Pages build puts data/ inside app/.
+  return match ? new URL(`../data/course/${match[1]}`, base).href : '';
 }
 
 export function createCourse({root, getState, saveState, onProgress = () => {}, onSubjectChange = () => {}}) {
