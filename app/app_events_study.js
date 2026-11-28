@@ -3,8 +3,7 @@
 import {$, $$, escapeHTML, showToast} from './dom.js';
 import {isPilotSubjectInScope} from './pilot.js';
 import {renderProfile} from './appearance.js';
-import {makeBackup, parseBackupText, makeParticipantId, replayAttempts} from './model.js';
-import {STORE_KEY, defaultState} from './app_state.js';
+import {createBackupFlow} from './app_backup_flow.js';
 import {isPracticeHotkeyTargetInteractive, practiceHotkey} from './keyboard.js';
 
 export function createStudyEvents(ctx) {
@@ -137,64 +136,15 @@ export function createStudyEvents(ctx) {
       ctx.saveState(); ctx.renderPlanner(); renderProfile(ctx.state);
     });
     $('#plan-minutes').addEventListener('change', e => { ctx.state.planner.minutesPerDay = Math.max(5, Math.min(180, Number(e.target.value) || 20)); ctx.saveState(); ctx.renderPlanner(); renderProfile(ctx.state); });
+    const backupFlow = createBackupFlow(ctx);
     $('#export-backup').addEventListener('click', async () => {
-      const attempts = ctx.attemptStore ? await ctx.attemptStore.getAll().catch(() => ctx.state.attempts) : ctx.state.attempts;
-      const events = ctx.attemptStore?.getRecommendationEvents ? await ctx.attemptStore.getRecommendationEvents().catch(() => ctx.recommendationEvents) : ctx.recommendationEvents;
-      const participantId = ctx.state.pilot?.enabled ? ctx.state.pilot.code : ctx.state.participantId;
-      const ownEvents = events.filter(event => event.participantId === participantId);
-      await ctx.saveTextFile(JSON.stringify(makeBackup({...ctx.state, attempts, recommendationEvents: ownEvents}), null, 2), `vektor-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json',ctx.attemptStore ? 'Повну резервну копію завантажено.' : 'Резервну копію доступних спроб завантажено. Сховище обмежене.');
+      const backup = await backupFlow.collectBackup();
+      await ctx.saveTextFile(JSON.stringify(backup, null, 2), `vektor-backup-${new Date().toISOString().slice(0, 10)}.json`, 'application/json',ctx.attemptStore ? 'Повну резервну копію завантажено.' : 'Резервну копію доступних спроб завантажено. Сховище обмежене.');
     });
     $('#storage-recovery-dismiss')?.addEventListener('click', () => { ctx.stateStore.markHealthy(); ctx.saveState(); $('#storage-recovery-alert').hidden = true; });
     $('#import-backup').addEventListener('change', async e => {
       const file = e.target.files?.[0]; if (!file) return;
-      let previousAttempts = null, previousEvents = null, previousState = ctx.state;
-      const previousRawState = ctx.storageGet(STORE_KEY);
-      try {
-        const result = parseBackupText(await file.text());
-        if (!result.ok) throw new Error(result.reason);
-        if (!await ctx.askConfirm('Замінити поточний локальний прогрес даними з резервної копії?', {ok: 'Замінити', danger: true})) return;
-        const restored = ctx.repairState({...defaultState(), ...result.state});
-        restored.planner.focusTopics = restored.planner.focusTopics.filter(id => ctx.topicById(id));
-        const wasPilotBackup = Boolean(restored.pilot.enabled);
-        if (wasPilotBackup) {
-          restored.pilot = {...defaultState().pilot};
-          restored.participantId = makeParticipantId();
-          restored.recommenderVariant = 'bkt_graph';
-        }
-        const importedAttempts = restored.attempts.map(a => ({...a, participantId: a.participantId || restored.participantId}));
-        previousAttempts = ctx.attemptStore ? await ctx.attemptStore.getAll().catch(() => []) : [...ctx.state.attempts];
-        previousEvents = ctx.attemptStore?.getRecommendationEvents ? await ctx.attemptStore.getRecommendationEvents().catch(() => [...ctx.recommendationEvents]) : [...ctx.recommendationEvents];
-        if (ctx.attemptStore) await ctx.attemptStore.replaceAll(importedAttempts);
-        else restored.attempts = importedAttempts.slice(0, 200);
-        const importedEvents = Array.isArray(result.state.recommendationEvents) ? result.state.recommendationEvents.filter(row => row && typeof row === 'object') : [];
-        if (ctx.attemptStore?.clearRecommendationEvents) {
-          await ctx.attemptStore.clearRecommendationEvents();
-          for (const event of importedEvents) await ctx.attemptStore.putRecommendationEvent(event);
-        }
-        ctx.recommendationEvents = importedEvents;
-        ctx.stateStore.markHealthy();
-        restored.mastery = replayAttempts(restored.attempts, ctx.bkt);
-        ctx.state = restored;
-        if (!ctx.saveState()) throw new Error('Не вдалося атомарно записати резервну копію.');
-        ctx.renderAttemptStorageStatus(); ctx.renderPilotStatus(); ctx.updateDashboard(); ctx.renderTopics(); ctx.renderCards(); ctx.renderErrorLog(); ctx.renderDiagnosticCenter(); showToast(wasPilotBackup ? 'Копію відновлено. Пілот вимкнено; для участі потрібна нова згода.' : 'Прогрес відновлено.');
-      } catch (error) {
-        // Restore IndexedDB if localStorage failed after it was replaced.
-        try {
-          if (previousAttempts && ctx.attemptStore) await ctx.attemptStore.replaceAll(previousAttempts);
-          if (previousEvents && ctx.attemptStore?.clearRecommendationEvents) {
-            await ctx.attemptStore.clearRecommendationEvents();
-            for (const event of previousEvents) await ctx.attemptStore.putRecommendationEvent(event);
-          }
-        } catch (rollbackError) { console.error('Не вдалося відкотити імпорт резервної копії', rollbackError); }
-        ctx.state = previousState;
-        ctx.recommendationEvents = previousEvents || ctx.recommendationEvents;
-        try {
-          if (previousRawState == null) localStorage.removeItem(STORE_KEY);
-          else localStorage.setItem(STORE_KEY, previousRawState);
-          ctx.stateStore.markHealthy();
-        } catch (restoreError) { console.error('Не вдалося відновити локальний стан після імпорту', restoreError); }
-        showToast(error.message || 'Не вдалося прочитати цей файл.');
-      }
+      try { await backupFlow.restoreBackup(await file.text()); }
       finally { e.target.value = ''; }
     });
     $('#open-more-menu').addEventListener('click', () => $('#more-menu').showModal());

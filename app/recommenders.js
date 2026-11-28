@@ -229,7 +229,7 @@ function topologicalIds(topics) {
   return out;
 }
 
-const TOPIC_VARIANTS = Object.freeze(['fixed', 'frequency', 'bkt', 'bkt_graph']);
+const TOPIC_VARIANTS = Object.freeze(['fixed', 'frequency', 'bkt', 'bkt_graph', 'root_frontier']);
 
 /** Return topic ids for fixed, frequency, BKT or graph-ranked BKT from prior attempts only. */
 export function researchRecommendations(variant, topics, attempts, params, nowMs, limit = 3, skillCatalog = [], misconceptions = []) {
@@ -257,6 +257,21 @@ export function researchRecommendations(variant, topics, attempts, params, nowMs
   const states = new Map();
   for (const [id, rows] of byTopic) {
     states.set(id, rows.reduce((p, a) => researchBktUpdate(p, Boolean(a.correct), params), params.p_init));
+  }
+  if (variant === 'root_frontier') {
+    // Task 69 (MAN study, docs/research/root-frontier): rank a topic by the probability that it IS the root gap —
+    // not yet known while its prerequisites are: (1 − p_T) · (Π p_parent)². Every topic takes part, so untried base
+    // topics come first (as in the course order) until the learner's answers show where the real gap is.
+    const byId = new Map(topics.map(topic => [topic.id, topic]));
+    const pOf = id => (states.has(id) ? states.get(id) : params.p_init);
+    const rows = topics.map(topic => {
+      const parents = (topic.requires || []).filter(parent => byId.has(parent));
+      const ready = parents.reduce((product, parent) => product * pOf(parent), 1);
+      const topicRows = byTopic.get(topic.id) || [];
+      return {id: topic.id, score: (1 - pOf(topic.id)) * ready ** 2,
+        review: masteryReviewStatusFromRows(topicRows, {p: pOf(topic.id), n: topicRows.length}, nowMs)};
+    });
+    return orderByReview(rows, id => topoPosition.get(id)).slice(0, limit);
   }
   const activation = variant === 'bkt_graph' ? researchGraphActivation(topics, history, nowMs) : new Map();
   const ranked = new Set(byTopic.keys());

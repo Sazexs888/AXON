@@ -6,8 +6,11 @@ import {attemptsWord} from './plural.js';
 
 const BKT_KEYS = Object.freeze(['version', 'p_init', 'slip', 'guess', 'learn']);
 
-export const RECOMMENDER_VARIANTS = Object.freeze(['fixed', 'frequency', 'bkt', 'bkt_graph']);
-export const normalizeRecommenderVariant = value => RECOMMENDER_VARIANTS.includes(value) ? value : 'bkt_graph';
+export const RECOMMENDER_VARIANTS = Object.freeze(['fixed', 'frequency', 'bkt', 'bkt_graph', 'root_frontier']);
+// Default for learners outside the pilot (task 69): root_frontier won all four pre-registered synthetic tests
+// (docs/research/root-frontier). Pilot participants keep the arm assigned by pilotVariant().
+export const DEFAULT_RECOMMENDER = 'root_frontier';
+export const normalizeRecommenderVariant = value => RECOMMENDER_VARIANTS.includes(value) ? value : DEFAULT_RECOMMENDER;
 
 export const clamp01 = value => Math.min(1, Math.max(0, value));
 

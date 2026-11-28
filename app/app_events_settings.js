@@ -4,8 +4,9 @@ import {showToast, $, $$} from './dom.js';
 import {defaultState, APP_VERSION} from './app_state.js';
 import {renderProfile} from './appearance.js';
 import {TEXTURES} from './visual_textures.js';
-import {withFutureParticipantCode, attemptsToCsv, makeParticipantId} from './model.js';
+import {withFutureParticipantCode, attemptsToCsv, makeParticipantId, DEFAULT_RECOMMENDER} from './model.js';
 import {validPilotCode, pilotVariant} from './pilot.js';
+import {createAccountUi} from './app_account.js';
 
 export function createSettingsEvents(ctx) {
   function bindEventsC() {
@@ -112,6 +113,8 @@ export function createSettingsEvents(ctx) {
       ctx.saveState(); ctx.applyPreferences();
     });
     $('#daily-goal').addEventListener('change', e => { ctx.state.dailyGoal = Number(e.target.value); ctx.saveState(); ctx.updateDashboard(); showToast('Ціль на день оновлено'); });
+
+    createAccountUi(ctx).bind();
   }
 
   function bindEventsD() {
@@ -135,7 +138,7 @@ export function createSettingsEvents(ctx) {
     });
     $('#leave-pilot').addEventListener('click', async () => {
       if (!await ctx.askConfirm('Завершити участь у пілоті? Локальні спроби залишаться на пристрої; перед виходом можна завантажити файл для керівника.', {ok: 'Завершити участь', danger: true})) return;
-      ctx.state.pilot.enabled = false; ctx.state.pilot.declined = true; ctx.state.recommenderVariant = 'bkt_graph'; ctx.state.participantId = makeParticipantId(); ctx.saveState();
+      ctx.state.pilot.enabled = false; ctx.state.pilot.declined = true; ctx.state.recommenderVariant = DEFAULT_RECOMMENDER; ctx.state.participantId = makeParticipantId(); ctx.saveState();
       $('#participant-code').value = ctx.state.participantId;
       ctx.renderPilotStatus(); ctx.updateDashboard(); showToast('Участь у пілоті завершено. Нові відповіді збережуться окремо.');
     });

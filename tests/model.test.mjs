@@ -357,8 +357,11 @@ test('responseDisplay formats correct answers for all structured question types'
 
 test('unsupported recommender variants from imported state are repaired safely', async () => {
   const {normalizeRecommenderVariant} = await import('../app/model.js');
-  assert.equal(normalizeRecommenderVariant('bkt_skill_graph'), 'bkt_graph');
+  // Task 69: the fallback is now the default recommender root_frontier (it won all four pre-registered tests in
+  // docs/research/root-frontier); before it was bkt_graph. Unknown values must still fall back, known ones stay.
+  assert.equal(normalizeRecommenderVariant('bkt_skill_graph'), 'root_frontier');
   assert.equal(normalizeRecommenderVariant('frequency'), 'frequency');
+  assert.equal(normalizeRecommenderVariant('bkt_graph'), 'bkt_graph');
 });
 
 

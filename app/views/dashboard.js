@@ -1,6 +1,6 @@
 // Extracted from app.js (task 66, stage 3). Shared app state and helpers come through `ctx`
 // (live getters/setters defined in app.js), so behaviour is unchanged.
-import {replayAttempts, pluralUk, hasPurpose, randomSample, confidenceLabel, activitySummary, selectCardSession} from '../model.js';
+import {replayAttempts, pluralUk, hasPurpose, randomSample, confidenceLabel, activitySummary, selectCardSession, DEFAULT_RECOMMENDER} from '../model.js';
 import {masteryPercent, escapeHTML, percent, $, escapeAttr, $$, emptyStateMarkup, showToast, resultRing} from '../dom.js';
 import {dashboardRecommendations} from '../recommenders.js';
 import {EXAM_DRAFT_KEY} from '../session_draft.js';
@@ -155,9 +155,9 @@ export function createDashboard(ctx) {
 
   function cachedRecommendations(limit = 3) {
     const attempts = ctx.learnerAttempts(); const topics = ctx.learnerTopics();
-    const key = `${ctx.state.recommenderVariant ?? 'bkt_graph'}|${attempts.length}|${attempts.at(-1)?.timestamp ?? attempts.at(-1)?.time ?? ''}|${topics.length}|${limit}`;
+    const key = `${ctx.state.recommenderVariant ?? DEFAULT_RECOMMENDER}|${attempts.length}|${attempts.at(-1)?.timestamp ?? attempts.at(-1)?.time ?? ''}|${topics.length}|${limit}`;
     const now = Date.now();
-    if (ctx.recommendationCache.key !== key || now - ctx.recommendationCache.at > 30000) ctx.recommendationCache = {key, at: now, value: dashboardRecommendations(ctx.state.recommenderVariant ?? 'bkt_graph', topics, attempts, ctx.bkt, now, limit)};
+    if (ctx.recommendationCache.key !== key || now - ctx.recommendationCache.at > 30000) ctx.recommendationCache = {key, at: now, value: dashboardRecommendations(ctx.state.recommenderVariant ?? DEFAULT_RECOMMENDER, topics, attempts, ctx.bkt, now, limit)};
     return ctx.recommendationCache.value;
   }
 

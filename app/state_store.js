@@ -1,5 +1,5 @@
 // Local state persistence and compatibility migrations, isolated from screen code.
-import {makeParticipantId, normalizeHypotheses, normalizeRecommenderVariant} from './model.js';
+import {makeParticipantId, normalizeHypotheses, normalizeRecommenderVariant, DEFAULT_RECOMMENDER} from './model.js';
 import {pilotVariant, validPilotCode} from './pilot.js';
 import {defaultState, STORE_KEY, LEGACY_STORE_KEY} from './app_state.js';
 import {normalizeTheme} from './appearance.js';
@@ -64,9 +64,10 @@ export function createStateStore({topicById = () => null, notify = () => {}, sto
     if (loaded.pilot.enabled && validPilotCode(loaded.pilot.code)) {
       loaded.participantId = loaded.pilot.code.toUpperCase();
       loaded.recommenderVariant = pilotVariant(loaded.pilot.code);
-    } else if (loaded.pilot.enabled) {
-      loaded.pilot.enabled = false;
-      loaded.pilot.declined = true;
+    } else {
+      if (loaded.pilot.enabled) { loaded.pilot.enabled = false; loaded.pilot.declined = true; }
+      // Outside the pilot the learner gets the current default recommender (older saves had bkt_graph).
+      loaded.recommenderVariant = DEFAULT_RECOMMENDER;
     }
     if (!Array.isArray(loaded.bookmarks)) loaded.bookmarks = [];
     if (!Array.isArray(loaded.visualPins)) loaded.visualPins = [];

@@ -107,8 +107,8 @@ body[data-theme="light"] .card-study input[type="number"]{color-scheme:light}
 .error-review-card{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);font-size:var(--type-body)}.error-review-card h4{margin:0 0 8px;font-size:var(--type-body)}.error-review-card>section{margin-top:12px}.error-review-card ol,.error-review-card ul{padding-left:22px}.error-review-card li{margin:5px 0}.task-guide{margin-top:12px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);font-size:var(--type-small)}.task-guide summary{cursor:pointer;font-weight:700;color:var(--accent)}.task-guide li{margin:5px 0}
 
 .participant-code-row{align-items:flex-start;flex-direction:column;gap:7px}.participant-code-row input{width:100%;max-width:360px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface-2);color:var(--text)}.privacy-note.storage-warning{padding:10px 12px;border:1px solid rgba(238,184,110,.35);border-radius:10px;color:var(--amber);background:rgba(238,184,110,.07)}.backup-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
-dialog#pilot-consent { width: min(560px, calc(100vw - 32px)); max-height: min(90vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 22px; color: var(--text); background: var(--surface); box-shadow: 0 24px 90px #0008; }
-dialog#pilot-consent::backdrop { background: #080a12cc; backdrop-filter: blur(5px); }
+dialog#pilot-consent, dialog#account-dialog { width: min(560px, calc(100vw - 32px)); max-height: min(90vh, 760px); padding: 0; border: 1px solid var(--line); border-radius: 22px; color: var(--text); background: var(--surface); box-shadow: 0 24px 90px #0008; }
+dialog#pilot-consent::backdrop, dialog#account-dialog::backdrop { background: #080a12cc; backdrop-filter: blur(5px); }
 dialog.first-run-dialog { width: min(560px, calc(100vw - 32px)); max-height: min(90vh, 720px); padding: 0; border: 1px solid var(--line); border-radius: 22px; color: var(--text); background: var(--surface); box-shadow: 0 24px 90px #0008; }
 dialog.first-run-dialog::backdrop { background: #080a12cc; backdrop-filter: blur(5px); }
 .first-run-content { display: grid; gap: 16px; padding: clamp(20px, 5vw, 32px); }
@@ -120,6 +120,14 @@ dialog.first-run-dialog::backdrop { background: #080a12cc; backdrop-filter: blur
 .pilot-dialog { padding: 26px; display: grid; gap: 16px; }
 .pilot-dialog h2 { margin: 0; font-size: 1.35rem; }
 .pilot-dialog p { margin: 0; line-height: 1.6; }
+/* Account phrase (task 68): 12 numbered words, two columns on phones, three on wide screens. */
+.account-words { margin: 0; padding: 14px 14px 14px 38px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; border: 1px dashed var(--line, currentColor); border-radius: 12px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 1.05rem; }
+.account-words li { padding-left: 4px; overflow-wrap: anywhere; }
+@media (min-width: 560px) { .account-words { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.account-phrase-label { display: block; font-weight: 600; margin-bottom: 6px; }
+#account-phrase-input { width: 100%; box-sizing: border-box; min-height: 88px; padding: 10px 12px; border-radius: 10px; font: inherit; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; color: inherit; background: var(--surface-2, transparent); border: 1px solid var(--line, currentColor); resize: vertical; }
+#account-step-enter, #account-step-show { display: grid; gap: 12px; }
+#account-step-enter[hidden], #account-step-show[hidden], #account-actions-in[hidden], #account-actions-out[hidden] { display: none; }
 .pilot-consent-check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; padding: 8px 0; }
 .pilot-consent-check input { margin-top: 4px; }
 

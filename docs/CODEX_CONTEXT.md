@@ -272,3 +272,18 @@
 - Вибірка контенту: `py scripts/sample_content.py --seed N --per-subject 10 --out tmp/...`; щоразу брати новий seed.
 - Перевірки 28.11: `check_all --browser` 132 OK + HMT SKIP, Node 570/570.
 - Публікація: через клон `C:\AXON-repo` (подробиці — `WORK_JOURNAL_66.md`, «Публікація»). Зупинка: 🔍 ПРОВЕРКА CLAUDE №26.
+
+## Поточний стан роботи — задача 67 (28.11.2026, Claude Code)
+- Систематичний прохід банків вправ: 259 виправлень, звіт `docs/WORK_JOURNAL_67.md`.
+- Інструменти: `py scripts/find_item_defects.py [--unreviewed] [--rule …]` (7 евристик); рішення щодо не-вад — `data/qa/item_defects_reviewed.json`; правки контенту — `data/qa/item_fixes_67*.json`, застосування `py scripts/apply_item_fixes.py` (`--check`). Банки JSON вручну краще не правити: скрипт зберігає форматування байт-у-байт.
+- Тест `tests/test_item_defects.py`: новий прапорець без рішення валить тест — тоді виправити завдання або додати рішення з причиною.
+- 1b: seed 7067 — 0, seed 7068 — 2 дефекти → 8 за правилом останньої вибірки (сукупно 2/80 → 9). Решта вад — фактичні (історія) і орфографічні пастки (українська): потрібна вичитка вчителем.
+
+## Поточний стан роботи — задачі 68–69 (28.11.2026, вечір, Claude Code)
+- 68: акаунт без пароля (фраза з 12 слів, шифрування на пристрої; `supabase/account_vault.sql` виконано в Supabase, наскрізно перевірено). Журнал: `docs/WORK_JOURNAL_68.md`.
+- 69: стратегія `root_frontier` — типова поза пілотом.
+  - Дослідження: `docs/research/root-frontier/` (преєстрація, frozen.json, results.json, curve.json); відтворення: `py scripts/research_root_frontier.py dev|test|curve --data-root <знімок 625781c>`.
+  - Робота МАН: п. 3.3, додаток Г (генерується `scripts/build_root_frontier_appendix.py`).
+  - Обсяг основного тексту — рівно 20 с., резерву немає: будь-яке додавання вимагає рівного скорочення.
+  - Журнал: `docs/WORK_JOURNAL_69.md`.
+- Відкрите: `tests/test_sim_reproducible.py` залежить від `math_items.json`/`seed_content.json`. Сесія 67 записала, що він падав, поки ці файли перезаписували; після відновлення файлів — див. результат `check_all` у журналі 69.

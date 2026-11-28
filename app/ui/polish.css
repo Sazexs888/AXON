@@ -117,9 +117,9 @@
 dialog:focus,dialog:focus-visible{outline:none}
 dialog[open]:not(.more-menu){animation:ui-dialog-in .22s var(--ui-ease)}
 /* These two dialogs had no styles at all (browser default: white 3px frame on black). */
-#exam-mode-dialog,#pilot-consent{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.45)}
-#exam-mode-dialog::backdrop,#pilot-consent::backdrop{background:rgba(8,10,18,.6);backdrop-filter:blur(4px)}
-#pilot-consent{padding:20px}
+#exam-mode-dialog,#pilot-consent,#account-dialog{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.45)}
+#exam-mode-dialog::backdrop,#pilot-consent::backdrop,#account-dialog::backdrop{background:rgba(8,10,18,.6);backdrop-filter:blur(4px)}
+#pilot-consent,#account-dialog{padding:20px}
 #exam-mode-dialog .exam-mode-sheet{min-width:0}
 #exam-mode-dialog button{line-height:1.35}
 #exam-mode-dialog button :is(small,span,p){display:block;margin-top:4px;line-height:1.4}
