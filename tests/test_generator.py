@@ -65,9 +65,17 @@ class GeneratedBankTests(unittest.TestCase):
                         self.assertEqual(set(item["choices"]), expected_options)
                         self.assertEqual(item["choices"][item["answer"]], expected_rendered[0])
                         has_fraction_notation = [r"\dfrac{" in value for value in item["choices"]]
-                        self.assertTrue(all(has_fraction_notation) or not any(has_fraction_notation))
+                        # Rule changed 27.11.2026 (task 65 live pilot finding): a whole number is shown as «5»,
+                        # not «5/1», so one fraction item may mix \dfrac options and integers. The check stays
+                        # strict: every option must use its own natural notation, and \dfrac only in fraction items.
                         if any(has_fraction_notation):
                             self.assertEqual(template.get("verify"), "fraction_add")
+                        # All-decimal items («1,5», «0,75») stay all-decimal; once ordinary fractions are used,
+                        # each non-whole value must be a \dfrac and each whole value a plain number.
+                        if template.get("verify") == "fraction_add" and any(has_fraction_notation):
+                            for value, rendered in zip(values, expected_rendered):
+                                whole = getattr(value, "denominator", 1) == 1
+                                self.assertEqual(r"\dfrac{" in rendered, not whole, rendered)
                             self.assertTrue(all("/" not in re.sub(r"\\dfrac\{[^{}]+\}\{[^{}]+\}", "", value) for value in item["choices"]))
                         self.assertEqual(sum(mid is None for mid in item["choice_misconceptions"]), 1)
 

@@ -256,5 +256,19 @@
 - Етапи 1–6 `docs/CLAUDE_CODE_TASK_65.md` зроблено. Звіт: `docs/WORK_JOURNAL_65.md`, живий пілот: `docs/pilot/LIVE_CHECK_2026-11.md`.
 - Інструменти на ноутбуці (портативно, `%LOCALAPPDATA%\Programs\dev-tools`): Node 26.13.1, PortableGit 2.56.1, Firefox 161, geckodriver 0.37.1, Lighthouse 12.8.2; pytest у Python 3.13. Шляхи — у PATH користувача.
 - Перевірки: Node 368/368; pytest 279 + 1423 subtests; `check_all.py --browser` 111 OK (10/10 Firefox), HMT SKIP.
-- Відкрите: етап 7 (публікація) чекає «так» автора; автор підтверджує рядки P29 у Supabase; ручна перевірка `start_axon.bat` офлайн; знахідки контенту в `OWNER_NOTES.md` (2026-11-25).
+- Етап 7 (27.11.2026): на GitHub опубліковано `4547056` і `5af2211` (фікс 404 ілюстрацій уроків у Pages-збірці), обидва workflow success. Клон для публікації — `C:\AXON-repo`; push лише з `-c credential.helper= -c credential.helper=manager` або у вкладці термінала автора.
+- Відкрите: лічильник «Надіслано в базу дослідження» на живому сайті не перевірено (потребує вступу в пілот); автор підтверджує рядки P29 у Supabase; ручна перевірка `start_axon.bat` офлайн; знахідки контенту в `OWNER_NOTES.md` (2026-11-25).
 - Список файлів для публікації: `docs/WORK_JOURNAL_65.md`, розділ «Файли для публікації».
+
+## Поточний стан роботи — задача 66 (28.11.2026, Claude Code)
+- Аудит №25: `docs/CLAUDE_AUDIT_25.md`. Завдання: `docs/CLAUDE_CODE_TASK_66.md`. Звіт і переоцінка: `docs/WORK_JOURNAL_66.md`.
+- Етапи 1–5 зроблено. Оцінка **93/100** (була 67,5). Стеля без учителя (1d) і без фізичного телефона — 95.
+  - 1b = 8: три незалежні вибірки (seed 67/68/69) дали 2/1/2 дефекти з 40. Знайдене виправлено, але частка дефектів у банках Gemini/vektor1 — близько 4 %.
+  - Наступний крок для 95: систематичний прохід банків за типами вад (див. `OWNER_NOTES.md`, «Знайдено Claude Code — 2026-11-28»).
+- Курс: 178 уроків за стандартом (математика 50, історія 41, українська 42, англійська 45).
+  - Нові уроки збираються зі специфікацій: `py scripts/build_course_lessons.py data/course_specs/<batch>.py`, перевірка `--check`.
+  - JSON уроків руками не редагувати: `tests/test_course_specs.py` порівнює їх із чистою збіркою.
+- Код: модулі коду ≤ 400 рядків. Файли персонажів `pets/<id>.js` — піксельні дані. Аудит приймачів: `node scripts/audit_html_sinks.mjs`, таблиця `docs/HTML_SINKS.md`.
+- Вибірка контенту: `py scripts/sample_content.py --seed N --per-subject 10 --out tmp/...`; щоразу брати новий seed.
+- Перевірки 28.11: `check_all --browser` 132 OK + HMT SKIP, Node 570/570.
+- Публікація: через клон `C:\AXON-repo` (подробиці — `WORK_JOURNAL_66.md`, «Публікація»). Зупинка: 🔍 ПРОВЕРКА CLAUDE №26.

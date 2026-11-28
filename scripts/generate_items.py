@@ -72,7 +72,10 @@ def format_fraction(value: Fraction) -> str:
 
 
 def format_fraction_option(value: Fraction) -> str:
-    """Render every choice as a fraction when a fraction item needs that notation."""
+    """Render every choice as a fraction when a fraction item needs that notation.
+    A whole number stays a whole number: «1», not «1/1» (found in the live pilot check, 25.11.2026)."""
+    if value.denominator == 1:
+        return value_text(value.numerator)
     return rf"\dfrac{{{str(value.numerator).replace('-', '−')}}}{{{value.denominator}}}"
 
 
@@ -200,6 +203,8 @@ def instantiate(template: dict, rng: random.Random, index: int, misconceptions: 
     displayed = format_values(candidates, allow_fraction)
     if any(value == "0" and template.get("reject_zero_distractor", False) for value in candidates):
         raise ValueError("нульовий тривіальний дистрактор")
+    if template.get("verify") == "rectangle_perimeter" and values.get("a") == values.get("b"):
+        raise ValueError("сторони прямокутника мають бути різними (інакше це квадрат)")
     if template.get("verify") == "box_volume" and len({values.get(k) for k in ("a", "b", "c")}) != 3:
         raise ValueError("розміри паралелепіпеда мають бути різними")
     if template.get("verify") == "triangle_angle" and any(value <= 0 or value >= 180 for value in candidates):

@@ -35,7 +35,8 @@ def verify_pages(destination: Path) -> None:
                 raise ValueError(f"У Pages лишилося посилання на локальний сервер: {path.relative_to(destination)}")
             if "sk-ant-api03-" in text or "sk-proj-" in text:
                 raise ValueError(f"У Pages виявлено схожий на секрет ключ: {path.relative_to(destination)}")
-    app_source = (app / "app.js").read_text(encoding="utf-8")
+    # Since task 66 app.js is split into app_*.js modules; the registration lives in app_init.js.
+    app_source = "\n".join(path.read_text(encoding="utf-8") for path in sorted(app.glob("app*.js")))
     if "serviceWorker.register('sw.js'" not in app_source:
         raise ValueError("Service worker має реєструватися відносно /app/.")
     manifest = json.loads((app / "manifest.webmanifest").read_text(encoding="utf-8"))

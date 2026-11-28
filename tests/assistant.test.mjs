@@ -20,20 +20,24 @@ test('offline assistant unlocks concrete steps after an attempt', () => {
 });
 
 import fs from 'node:fs';
+// app.js was split into modules in task 66; appSource() reads all of them (see tests/app_source.mjs).
+import {appSource} from './app_source.mjs';
 
 test('assisted answers are marked, scored separately, and weighted lower in BKT', () => {
-  const source = fs.readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const source = appSource();
   assert.match(source, /assisted:\s*Boolean\(assisted\)/);
   assert.match(source, /selfScore:\s*assisted \? 0/);
   // BKT weighting of assisted answers lives in core/bkt.js applyAttempt (behavioural test in core_refactor.test.mjs).
-  assert.match(source, /applyAttempt\(scratch, \{topic: question\.topic, skills: questionSkills, correct, assisted\}, bkt\)/);
+  // Task 66: shared app state is read through ctx in the split modules, so `bkt` may appear as `ctx.bkt`.
+  assert.match(source, /applyAttempt\(scratch, \{topic: question\.topic, skills: questionSkills, correct, assisted\}, (?:ctx\.)?bkt\)/);
   assert.match(source, /if \(!pick\.assisted\) selfScore \+= result\.score/);
 });
 
 test('help controls mark the current response as assisted', () => {
-  const source = fs.readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const source = appSource();
   assert.match(source, /session\.helpUsed\s*=\s*true/);
-  assert.match(source, /assisted:\s*Boolean\(session\.helpUsed\)/);
+  // Task 66: `session` is read through ctx in the split modules.
+  assert.match(source, /assisted:\s*Boolean\((?:ctx\.)?session\.helpUsed\)/);
 });
 
 test('pet menu exposes stepwise help without revealing an exam answer early', () => {
@@ -117,7 +121,7 @@ test('reference drawer loads merged offline banks and builds tables with DOM', (
 });
 
 test('profile-only RGB controls do not abort startup on other pages', () => {
-  const app = fs.readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const app = appSource();
   assert.match(app, /\$\('#custom-accent'\)\?\.addEventListener/);
   assert.match(app, /\$\('#reset-custom-accent'\)\?\.addEventListener/);
 });

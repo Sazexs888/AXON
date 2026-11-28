@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {emptyStateMarkup, escapeAttr, resultRing} from '../app/dom.js';
+// app.js was split into modules in task 66; appSource() reads all of them (see tests/app_source.mjs).
+import {appSource} from './app_source.mjs';
 
 test('attribute escaping protects quoted values from breaking out of markup', () => {
   assert.equal(escapeAttr('x" onmouseover="alert(1)&<'), 'x&quot; onmouseover=&quot;alert(1)&amp;&lt;');
@@ -8,7 +10,7 @@ test('attribute escaping protects quoted values from breaking out of markup', ()
 
 test('subject and recommendation IDs are escaped at HTML attribute boundaries', async () => {
   const {readFileSync} = await import('node:fs');
-  const source = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const source = appSource();
   const subjectView = readFileSync(new URL('../app/views/subjects.js', import.meta.url), 'utf8');
   assert.match(subjectView, /data-subject="\$\{escapeAttr\(subject\.id\)\}"/);
   assert.match(subjectView, /data-practice-subject="\$\{escapeAttr\(subject\.id\)\}"/);

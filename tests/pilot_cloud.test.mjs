@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {createPilotCloud, cloudConfigured, describeCloudStatus} from '../app/pilot_cloud.js';
 import {susScore, SUS_ITEMS} from '../app/pilot_sus.js';
 import {PILOT_CLOUD} from '../app/pilot_config.js';
+// app.js was split into modules in task 66; appSource() reads all of them (see tests/app_source.mjs).
+import {appSource} from './app_source.mjs';
 
 const config = {supabaseUrl: 'https://abcd1234.supabase.co', anonKey: 'x'.repeat(40)};
 function memoryStorage() { const m = new Map(); return {getItem: k => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v))}; }
@@ -120,7 +122,7 @@ test('consent dialog and PRIVACY.md name the same uploaded data and the same rea
     assert.ok(consent.includes(phrase), `consent lacks «${phrase}»`);
     assert.ok(pilotPrivacy.includes(phrase), `PRIVACY.md pilot section lacks «${phrase}»`);
   }
-  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const app = appSource();
   assert.match(app, /Читати їх може лише дослідник/);
   assert.match(pilotPrivacy, /читати їх може тільки дослідник/);
 });

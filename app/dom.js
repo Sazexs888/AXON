@@ -12,6 +12,8 @@ export function escapeHTML(value) {
 // five characters escaped.
 export const escapeAttr = escapeHTML;
 export function resultRing(earned, maximum, label = 'Результат') {
+  // Numbers are interpolated into markup below; coerce so a malformed caller can never inject text (task 66).
+  earned = Number(earned) || 0; maximum = Number(maximum) || 0;
   const ratio = maximum > 0 ? Math.max(0, Math.min(1, earned / maximum)) : 0;
   const pct = Math.round(ratio * 100);
   return `<div class="result-ring-row"><span class="result-ring" role="img" aria-label="${escapeHTML(label)}: ${pct}%" style="--result-pct:${pct}%"><b>${pct}%</b></span><span><b>${escapeHTML(label)}</b><small>${earned} із ${maximum} балів</small></span></div>`;

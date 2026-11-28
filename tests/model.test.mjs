@@ -364,6 +364,8 @@ test('unsupported recommender variants from imported state are repaired safely',
 
 // ---------- stage 4 audit: two-probe diagnostic checks ----------
 import {hypothesisText, normalizeHypotheses} from '../app/model.js';
+// app.js was split into modules in task 66; appSource() reads all of them (see tests/app_source.mjs).
+import {appSource} from './app_source.mjs';
 
 test('initial mistake only opens the check; two distinct probes give the three outcomes', () => {
   const {hypothesis} = openHypothesis([], {topic: 'math.functions', prerequisite: 'math.linear_equations', question: 'm1', triggerAttempt: 't'}, 1);
@@ -446,7 +448,7 @@ test('removed material uploads do not return to persisted application state', as
   const {defaultState} = await import('../app/app_state.js');
   assert.equal(Object.hasOwn(defaultState(), 'uploads'), false);
   assert.equal(defaultState().onboardingDone, false);
-  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const app = appSource();
   const store = readFileSync(new URL('../app/state_store.js', import.meta.url), 'utf8');
   assert.match(store, /delete loaded\.uploads/);
   assert.match(store, /delete rest\.uploads/);
@@ -455,7 +457,7 @@ test('removed material uploads do not return to persisted application state', as
 
 test('first-run guide offers a skippable three-step start without internal method jargon', () => {
   const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
-  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const app = appSource();
   assert.match(html, /id="first-run-dialog"/);
   assert.match(html, /id="onboarding-to-placement"/);
   assert.match(html, /id="onboarding-to-subjects"/);
@@ -475,7 +477,7 @@ test('topic labels use correct Ukrainian plural forms and answer review stays in
   const forms = ['навчальна тема', 'навчальні теми', 'навчальних тем'];
   assert.deepEqual([1, 2, 5, 11, 21].map(n => pluralUk(n, forms)),
     ['навчальна тема', 'навчальні теми', 'навчальних тем', 'навчальних тем', 'навчальна тема']);
-  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const app = appSource();
   const css = readFileSync(new URL('../app/styles.css', import.meta.url), 'utf8');
   assert.match(app, /function masteryDeltaMarkup\(/);
   assert.match(app, /function placementDeltaMarkup\(/);
@@ -803,7 +805,7 @@ test('weekly plan alternates subjects while prioritizing weaker topics and uses 
 
 test('accessibility hooks found in browser QA stay in the markup and code', () => {
   const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
-  const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+  const app = appSource();
   const css = readFileSync(new URL('../app/styles.css', import.meta.url), 'utf8');
   // every switch has a visible label it points to
   for (const [, tag] of html.matchAll(/(<button[^>]*role="switch"[^>]*>)/g)) {

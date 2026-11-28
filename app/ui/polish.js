@@ -2,6 +2,7 @@
 // re-binding them: original buttons/inputs are *moved*, so every listener that
 // app.js attached keeps working. Safe to load more than once.
 import {GEMINI_THEMES} from '../gemini_themes.js';
+import {escapeHTML} from '../dom.js';
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
@@ -79,7 +80,8 @@ function enhanceMoreMenu() {
       const title = MORE_TITLES[page] || button.textContent.trim();
       button.classList.add('ui-more-item');
       button.setAttribute('aria-label', title);
-      button.innerHTML = `<span class="ui-more-icon">${icon(meta.icon)}</span><b>${title}</b>${meta.hint ? `<small>${meta.hint}</small>` : ''}`;
+      // title may fall back to the button's own text (decoded by textContent), so escape it again (task 66).
+      button.innerHTML = `<span class="ui-more-icon">${icon(meta.icon)}</span><b>${escapeHTML(title)}</b>${meta.hint ? `<small>${escapeHTML(meta.hint)}</small>` : ''}`;
       grid.append(button);
     }
   }
@@ -132,7 +134,7 @@ function enhancePracticeModes() {
     const group = document.createElement('div');
     group.className = 'ui-mode-group';
     group.dataset.subject = id;
-    group.innerHTML = `<h3>${title}</h3><div class="ui-mode-list"></div>`;
+    group.innerHTML = `<h3>${escapeHTML(title)}</h3><div class="ui-mode-list"></div>`;
     const list = $('.ui-mode-list', group);
     // Order: block 2026 → numbered variants → banks.
     const rank = b => (/^officialExam/.test(b.dataset.mode) ? 0 : /^mock/.test(b.dataset.mode) ? 1 : 2);
@@ -196,7 +198,7 @@ function makePanel(id, glyph, title, text) {
   const panel = document.createElement('section');
   panel.className = 'panel settings-panel';
   panel.dataset.uiPanel = id;
-  panel.innerHTML = `<div class="settings-title"><span class="settings-icon">${glyph}</span><div><h3>${title}</h3><p>${text}</p></div></div>`;
+  panel.innerHTML = `<div class="settings-title"><span class="settings-icon">${escapeHTML(glyph)}</span><div><h3>${escapeHTML(title)}</h3><p>${escapeHTML(text)}</p></div></div>`;
   return panel;
 }
 

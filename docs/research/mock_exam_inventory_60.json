@@ -22,29 +22,29 @@
       },
       "topics": 8,
       "draft_questions": 2200,
-      "missing_answer": 418
+      "missing_answer": 423
     },
     "math": {
-      "question_count": 1440,
+      "question_count": 1581,
       "difficulty": {
-        "1": 439,
-        "2": 650,
-        "3": 351
+        "1": 486,
+        "2": 697,
+        "3": 398
       },
-      "topics": 17,
-      "draft_questions": 1440,
-      "missing_answer": 360
+      "topics": 18,
+      "draft_questions": 1581,
+      "missing_answer": 389
     },
     "ukrainian": {
       "question_count": 1980,
       "difficulty": {
-        "1": 542,
-        "2": 986,
-        "3": 452
+        "1": 554,
+        "2": 990,
+        "3": 436
       },
       "topics": 7,
       "draft_questions": 1980,
-      "missing_answer": 478
+      "missing_answer": 470
     }
   },
   "mock_variants": [

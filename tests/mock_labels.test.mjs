@@ -3,8 +3,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+// app.js was split into modules in task 66; appSource() reads all of them (see tests/app_source.mjs).
+import {appSource} from './app_source.mjs';
 
-const app = readFileSync(new URL('../app/app.js', import.meta.url), 'utf8');
+const app = appSource();
 const manifest = JSON.parse(readFileSync(new URL('../data/generated/vektor1/manifest.json', import.meta.url), 'utf8'));
 const hidden = new Set(manifest.hidden_ids || []);
 
