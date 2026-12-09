@@ -89,6 +89,10 @@ class TestRealOfflineAndTopics(unittest.TestCase):
             p = ROOT / "docs/man/figures" / name
             self.assertTrue(p.is_file() and "<svg" in p.read_text(encoding="utf-8"), name)
         poster = ROOT / "docs/man/poster/AXON_poster_A0.pdf"
+        if not poster.exists():
+            # The PDF is a local build output (it carries the author's photo) and is
+            # git-ignored, so a fresh checkout such as CI has no copy to check.
+            self.skipTest("poster PDF is built locally and not committed")
         self.assertTrue(poster.is_file() and poster.stat().st_size > 10000)
 
 
