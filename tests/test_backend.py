@@ -325,6 +325,7 @@ class ContentTests(unittest.TestCase):
             self.assertTrue(any("Мала кількість учасників" in warning for warning in result["warnings"]))
 
     def test_static_build_has_relative_content_and_root_service_worker_scope(self):
+        (ROOT / "tmp").mkdir(exist_ok=True)  # tmp/ is git-ignored, absent in a fresh checkout
         with tempfile.TemporaryDirectory(dir=ROOT / "tmp") as folder:
             output = Path(folder) / "site"
             build_static(output)

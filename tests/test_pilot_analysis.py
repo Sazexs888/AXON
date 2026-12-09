@@ -19,6 +19,7 @@ class PilotAnalysisTests(unittest.TestCase):
         payload = {"format": "vektor-pilot", "version": 1, "participantId": "P01",
                    "attempts": [{"timestamp_utc": "2026-11-23T00:00:00Z", "correct": None,
                                  "subject_id": "math", "topic_id": "math.topic"}]}
+        (ROOT / "tmp").mkdir(exist_ok=True)  # tmp/ is git-ignored, absent in a fresh checkout
         with tempfile.TemporaryDirectory(dir=ROOT / "tmp") as folder:
             path = Path(folder) / "vektor-pilot-P01.json"
             path.write_text(json.dumps(payload), encoding="utf-8")

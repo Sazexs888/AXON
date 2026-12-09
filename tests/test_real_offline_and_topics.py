@@ -85,6 +85,10 @@ class TestRealOfflineAndTopics(unittest.TestCase):
         )
 
     def test_new_figures_and_poster_exist(self) -> None:
+        if not (ROOT / "docs/man/figures").is_dir():
+            # docs/man/ (paper figures, poster) is git-ignored: it exists only in the
+            # author's working copy, so a fresh checkout such as CI has nothing to check.
+            self.skipTest("docs/man/ is local-only and not committed")
         for name in ("fig_2_1.svg", "fig_3_1.svg", "fig_3_2.svg", "fig_d_1.svg", "fig_d_2.svg"):
             p = ROOT / "docs/man/figures" / name
             self.assertTrue(p.is_file() and "<svg" in p.read_text(encoding="utf-8"), name)
