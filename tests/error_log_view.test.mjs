@@ -54,5 +54,5 @@ test('each logged mistake can be solved again in one click', () => {
   const attempt = {id: 'a1', question: 'q1', topic: 'math.numbers', timestamp: Date.UTC(2026, 10, 11), mode: 'learn', answer: 3};
   const {view, fields} = setup({attempts: [attempt], hypotheses: [], errorLogClearedAt: 0});
   view.renderErrorLog();
-  assert.match(fields['error-log'].innerHTML, /data-open-question="q1"[^>]*>Розв’язати ще раз/);
+  assert.match(fields['error-log'].innerHTML, /data-open-similar="q1"[^>]*>Розв’язати ще раз/);
 });

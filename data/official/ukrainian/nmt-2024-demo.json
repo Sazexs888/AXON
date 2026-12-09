@@ -23,7 +23,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.phonetics",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -86,7 +86,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.phonetics",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -151,7 +151,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.spelling",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -214,7 +214,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.spelling",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -277,7 +277,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.spelling",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -340,7 +340,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.spelling",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -406,7 +406,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.spelling",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -469,7 +469,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.spelling",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -535,7 +535,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.word_formation",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -661,7 +661,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.syntax",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -729,7 +729,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.punctuation",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -797,7 +797,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.punctuation",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -1002,7 +1002,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.morphology",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -1070,7 +1070,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.morphology",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -1138,7 +1138,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.morphology",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -1206,7 +1206,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.syntax",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {
@@ -1274,7 +1274,7 @@
       "points": 1,
       "max_score": 1,
       "verified": "key_only",
-      "topic": "ukr.lexis",
+      "topic": "ukr.syntax",
       "skills": [],
       "skills_source": "codex_estimate",
       "difficulty": {

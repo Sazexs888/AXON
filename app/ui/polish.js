@@ -370,13 +370,101 @@ function decorateThemes(root) {
   }
 }
 
+
+/* ---------- Practice: keep the check button reachable on phones ---------- */
+// After picking an answer the "Перевірити відповідь" button is often below the fold
+// on small screens; bring it into view (only if hidden, never jumping upwards).
+function enhanceAnswerReach() {
+  if (document.body.dataset.answerReach) return;
+  document.body.dataset.answerReach = '1';
+  document.addEventListener('click', event => {
+    if (!event.target.closest?.('.answer-option')) return;
+    const submit = document.getElementById('submit-answer');
+    if (!submit || submit.disabled || submit.hidden || !submit.offsetParent) return;
+    requestAnimationFrame(() => {
+      const rect = submit.getBoundingClientRect();
+      const bottomBar = document.querySelector('.bottom-nav')?.getBoundingClientRect().height || 0;
+      if (rect.bottom <= innerHeight - bottomBar - 8 && rect.top >= 0) return;
+      if (rect.top < 0) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || document.body.classList.contains('reduce-motion');
+      scrollBy({top: rect.bottom - (innerHeight - bottomBar) + 16, behavior: reduce ? 'auto' : 'smooth'});
+    });
+  });
+}
+
+
+/* ---------- Accessibility patches for static markup ---------- */
+// axe: aria-label on a plain <div> is prohibited. The activity heatmap is a picture whose
+// cells are aria-hidden, so it is an image with a label. (Proper fix: role="img" in index.html.)
+function enhanceA11y() {
+  const heatmap = document.getElementById('activity-heatmap');
+  if (heatmap && !heatmap.hasAttribute('role')) heatmap.setAttribute('role', 'img');
+}
+
+
+/* ---------- Formula-only answers get a spoken name ---------- */
+// A button whose only content is a KaTeX formula has no accessible name for axe and is read
+// unevenly by screen readers (MathML support varies). Give such buttons an aria-label built from
+// the TeX source: "Б: 3 поділити на 4". Mixed text+formula options already have a name and stay as they are.
+const TEX_WORDS = [
+  [/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1 поділити на $2'],
+  [/\\sqrt\[(\d+)\]\{([^{}]*)\}/g, 'корінь $1-го степеня з $2'],
+  [/\\sqrt\{([^{}]*)\}/g, 'корінь з $1'],
+  [/\\log_\{?([^{}\s]+)\}?/g, 'логарифм за основою $1 від '],
+  [/\^\{?\\circ\}?/g, ' градусів'],
+  [/\^\{([^{}]*)\}/g, ' у степені $1'],
+  [/\^(\w)/g, ' у степені $1'],
+  [/_\{([^{}]*)\}/g, ' $1'],
+  [/\\(?:cdot|times)/g, ' помножити на '],
+  [/\\le(?:q|qslant)?\b/g, ' менше або дорівнює '],
+  [/\\ge(?:q|qslant)?\b/g, ' більше або дорівнює '],
+  [/\\ne(?:q)?\b/g, ' не дорівнює '],
+  [/\\infty/g, 'нескінченність'],
+  [/\\pi/g, ' пі '],
+  [/\\(sin|cos|tg|ctg|tan|cot|ln|lg)\b/g, ' $1 '],
+  [/\{,\}/g, ','],
+  [/\\(?:left|right|,|;|!|quad|text|mathrm|displaystyle)/g, ' '],
+  [/\\[a-zA-Z]+/g, ' '],
+  [/[{}$]/g, ''],
+];
+function speakTex(tex) {
+  let out = tex;
+  for (let i = 0; i < 3; i += 1) for (const [re, rep] of TEX_WORDS.slice(0, 3)) out = out.replace(re, rep); // nested fractions/roots
+  for (const [re, rep] of TEX_WORDS) out = out.replace(re, rep);
+  return out.replace(/-/g, ' мінус ').replace(/\s+/g, ' ').trim();
+}
+function nameFormulaOption(button) {
+  if (button.hasAttribute('aria-label')) return;
+  const copy = button.querySelector('.answer-option-copy') || button;
+  if (!copy.querySelector('.katex')) return;
+  const clone = copy.cloneNode(true);
+  clone.querySelectorAll('.katex').forEach(k => k.remove());
+  if (clone.textContent.trim()) return; // has ordinary text too
+  const parts = [...copy.querySelectorAll('annotation[encoding="application/x-tex"]')].map(a => speakTex(a.textContent));
+  if (!parts.length) return;
+  const letter = button.querySelector('.answer-letter')?.textContent.trim();
+  button.setAttribute('aria-label', `${letter ? `${letter}: ` : ''}${parts.join(' ')}`);
+}
+function enhanceFormulaAnswers() {
+  if (document.body.dataset.formulaNames) return;
+  document.body.dataset.formulaNames = '1';
+  const run = root => root.querySelectorAll?.('.answer-option').forEach(nameFormulaOption);
+  run(document);
+  new MutationObserver(records => records.forEach(r => r.addedNodes.forEach(n => {
+    if (n.nodeType !== 1) return;
+    if (n.matches('.answer-option')) nameFormulaOption(n); else run(n);
+  }))).observe(document.body, {childList: true, subtree: true});
+}
+
 /* ---------- Boot ---------- */
 function boot() {
   injectStyles();
-  const steps = [enhanceSidebar, enhanceMoreMenu, enhancePracticeModes, enhanceSettings];
+  const steps = [enhanceSidebar, enhanceMoreMenu, enhancePracticeModes, enhanceSettings, enhanceAnswerReach, enhanceA11y, enhanceFormulaAnswers];
   for (const step of steps) {
     try { step(); } catch (error) { console.warn('[ui/polish]', step.name, error); }
   }
+  // Decorative motion (count-up, streak chip, bursts) loads lazily, off the critical path.
+  import('./motion_fx.js').catch(error => console.warn('[ui/polish] motion_fx', error));
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, {once: true});
 else boot();

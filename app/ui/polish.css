@@ -115,7 +115,7 @@
 
 /* ---------- Dialogs ---------- */
 dialog:focus,dialog:focus-visible{outline:none}
-dialog[open]:not(.more-menu){animation:ui-dialog-in .22s var(--ui-ease)}
+dialog[open]:not(.more-menu):not(#first-run-dialog){animation:ui-dialog-in .22s var(--ui-ease)}
 /* These two dialogs had no styles at all (browser default: white 3px frame on black). */
 #exam-mode-dialog,#pilot-consent,#account-dialog{width:min(500px,calc(100vw - 28px));max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.45)}
 #exam-mode-dialog::backdrop,#pilot-consent::backdrop,#account-dialog::backdrop{background:rgba(8,10,18,.6);backdrop-filter:blur(4px)}
@@ -159,7 +159,7 @@ body[data-theme="light"] .assistant-toggle{color:color-mix(in srgb,var(--accent)
    traps position:fixed children under the bottom nav. Keep only the entry frames. */
 .page.active{animation-fill-mode:backwards!important}
 .reference-body table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
-.reference-body :is(td,th){min-width:96px;vertical-align:top}
+.reference-body table:not(.nmt-squares-table):not(.nmt-mini-table) :is(td,th){min-width:96px;vertical-align:top}
 @media (max-width:600px){#reference-drawer{padding-bottom:calc(18px + env(safe-area-inset-bottom))}body:has(#reference-drawer:not([hidden])) .bottom-nav{visibility:hidden}}
 
 /* Reference drawer: dictionaries as collapsible groups. */
@@ -192,7 +192,7 @@ body[data-theme="light"] .assistant-toggle{color:color-mix(in srgb,var(--accent)
   .ui-mode-groups{grid-template-columns:1fr}
   /* Practice: the 2-column aside used to push the whole layout ~16 px past the screen. */
   .practice-layout{grid-template-columns:minmax(0,1fr)!important}
-  .practice-aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))!important}
+  .practice-aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))!important}
   .practice-aside>*,.question-panel{min-width:0}
   .summary-card,.insight-summary>*{min-width:0;overflow-wrap:anywhere}
   .question-top{flex-direction:column;align-items:stretch;gap:10px}
@@ -219,7 +219,7 @@ body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{an
 .sidebar{overflow-y:auto;scrollbar-width:thin}
 @media (max-height:860px){.sidebar .support-card{display:none}}
 /* Touch hover must not look like a second selection. */
-@media (hover:none){.matching-option:hover:not(:disabled):not(.selected){border-color:var(--line);background:var(--surface-2)}.answer-option:hover:not(.selected){border-color:rgba(255,255,255,.075);background:transparent}}
+@media (hover:none){.matching-option:hover:not(:disabled):not(.selected){border-color:var(--line);background:var(--surface-2)}.answer-option:hover:not(.selected){border-color:rgba(255,255,255,.075);background:transparent}body[data-theme="light"] .answer-option:hover:not(.selected){border-color:var(--line);background:var(--surface-2)}}
 /* Exam history */
 .exam-history-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .exam-history-row:last-child{border-bottom:0}
@@ -341,3 +341,56 @@ body[data-theme] .answer-feedback.wrong .feedback-key b{color:var(--correct-text
 select,#page-settings input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){min-height:44px}
 .assistant-toggle,.practice-subject-item{min-height:40px}
 #save-question,#flag-question{min-height:44px;min-width:44px}
+.theme-options{grid-template-columns:repeat(auto-fill,minmax(162px,1fr))}
+.theme-options button{min-width:0;overflow-wrap:anywhere}
+.topic-row{grid-template-columns:32px minmax(0,1fr) minmax(72px,110px) minmax(44px,max-content)}
+.topic-percent{max-width:190px;text-align:right;line-height:1.25}
+@media(max-width:600px){.topic-row{grid-template-columns:28px minmax(0,1fr) minmax(56px,80px) minmax(44px,auto)}.topic-percent{max-width:125px;font-size:12px}}
+.top-auth-cta{display:inline-flex;align-items:center;gap:6px;flex-shrink:0}
+.top-auth-cta[hidden],.top-avatar[hidden]{display:none!important}
+.top-auth-btn{min-height:36px;padding:6px 12px;font-size:13px;white-space:nowrap}
+@media(max-width:520px){.topbar{padding:0 10px;gap:6px}body .topbar .theme-open,body .topbar .streak-pill{display:none}.top-actions{gap:4px}.top-auth-btn{padding:4px 8px;font-size:12px;min-height:32px}}
+.settings-gear-link{margin-bottom:6px;font-weight:600}
+.avatar.has-photo,.top-avatar.has-photo{background-size:cover;background-position:center;color:transparent}
+.media-upload-row{flex-wrap:wrap;gap:8px}
+.media-upload-actions{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+#axon-custom-bg-layer{position:fixed;inset:0;z-index:-2;background-color:var(--bg);background-size:cover;background-position:center;background-repeat:no-repeat;pointer-events:none}
+body.has-custom-bg{background-color:transparent!important}
+
+/* ---------- Motion FX (ui/motion_fx.js): count-up, streak chip, bursts ---------- */
+.fx-counting{font-variant-numeric:tabular-nums}
+.fx-burst{position:fixed;width:0;height:0;pointer-events:none;z-index:60}
+.fx-burst i{position:absolute;left:0;top:0;border-radius:2px;opacity:0;animation:fx-particle .9s var(--ui-ease) forwards}
+@keyframes fx-particle{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 24px)) rotate(var(--rot)) scale(1)}}
+.fx-streak{position:fixed;left:50%;top:84px;z-index:61;padding:8px 16px;border-radius:999px;background:linear-gradient(135deg,#ff9f43,#ff6b6b);color:#fff;font-weight:800;font-size:15px;box-shadow:0 10px 28px rgba(255,107,107,.35);pointer-events:none;opacity:0;transform:translate(-50%,-12px) scale(.9)}
+.fx-streak.is-on{animation:fx-streak 1.8s var(--ui-spring) forwards}
+@keyframes fx-streak{0%{opacity:0;transform:translate(-50%,-12px) scale(.8)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%{transform:translate(-50%,0) scale(1)}82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.fx-burst{display:none}.fx-streak.is-on{animation:none;opacity:1;transform:translate(-50%,0)}}
+body.reduce-motion .fx-burst,:root[data-reduce-motion="true"] .fx-burst{display:none}
+body.reduce-motion .fx-streak.is-on,:root[data-reduce-motion="true"] .fx-streak.is-on{animation:none;opacity:1;transform:translate(-50%,0)}
+
+/* Hero: on mid-width screens (sidebar visible, card < ~880px) the centred atom covered the intro text.
+   Shift the atom into the right half and pull its labels to the edge. */
+@media (min-width:601px) and (max-width:1180px){.hero-atom{left:auto;width:52%}.atom-label-top{right:3%}.atom-label-bottom{right:2%}}
+/* Phones: keep the check button clear of the floating pet in the practice row (hint link + check).
+   The exam row (save + skip) needs the full width, so it is left alone. */
+@media (max-width:600px){body:has(.pet-widget) .question-actions:has(> .subtle-button:not([hidden])){padding-right:52px}}
+/* Screen-enter slides briefly pushed .page-intro ~90px past the right edge, flashing a
+   horizontal scrollbar on desktop. clip (not hidden) keeps sticky headers working. */
+.content-wrap{overflow-x:clip}
+/* Practice mode chips scroll sideways on phones; fade the right edge so the cut-off chip reads as "more". */
+@media (max-width:600px){.practice-mode-primary{mask-image:linear-gradient(90deg,#000 86%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent);padding-right:28px;scroll-padding-inline:12px}}
+/* Summaries: the print button sat flush against the search label. */
+#page-summaries #print-summaries{margin:4px 0 14px}
+/* Placement result: the action buttons of one topic ran straight into the next topic. */
+#placement-result ol{display:grid;gap:14px;padding-left:1.3em}
+#placement-result ol .quiz-actions{margin-top:8px;flex-wrap:wrap;gap:8px}
+#placement-result .placement-more{list-style:none;margin-left:-1.3em;color:var(--muted)}
+#placement-result .mastery-delta{margin-top:18px}
+#placement-result [data-placement-practice]{padding:6px 12px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:10px;background:var(--accent-wash);color:var(--text);font-weight:650}
+/* Tap ripple (motion_fx.js): accent wave on every tap, all themes and UI styles; only transform/opacity animate. */
+.fx-tap-layer{position:fixed;pointer-events:none;overflow:hidden;z-index:2147483000;isolation:isolate}
+.fx-tap-wave{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,color-mix(in oklab,currentColor 42%,transparent) 0,color-mix(in oklab,currentColor 20%,transparent) 42%,transparent 66%),radial-gradient(circle,color-mix(in oklab,var(--accent,#7c5cff) 22%,transparent) 0,transparent 70%);transform:scale(0);opacity:1;animation:fx-tap-wave .7s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fx-tap-wave{0%{transform:scale(0);opacity:1}55%{opacity:.85}100%{transform:scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx-tap-layer{display:none}}
+body.reduce-motion .fx-tap-layer{display:none}

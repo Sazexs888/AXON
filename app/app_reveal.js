@@ -59,6 +59,12 @@ export function createRevealFlow(ctx) {
       if (!panel) return;
       panel.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches || ctx.state.reduceMotion ? 'auto' : 'smooth'});
       $('#question-prompt')?.focus?.({preventScroll: true});
+      // A smooth scroll keeps the target it computed at the start; the exam library above collapses meanwhile,
+      // so the question ended up ~250 px too low under the sticky exam bar. Re-align once it has settled.
+      setTimeout(() => {
+        const margin = parseFloat(getComputedStyle(panel).scrollMarginTop) || 0;
+        if (Math.abs(panel.getBoundingClientRect().top - margin) > 24) panel.scrollIntoView({block: 'start', behavior: 'auto'});
+      }, 600);
     });
   }
 

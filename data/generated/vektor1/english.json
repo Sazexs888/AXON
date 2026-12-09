@@ -35,9 +35,9 @@
         ],
         "answer": "Правильний варіант — «set up».",
         "wrong_options": [
-          "„give up“ — означає «здаватися».",
-          "„turn down“ — означає «відхиляти».",
-          "„put off“ — означає «відкладати на потім»."
+          "„give up“ — «кидати, відмовлятися»: вийшло б, що волонтери відмовляються від вуликів, а текст розповідає, як їх ставлять на дахах.",
+          "„turn down“ — «відхиляти пропозицію»; вулики не «відхиляють», а далі йдеться про мед, який вони вже дають.",
+          "„put off“ — «відкладати на потім»; але слово now показує, що волонтери вже зараз ставлять вулики."
         ],
         "typical_error": "Плутають фразові дієслова з «up» і «off»."
       },
@@ -80,9 +80,9 @@
         ],
         "answer": "Правильний варіант — «variety».",
         "wrong_options": [
-          "„various“ — прикметник, не ставиться після «a rich».",
-          "„vary“ — дієслово, граматично не підходить.",
-          "„varied“ — дієприкметник/прикметник."
+          "„various“ — прикметник «різні»; між «a rich» і «of flowers» потрібен іменник, а не ще одне означення.",
+          "„vary“ — дієслово «відрізнятися»; дієслово не може стояти після артикля a і прикметника rich.",
+          "„varied“ — прикметник «різноманітний»; у «a rich varied of flowers» бракує іменника, до якого він належить."
         ],
         "typical_error": "Плутають частини мови в словотворі."
       },
@@ -125,9 +125,9 @@
         ],
         "answer": "Правильний варіант — «fewer».",
         "wrong_options": [
-          "„less“ — вживається з незлічуваними іменниками.",
-          "„little“ — початкова форма для незлічуваних.",
-          "„fewest“ — найвищий ступінь не поєднується з «than»."
+          "„less“ — за нормою ставиться перед незлічуваними іменниками; pesticides — злічуваний іменник у множині, тому fewer.",
+          "„little“ — звичайна, не порівняльна форма; поруч стоїть than, отже, потрібен вищий ступінь.",
+          "„fewest“ — найвищий ступінь вимагає the і не поєднується з порівнянням через than."
         ],
         "typical_error": "Ставлять «less» перед злічуваною множиною."
       },
@@ -170,9 +170,9 @@
         ],
         "answer": "Правильний варіант — «attend».",
         "wrong_options": [
-          "„assist“ — означає «допомагати» (хибний друг перекладача).",
-          "„visit“ — вживається з місцями чи людьми, а не курсами.",
-          "„attain“ — означає «досягати мети»."
+          "„assist“ — «допомагати»; початківці не допомагають курсу, а самі навчаються на ньому.",
+          "„visit“ — «відвідати місце чи людину»; ходити на курс англійською — attend a course, а не visit.",
+          "„attain“ — «досягати» мети чи рівня; курс — не мета, а заняття, на які записуються."
         ],
         "typical_error": "Плутають «attend» і «assist»."
       },
@@ -215,9 +215,9 @@
         ],
         "answer": "Правильний варіант — «since».",
         "wrong_options": [
-          "„although“ — означає «хоча» (протиставлення).",
-          "„unless“ — означає «якщо не».",
-          "„despite“ — прийменник, після нього не йде повне речення."
+          "„although“ — «хоча» вводить протиставлення, а політ високо над дорогою — причина, чому бджоли не турбують перехожих.",
+          "„unless“ — «якщо не»: вийшло б «бджоли не турбують людей, якщо не летять високо», тобто зміст перекручено.",
+          "„despite“ — прийменник; після нього йде іменник або -ing-форма, а тут ціле речення з підметом they."
         ],
         "typical_error": "Знають лише часове значення «since»."
       },
@@ -260,9 +260,9 @@
         ],
         "answer": "Правильний варіант — «in».",
         "wrong_options": [
-          "„on“ — не поєднується з «harmony».",
-          "„at“ — не поєднується з «harmony».",
-          "„by“ — не вживається тут."
+          "„on“ — сталий вираз — in harmony; «on harmony» означало б «на тему гармонії».",
+          "„at“ — з harmony не утворює виразу: «at complete harmony» англійською не кажуть.",
+          "„by“ — вказує на спосіб чи автора; «works together by complete harmony» не має змісту."
         ],
         "typical_error": "Перекладають прийменники дослівно."
       },
@@ -305,9 +305,9 @@
         ],
         "answer": "Правильний варіант — «which».",
         "wrong_options": [
-          "„who“ — вживається лише для людей.",
-          "„what“ — не приєднується до попереднього іменника після коми.",
-          "„where“ — вказує на місце дії, а не підмет перед «hides»."
+          "„who“ — означальне речення з who стосується людей, а тут ідеться про light pollution.",
+          "„what“ — «те, що» не відсилає до іменника перед комою; після «light pollution,» потрібне which.",
+          "„where“ — означає місце («де»), а пропущене слово тут є підметом до hides."
         ],
         "typical_error": "Ставлять «what» або «that» після коми."
       },
@@ -350,9 +350,9 @@
         ],
         "answer": "Правильний варіант — «so as to».",
         "wrong_options": [
-          "„in order that“ — вимагає повного речення з підметом і дієсловом.",
-          "„for“ — перед інфінітивом мети тут не вживається.",
-          "„because“ — не вводить інфінітив."
+          "„in order that“ — після нього потрібне речення з підметом (in order that they can shine), а тут одразу інфінітив shine.",
+          "„for“ — після for ставиться іменник або -ing-форма; «designed for shine downward» граматично неправильне.",
+          "„because“ — вводить причину з підметом і присудком; «because shine downward» без підмета неможливе."
         ],
         "typical_error": "Плутають «in order to / so as to» і «for»."
       },
@@ -395,9 +395,9 @@
         ],
         "answer": "Правильний варіант — «by».",
         "wrong_options": [
-          "„of“ — не вживається з «amazed».",
+          "„of“ — прикметник amazed не керує прийменником of; кажуть amazed by або amazed at.",
           "„from“ — з amazed не вживається: кажуть amazed by або amazed at.",
-          "„in“ — не поєднується з «amazed»."
+          "„in“ — вказує на місце; «amazed in the number» не передає, що саме вражає відвідувачів."
         ],
         "typical_error": "Ставлять «amazed from»."
       },
@@ -440,9 +440,9 @@
         ],
         "answer": "Правильний варіант — «identify».",
         "wrong_options": [
-          "„identification“ — це іменник.",
-          "„identical“ — це прикметник («ідентичний»).",
-          "„identically“ — це прислівник."
+          "„identification“ — іменник «розпізнавання»; після how to потрібне дієслово.",
+          "„identical“ — прикметник «однаковий»; він не може стояти після how to і не бере додатка planets.",
+          "„identically“ — прислівник «однаково»; у «how to identically planets» бракує дієслова."
         ],
         "typical_error": "Плутають «identify» та «identical»."
       },
@@ -485,9 +485,9 @@
         ],
         "answer": "Правильний варіант — «spoil».",
         "wrong_options": [
-          "„save“ — суперечить логіці речення.",
-          "„improve“ — суперечить логіці речення.",
-          "„create“ — не поєднується з «night vision» тут."
+          "„save“ — «зберегти»; але порада взяти червоний ліхтарик має сенс саме тому, що білий екран шкодить зору в темряві.",
+          "„improve“ — «поліпшити»; яскраве біле світло не поліпшує нічний зір, тоді червоний ліхтарик був би не потрібен.",
+          "„create“ — «створити»; нічний зір уже є в людини, екран може його лише зіпсувати."
         ],
         "typical_error": "Не дочитують речення до кінця."
       },
@@ -530,9 +530,9 @@
         ],
         "answer": "Правильний варіант — «our».",
         "wrong_options": [
-          "„ours“ — абсолютна форма, не ставиться перед іменником.",
-          "„us“ — об'єктний займенник.",
-          "„we“ — називний відмінок особового займенника."
+          "„ours“ — самостійний присвійний займенник; після нього іменник не ставиться («ours universe» неможливе).",
+          "„us“ — об'єктний займенник «нас»; він не означає «наш» і не стоїть перед іменником.",
+          "„we“ — займенник-підмет; «we universe» граматично неможливе."
         ],
         "typical_error": "Плутають «our» і «ours»."
       },
@@ -575,9 +575,9 @@
         ],
         "answer": "Правильний варіант — «place».",
         "wrong_options": [
-          "„part“ — «take part» означає «брати участь».",
-          "„care“ — «take care» означає «піклуватися».",
-          "„time“ — «take time» означає «займати час»."
+          "„part“ — «take part» — «брати участь»; заходи не беруть участі, вони відбуваються.",
+          "„care“ — «take care» — «піклуватися»; «events take care once a month» не має змісту.",
+          "„time“ — «take time» — «забирати час»; але тоді бракує, скільки часу, а once a month вказує на частоту."
         ],
         "typical_error": "Плутають «take place» і «take part»."
       },
@@ -605,7 +605,7 @@
       "prompt": "Choose the correct option for gap (2) in the text.",
       "stimulus": "Instead of throwing away a broken toaster or a torn jacket, residents in many towns now visit a Repair Café. These friendly community events usually take (1) _____ once a month in a school hall or library. Skilled volunteers bring toolboxes and sewing machines to help neighbours fix everyday items free of (2) _____. The goal is not only to reduce household waste, (3) _____ to pass practical skills on to younger generations. Visitors sit beside the volunteers, watch how the repair is done, and often (4) _____ how simple a fix can be. For instance, a lamp that stopped working might only need a new switch or a tighter wire. By the time the afternoon ends, dozens of kettles, bicycles, and headphones have been (5) _____ back to life. Everyone leaves with a working item and a stronger (6) _____ of community spirit.",
       "choices": [
-        "cost",
+        "value",
         "price",
         "charge",
         "money"
@@ -620,9 +620,9 @@
         ],
         "answer": "Правильний варіант — «charge».",
         "wrong_options": [
-          "„cost“ — «free of cost» не є стандартною ідіомою тут.",
-          "„price“ — не входить до фрази.",
-          "„money“ — не входить до фрази."
+          "„value“ — «цінність»; «free of value» означало б «без жодної цінності», а йдеться про ремонт без оплати.",
+          "„price“ — «ціна»; стала фраза зі значенням «безкоштовно» — free of charge, «free of price» не вживається.",
+          "„money“ — «гроші»; «free of money» не є виразом, кажуть free of charge або for free."
         ],
         "typical_error": "Плутають «free of charge» і «for free»."
       },
@@ -665,9 +665,9 @@
         ],
         "answer": "Правильний варіант — «but also».",
         "wrong_options": [
-          "„and also“ — не утворює парного сполучника з «not only».",
-          "„or else“ — означає «інакше».",
-          "„as well“ — не закриває конструкцію «not only»."
+          "„and also“ — not only вимагає пари but (also); «not only…, and also…» — граматична помилка.",
+          "„or else“ — «інакше»: мета — і зменшити відходи, і навчити ремонту, а не одне замість іншого.",
+          "„as well“ — ставиться в кінці речення (… as well), а не на місці другої частини парного сполучника."
         ],
         "typical_error": "Замінюють «but also» на «and»."
       },
@@ -710,9 +710,9 @@
         ],
         "answer": "Правильний варіант — «discover».",
         "wrong_options": [
-          "„invent“ — «invent» — винайти новий прилад.",
-          "„create“ — не підходить до «how simple».",
-          "„build“ — не поєднується з підрядним «how simple...»."
+          "„invent“ — «винайти» новий пристрій; відвідувачі нічого не винаходять, а помічають, що ремонт простий.",
+          "„create“ — «створити»; простоту ремонту не створюють, її відкривають, спостерігаючи за волонтером.",
+          "„build“ — «будувати, збирати»; дієслово не поєднується з підрядним «how simple a fix can be»."
         ],
         "typical_error": "Плутають «discover» і «invent»."
       },
@@ -755,9 +755,9 @@
         ],
         "answer": "Правильний варіант — «brought».",
         "wrong_options": [
-          "„taken“ — не утворює цієї ідіоми.",
-          "„kept“ — не утворює цієї ідіоми.",
-          "„made“ — не вживається з «back to life»."
+          "„taken“ — «take back» — «забрати назад»; ідіома «повернути до життя» — bring back to life.",
+          "„kept“ — «keep» означає «зберігати»; «kept back to life» не має змісту.",
+          "„made“ — make не утворює ідіоми з back to life; «made back to life» англійською не кажуть."
         ],
         "typical_error": "Плутають 3-тю форму «brought» і «bought»."
       },
@@ -800,9 +800,9 @@
         ],
         "answer": "Правильний варіант — «sense».",
         "wrong_options": [
-          "„mind“ — не вживається в цьому виразі.",
-          "„thought“ — не поєднується з «of community spirit».",
-          "„brain“ — фізичний орган, не підходить."
+          "„mind“ — «розум»; «a mind of community spirit» не вживається, почуття спільноти — a sense of community.",
+          "„thought“ — «думка»; «a stronger thought of community spirit» не передає відчуття належності до громади.",
+          "„brain“ — «мозок» як орган; «a stronger brain of community spirit» не має змісту."
         ],
         "typical_error": "Перекладають дослівно «feeling of...» або «mind»."
       },
@@ -845,9 +845,9 @@
         ],
         "answer": "Правильний варіант — «intervals».",
         "wrong_options": [
-          "„distances“ — стосується фізичної відстані.",
-          "„spaces“ — не вживається так із «increasing» про час.",
-          "„lengths“ — стосується довжини."
+          "„distances“ — «відстані» в просторі; тут ідеться про проміжки часу між повтореннями.",
+          "„spaces“ — «простір, місце»; про паузи в часі у виразі at increasing … кажуть intervals.",
+          "„lengths“ — «довжини»; «at increasing lengths» не позначає проміжків між повтореннями."
         ],
         "typical_error": "Обирають «distances» для часу."
       },
@@ -890,9 +890,9 @@
         ],
         "answer": "Правильний варіант — «as».",
         "wrong_options": [
-          "„like“ — «like» не вживається після «known» для назви.",
-          "„for“ — «for» позначає причину слави.",
-          "„with“ — не підходить."
+          "„like“ — «як, подібно до»; назву методу вводить сталий вираз known as.",
+          "„for“ — «known for» — «відомий чимось» (заслугою); тут подано назву методу, а не причину його слави.",
+          "„with“ — «known with» англійською не вживається."
         ],
         "typical_error": "Плутають «known as» і «known for»."
       },
@@ -935,9 +935,9 @@
         ],
         "answer": "Правильний варіант — «recall».",
         "wrong_options": [
-          "„remind“ — означає «нагадувати комусь».",
-          "„memorize“ — означає «заучувати» (а не згадувати на тесті).",
-          "„repeat“ — означає просто повторювати вголос."
+          "„remind“ — «нагадувати комусь»; потрібен додаток-особа (remind someone), а тут учень сам пригадує слово.",
+          "„memorize“ — «заучувати»; але йдеться про самоперевірку з картками, коли слово треба дістати з пам'яті, тобто recall.",
+          "„repeat“ — «повторити вголос»; повторити слово легко, зусилля потрібне, щоб його пригадати."
         ],
         "typical_error": "Плутають «remember/recall» і «remind»."
       },
@@ -980,9 +980,9 @@
         ],
         "answer": "Правильний варіант — «although».",
         "wrong_options": [
-          "„however“ — вимагає крапки з комою або нового речення.",
-          "„therefore“ — означає «тому» (наслідок).",
-          "„moreover“ — означає «крім того»."
+          "„however“ — прислівник; після коми він не з'єднує два речення, потрібна крапка або крапка з комою.",
+          "„therefore“ — «тому»: паперові картки не є наслідком того, що застосунки планують повторення.",
+          "„moreover“ — «крім того» додає новий аргумент, а тут протиставлено застосунки й прості картки."
         ],
         "typical_error": "Ставлять «however» замість «although» всередині речення."
       },
@@ -1025,8 +1025,8 @@
         ],
         "answer": "Правильний варіант — «on».",
         "wrong_options": [
-          "„in“ — не вживається з «night» у такому уточненні.",
-          "„at“ — «at night» вживається без артикля й уточнень.",
+          "„in“ — «in the night» — «уночі, протягом ночі»; про конкретну ніч перед подією кажуть on the night before.",
+          "„at“ — «at night» уживають без артикля й уточнень; «at the night before» неправильне.",
           "„by“ означає «не пізніше ніж» (by the night — до ночі), а тут ідеться про те, коли саме зубрять: on the night before."
         ],
         "typical_error": "Автоматично ставлять «at» перед будь-яким «night»."
@@ -1070,9 +1070,9 @@
         ],
         "answer": "Правильний варіант — «rewarding».",
         "wrong_options": [
-          "„reward“ — іменник або дієслово.",
-          "„rewarded“ — описує почуття людини, а не процес.",
-          "„rewards“ — дієслово/іменник у множині."
+          "„reward“ — іменник або дієслово «нагорода, нагороджувати»; після far more потрібен прикметник.",
+          "„rewarded“ — описує людину, яку нагородили; а тут оцінюють сам процес навчання — rewarding.",
+          "„rewards“ — множина іменника або дієслово з -s; після «feels … far more» це граматично неможливо."
         ],
         "typical_error": "Плутають прикметники на -ing та -ed."
       },
@@ -1115,9 +1115,9 @@
         ],
         "answer": "Правильний варіант — «across».",
         "wrong_options": [
-          "„between“ — означає «між двома».",
-          "„under“ — означає «під».",
-          "„inside“ — означає «усередині»."
+          "„between“ — «між» двома предметами; гілки лежать упоперек стежок, а не між ними.",
+          "„under“ — «під»; гілки не можуть лежати під стежкою, вони перегороджують її зверху.",
+          "„inside“ — «усередині»; у стежки немає внутрішнього простору, тож «inside trails» не має змісту."
         ],
         "typical_error": "Плутають «across» і «through»."
       },
@@ -1160,9 +1160,9 @@
         ],
         "answer": "Правильний варіант — «repair».",
         "wrong_options": [
-          "„recover“ — означає «одужувати».",
-          "„retire“ — означає «виходити на пенсію».",
-          "„repeat“ — означає «повторювати»."
+          "„recover“ — «одужувати» або «повертати втрачене»; про зламаний місток кажуть repair.",
+          "„retire“ — «виходити на пенсію»; дієслово не бере додатка bridges.",
+          "„repeat“ — «повторювати»; місток не повторюють, а лагодять після злив."
         ],
         "typical_error": "Плутають значення схожих дієслів на re-."
       },
@@ -1205,9 +1205,9 @@
         ],
         "answer": "Правильний варіант — «every».",
         "wrong_options": [
-          "„all“ — потребує множини «steps» або артикля «all the way».",
-          "„each of“ — вимагало б «each of the steps».",
-          "„both“ — означає лише два кроки."
+          "„all“ — «all step» неможливе: all потребує множини (all the steps); стала фраза — every step of the way.",
+          "„each of“ — після each of потрібні артикль і множина: each of the steps.",
+          "„both“ — «обидва»; кроків тут не два, ідеться про весь шлях."
         ],
         "typical_error": "Вживають «all step» без множини."
       },
@@ -1250,9 +1250,9 @@
         ],
         "answer": "Правильний варіант — «notifications».",
         "wrong_options": [
-          "„notifies“ — дієслово 3-ї особи однини.",
-          "„notify“ — інфінітив/основа дієслова.",
-          "„notified“ — минулий час дієслова."
+          "„notifies“ — дієслово з -s; після «constant phone» потрібен іменник.",
+          "„notify“ — дієслово «сповіщати»; прикметник constant означує іменник, а не дієслово.",
+          "„notified“ — дієприкметник; «constant phone notified» граматично неможливе."
         ],
         "typical_error": "Не знають суфікса -ation."
       },
@@ -1295,9 +1295,9 @@
         ],
         "answer": "Правильний варіант — «ordinary».",
         "wrong_options": [
-          "„ordinarily“ — прислівник на -ly.",
-          "„order“ — іменник/дієслово.",
-          "„ordered“ — дієприкметник «замовлений/впорядкований»."
+          "„ordinarily“ — прислівник «зазвичай»; перед іменником hikers потрібен прикметник.",
+          "„order“ — іменник або дієслово «порядок, замовляти»; «thousands of order hikers» не має змісту.",
+          "„ordered“ — «замовлений, упорядкований»; про туристів так не кажуть, ідеться про звичайних туристів."
         ],
         "typical_error": "Ставлять прислівник перед іменником."
       },
@@ -1340,9 +1340,9 @@
         ],
         "answer": "Правильний варіант — «energetic».",
         "wrong_options": [
-          "„energy“ — іменник.",
-          "„energetically“ — прислівник.",
-          "„energize“ — дієслово."
+          "„energy“ — іменник; після «feeling proud and» потрібен прикметник, однорідний із proud.",
+          "„energetically“ — прислівник; він не може бути однорідним із прикметником proud після feeling.",
+          "„energize“ — дієслово «наснажувати»; «feeling proud and energize» граматично неможливе."
         ],
         "typical_error": "Ставлять іменник «energy» замість прикметника."
       },
@@ -1385,9 +1385,9 @@
         ],
         "answer": "Правильний варіант — «why».",
         "wrong_options": [
-          "„because“ — «because» вводило б причину, а не наслідок.",
-          "„which“ — не утворює цього зв'язку.",
-          "„what“ — означало б «те, що»."
+          "„because“ — «That is because…» робило б тренд причиною нелюбові до клубів, а насправді навпаки.",
+          "„which“ — «That is which…» граматично неможливе: which не вводить пояснення після That is.",
+          "„what“ — «That is what…» означало б «саме це стало трендом», а трендом стали клуби, не небажання читати одну книжку."
         ],
         "typical_error": "Плутають «That is why» і «That is because»."
       },
@@ -1415,7 +1415,7 @@
       "prompt": "Choose the correct option for gap (2) in the text.",
       "stimulus": "Not everyone enjoys traditional book clubs where members must read the same novel and answer discussion questions. That is (1) _____ Silent Book Clubs have become a welcome trend in cafés and parks worldwide. At a Silent Book Club meeting, people arrive with whatever book they are (2) _____ reading—whether it is a comic, a history textbook, or a thriller. For the first fifteen minutes, guests order tea and chat quietly. Then everyone reads in complete silence for one full hour, (3) _____ by their phones or household chores. Afterwards, those who wish can stay to swap book recommendations, while shy readers are free to head straight home without (4) _____ awkward. Many busy teenagers say the club helps them (5) _____ time for reading again. Sometimes the nicest way to socialize is simply sharing a calm room (6) _____ fellow readers.",
       "choices": [
-        "actually",
+        "formerly",
         "currently",
         "recently",
         "lately"
@@ -1430,9 +1430,9 @@
         ],
         "answer": "Правильний варіант — «currently».",
         "wrong_options": [
-          "„actually“ — означає «насправді» (хибний друг перекладача).",
-          "„recently“ — вживається переважно з Past Simple або Present Perfect.",
-          "„lately“ — вживається з Present Perfect."
+          "„formerly“ — «колись, раніше»; суперечить Present Continuous «they are reading», бо книжку читають зараз.",
+          "„recently“ — «нещодавно»; уживається з минулими часами, а «are … reading» описує те, що відбувається тепер.",
+          "„lately“ — «останнім часом»; уживається з Present Perfect (have been reading), а не з «they are reading»."
         ],
         "typical_error": "Плутають «actually» і «currently»."
       },
@@ -1475,9 +1475,9 @@
         ],
         "answer": "Правильний варіант — «undisturbed».",
         "wrong_options": [
-          "„disturbing“ — активне значення «тривожний».",
-          "„disturbed“ — протилежне значення «потурбовані».",
-          "„undisturbing“ — неприродна форма."
+          "„disturbing“ — «тривожний, що заважає»; читачі нікому не заважають, а «disturbing by» граматично неможливе.",
+          "„disturbed“ — «потурбований»; це протилежне змісту: година тиші якраз без відволікань на телефон.",
+          "„undisturbing“ — такого вжитку немає, а пасивна конструкція «by their phones» вимагає форми на -ed."
         ],
         "typical_error": "Обирають «disturbed» без заперечного префікса."
       },
@@ -1520,9 +1520,9 @@
         ],
         "answer": "Правильний варіант — «feeling».",
         "wrong_options": [
-          "„to feel“ — інфінітив із «to» не ставиться після «without».",
-          "„feel“ — голий інфінітив не ставиться.",
-          "„felt“ — минулий час неможливий."
+          "„to feel“ — після прийменника without ставимо -ing-форму, а не інфінітив з to.",
+          "„feel“ — інфінітив без to не стоїть після прийменника without.",
+          "„felt“ — форма минулого часу не може стояти після прийменника without."
         ],
         "typical_error": "Забувають герундій після «without»."
       },
@@ -1565,9 +1565,9 @@
         ],
         "answer": "Правильний варіант — «make».",
         "wrong_options": [
-          "„do“ — не утворює цієї колокації.",
-          "„give“ — не вживається з «time for» у цьому значенні.",
-          "„put“ — не підходить."
+          "„do“ — «do time» розмовно означає «відбувати строк у в'язниці»; знайти час — make time.",
+          "„give“ — «give time» — «приділити час комусь»; «give time for reading» не означає «викроїти час».",
+          "„put“ — «put time for reading» англійською не вживається."
         ],
         "typical_error": "Вживають «do time» або «find» у цьому шаблоні з «make»."
       },
@@ -1610,9 +1610,9 @@
         ],
         "answer": "Правильний варіант — «with».",
         "wrong_options": [
-          "„to“ — не вживається тут для співучасників.",
-          "„for“ — не вживається тут.",
-          "„at“ — не підходить."
+          "„to“ — після share співучасника вводить with, а не to.",
+          "„for“ — «for fellow readers» означало б «для читачів», а кімнату ділять разом з ними.",
+          "„at“ — вказує на спрямованість на когось і не поєднується з share."
         ],
         "typical_error": "Плутають прийменники після «share»."
       },
@@ -1655,9 +1655,9 @@
         ],
         "answer": "Правильний варіант — «inside».",
         "wrong_options": [
-          "„onto“ — означає рух на поверхню.",
-          "„between“ — означає «між».",
-          "„across“ — означає «через»."
+          "„onto“ — позначає рух на поверхню; яруси розміщують у будівлях, а не кладуть на них.",
+          "„between“ — «між»; вертикальні ферми не стоять між будинками, вони в самих будівлях.",
+          "„across“ — «через, по всій ширині»; «across tall buildings» не описує розміщення ярусів у приміщенні."
         ],
         "typical_error": "Плутають прийменники місця."
       },
@@ -1700,9 +1700,9 @@
         ],
         "answer": "Правильний варіант — «soil».",
         "wrong_options": [
-          "„sand“ — пісок не є основою традиційних полів.",
-          "„rock“ — каміння не підходить.",
-          "„mud“ — бруд не є агротехнічним терміном."
+          "„sand“ — «пісок»; текст протиставляє воду звичайному ґрунту полів, а не піску.",
+          "„rock“ — «камінь»; у камені рослини не ростуть, тож протиставлення втратило б сенс.",
+          "„mud“ — «грязюка»; так не називають ґрунт, у якому вирощують салат."
         ],
         "typical_error": "Не знають слова «soil»."
       },
@@ -1745,9 +1745,9 @@
         ],
         "answer": "Правильний варіант — «blizzards».",
         "wrong_options": [
-          "„sunsets“ — захід сонця не є перешкодою для полів.",
-          "„breezes“ — легкий вітерець не буває крижаним у цьому сенсі.",
-          "„rainbows“ — веселка не властива морозу."
+          "„sunsets“ — «заходи сонця»; вони не заважають урожаю, а речення говорить про морозну погоду.",
+          "„breezes“ — «легкий вітерець»; він не робить січень морозним і не загрожує посівам.",
+          "„rainbows“ — «веселки»; бувають після дощу, а не в морозні січневі дні."
         ],
         "typical_error": "Неуважно читають означення «freezing»."
       },
@@ -1790,9 +1790,9 @@
         ],
         "answer": "Правильний варіант — «reused».",
         "wrong_options": [
-          "„refused“ — означає «відхилена».",
+          "„refused“ — «відхилений»; від вологи не відмовляються, і це не пояснює економію води.",
           "„reduced“ — означає «зменшена» (сама вода не зменшується, а циркулює).",
-          "„removed“ — означає «видалена»."
+          "„removed“ — «видалений»; якщо вологу прибирають, вода не заощаджується, а втрачається."
         ],
         "typical_error": "Плутають дієслова на re-."
       },
@@ -1835,9 +1835,9 @@
         ],
         "answer": "Правильний варіант — «away».",
         "wrong_options": [
-          "„far“ — не ставиться після «a few streets».",
-          "„near“ — не ставиться в кінці фрази відстані.",
-          "„long“ — не поєднується так."
+          "„far“ — після міри відстані «a few streets» ставиться away; «a few streets far» неправильне.",
+          "„near“ — стоїть перед місцем (near the farm), а не після міри відстані.",
+          "„long“ — «a few streets long» описувало б довжину чогось, а не те, як далеко магазин."
         ],
         "typical_error": "Пишуть «a few streets far»."
       },
@@ -1880,9 +1880,9 @@
         ],
         "answer": "Правильний варіант — «on».",
         "wrong_options": [
-          "„in“ — не вживається з «rely».",
-          "„at“ — не вживається з «rely».",
-          "„from“ — не вживається з «rely»."
+          "„in“ — дієслово rely керує тільки прийменником on (upon); «rely in» неправильне.",
+          "„at“ — «rely at» не вживається; «покладатися на» — rely on.",
+          "„from“ — вказує на джерело руху, а rely вимагає on."
         ],
         "typical_error": "Плутають «rely on» і «rely in»."
       },
@@ -1925,9 +1925,9 @@
         ],
         "answer": "Правильний варіант — «to».",
         "wrong_options": [
-          "„at“ — вживається з «look at».",
-          "„for“ — означає «для».",
-          "„on“ — не поєднується з «listen»."
+          "„at“ — поєднується з look (look at), а дієслово listen вимагає to.",
+          "„for“ — «listen for» — «прислухатися, чекаючи звуку»; слухати подкасти — listen to.",
+          "„on“ — «listen on» перед додатком неправильне; потрібен прийменник to."
         ],
         "typical_error": "Забувають «to» після «listen»."
       },
@@ -1970,9 +1970,9 @@
         ],
         "answer": "Правильний варіант — «covering».",
         "wrong_options": [
-          "„covered“ — пасивна форма означала б «вкриті».",
-          "„cover“ — інфінітив без зв'язки не підходить.",
-          "„covers“ — особове дієслово без сполучника."
+          "„covered“ — пасив «вкриті темами» не має змісту: епізоди самі охоплюють теми.",
+          "„cover“ — форма без -ing не приєднується після коми без підмета й сполучника.",
+          "„covers“ — особова форма потребує свого підмета; після коми тут зворот з -ing."
         ],
         "typical_error": "Плутають активне -ing і пасивне -ed."
       },
@@ -2000,9 +2000,9 @@
       "prompt": "Choose the correct option for gap (3) in the text.",
       "stimulus": "Commuting to school or waiting in a long queue does not have to feel like wasted time. Thousands of teenagers now turn daily travel into useful study minutes by listening (1) _____ educational podcasts. Unlike video lessons, podcasts let you rest your eyes from bright screens while you walk or ride the bus. Beginners should choose short episodes of ten to fifteen minutes, (2) _____ topics they already enjoy, such as space, cooking, or football. If the host speaks too fast, most apps allow you to (3) _____ down the playback speed slightly. Listening to the same episode twice is also helpful: the first time you catch the general idea, and the second time you notice useful phrases and (4) _____ prepositions. You don't need to understand every single word to make steady (5) _____. Even fifteen minutes of active listening each morning adds (6) _____ to over ninety hours of English practice a year.",
       "choices": [
-        "turn",
+        "fall",
         "slow",
-        "bring",
+        "break",
         "put"
       ],
       "answer": 1,
@@ -2015,11 +2015,11 @@
         ],
         "answer": "Правильний варіант — «slow».",
         "wrong_options": [
-          "„turn“ — «turn down» — зменшити гучність чи відмовити.",
-          "„bring“ — означає «знизити ціну/смуток».",
-          "„put“ — означає «записати» або «принизити»."
+          "„fall“ — «fall down» — «упасти»; це неперехідне дієслово, воно не бере додатка the playback speed.",
+          "„break“ — «break down» — «зламатися» або «розкласти на частини»; швидкість відтворення так не зменшують.",
+          "„put“ — «put down» — «записати» або «принизити»; до швидкості відтворення це не стосується."
         ],
-        "typical_error": "Плутають «slow down» і «turn down»."
+        "typical_error": "Плутають «slow down» (сповільнити) з «break down» (зламатися): у обох фразових дієсловах є частка down."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -2060,9 +2060,9 @@
         ],
         "answer": "Правильний варіант — «tricky».",
         "wrong_options": [
-          "„trick“ — іменник/дієслово.",
-          "„trickily“ — прислівник.",
-          "„tricked“ — дієприкметник."
+          "„trick“ — іменник «трюк» або дієслово «обдурити»; перед prepositions потрібен прикметник.",
+          "„trickily“ — прислівник; він не може означувати іменник prepositions.",
+          "„tricked“ — «обдурений»; прийменники нікого не обдурили, ідеться про складні прийменники."
         ],
         "typical_error": "Плутають словотвірні форми «trick» і «tricky»."
       },
@@ -2105,9 +2105,9 @@
         ],
         "answer": "Правильний варіант — «progress».",
         "wrong_options": [
-          "„victory“ — із «success» уживаємо «achieve success».",
-          "„advance“ — не поєднується з «make steady».",
-          "„step“ — не вживається в однині без артикля тут."
+          "„victory“ — «перемога»; «make victory» не вживається, а тут ідеться про поступове просування, не про виграш.",
+          "„advance“ — у значенні «поступ» вживається в множині (make advances); «make steady advance» неприродне.",
+          "„step“ — злічуваний іменник в однині потребує артикля; «make steady step» неправильне."
         ],
         "typical_error": "Вживають «do progress» замість «make progress»."
       },
@@ -2150,9 +2150,9 @@
         ],
         "answer": "Правильний варіант — «up».",
         "wrong_options": [
-          "„on“ — не утворює цієї фрази.",
-          "„in“ — не утворює цієї фрази.",
-          "„out“ — не утворює цієї фрази."
+          "„on“ — «add on» — «додати ще щось»; «у сумі становити» — add up to.",
+          "„in“ — «add in» — «додати складник»; не означає «у сумі становити».",
+          "„out“ — «add out» англійською не вживається."
         ],
         "typical_error": "Не знають фразового дієслова «add up to»."
       },
@@ -2195,9 +2195,9 @@
         ],
         "answer": "Правильний варіант — «making».",
         "wrong_options": [
-          "„doing“ — «do» не вживається в моделі «do X one of the...».",
-          "„turning“ — «turn» вимагало б «into».",
-          "„having“ — не передає цього значення."
+          "„doing“ — do не вживається в моделі «do something one of…»; «зробити когось кимось» — make.",
+          "„turning“ — turn вимагало б into: turning Lviv into …; без into речення неправильне.",
+          "„having“ — «having Lviv one of the earliest cities» не має змісту: have не означає «зробити кимось»."
         ],
         "typical_error": "Плутають «make» і «do»."
       },
@@ -2240,9 +2240,9 @@
         ],
         "answer": "Правильний варіант — «but also».",
         "wrong_options": [
-          "„and“ — порушує парність «not only».",
-          "„or“ — спотворює зміст.",
-          "„so“ — передає наслідок, а не доповнення."
+          "„and“ — not only вимагає пари but (also), а and порушує цю конструкцію.",
+          "„or“ — «або» робило б екологічність і краєвиди вибором, а текст називає обидві переваги.",
+          "„so“ — «тому» вводить наслідок, а гарний краєвид не випливає з екологічності трамвая."
         ],
         "typical_error": "Ставлять «and» замість «but also»."
       },
@@ -2285,9 +2285,9 @@
         ],
         "answer": "Правильний варіант — «boarding».",
         "wrong_options": [
-          "„board“ — інфінітив без «to» не ставиться.",
-          "„to board“ — інфінітив із «to» не ставиться після «after».",
-          "„boarded“ — друга форма без підмета неможлива."
+          "„board“ — після прийменника after потрібна -ing-форма; інфінітив без to тут не вживається.",
+          "„to board“ — інфінітив із to не ставиться після прийменника after.",
+          "„boarded“ — «after boarded» без підмета неможливе; можна after they boarded або after boarding."
         ],
         "typical_error": "Забувають герундій після «after»."
       },
@@ -2317,7 +2317,7 @@
       "choices": [
         "most",
         "much",
-        "very",
+        "many",
         "more"
       ],
       "answer": 3,
@@ -2330,9 +2330,9 @@
         ],
         "answer": "Правильний варіант — «more».",
         "wrong_options": [
-          "„most“ — найвищий ступінь без «the» тут недоречний.",
-          "„much“ — «much» не утворює ступеня без іншого варіанта.",
-          "„very“ — «very» дає високу міру, а не порівняння покращення."
+          "„most“ — найвищий ступінь без the тут не пасує; «Although…» задає порівняння з часом пробок.",
+          "„much“ — без вищого ступеня перед прислівником не вживається: «much smoothly» неправильне.",
+          "„many“ — ставиться лише перед злічуваними іменниками в множині, не перед прислівником smoothly."
         ],
         "typical_error": "Забувають «more» перед прислівником на -ly."
       },
@@ -2375,9 +2375,9 @@
         ],
         "answer": "Правильний варіант — «convenient».",
         "wrong_options": [
-          "„convenience“ — іменник.",
-          "„conveniently“ — прислівник.",
-          "„convenientness“ — неіснуюче слово."
+          "„convenience“ — іменник «зручність»; між a та «and affordable way» потрібен прикметник, однорідний з affordable.",
+          "„conveniently“ — прислівник; він не може означувати іменник way.",
+          "„convenientness“ — такого слова в англійській немає."
         ],
         "typical_error": "Плутають «convenient» і «convenience»."
       },
@@ -2465,9 +2465,9 @@
         ],
         "answer": "Правильний варіант — «manage».",
         "wrong_options": [
-          "„achieve“ — «achieve» поєднується з «goals/results».",
-          "„attend“ — «attend» означає відвідувати події.",
-          "„afford“ — «afford» означає дозволити собі фінансово."
+          "„achieve“ — «досягати» мети чи результату; щоденні справи не досягають, з ними справляються.",
+          "„attend“ — «відвідувати» події; щоденні справи не відвідують.",
+          "„afford“ — «могти дозволити собі» фінансово; застосунки допомагають виконувати справи, а не платити."
         ],
         "typical_error": "Плутають «manage» і «achieve»."
       },
@@ -2510,9 +2510,9 @@
         ],
         "answer": "Правильний варіант — «into».",
         "wrong_options": [
-          "„to“ — не передає перетворення тут.",
-          "„for“ — не вживається тут.",
-          "„at“ — не вживається тут."
+          "„to“ — перетворення передає turn into; «turn to» означає «звернутися до».",
+          "„for“ — «turn for» не означає перетворення питання на гіпотезу.",
+          "„at“ — «turn at» описує поворот у певному місці, а не перетворення."
         ],
         "typical_error": "Ставлять «to» замість «into» після «turn»."
       },
@@ -2555,9 +2555,9 @@
         ],
         "answer": "Правильний варіант — «valuable».",
         "wrong_options": [
-          "„value“ — іменник/дієслово.",
-          "„valuably“ — прислівник.",
-          "„valueless“ — має протилежне значення «непотрібний, нікчемний»."
+          "„value“ — іменник або дієслово; перед data потрібен прикметник.",
+          "„valuably“ — прислівник не може означувати іменник data.",
+          "„valueless“ — «нікчемний» — протилежне змісту: слово still показує, що й невдалий прототип дає корисні дані."
         ],
         "typical_error": "Плутають «valuable» і «valueless»."
       },
@@ -2600,9 +2600,9 @@
         ],
         "answer": "Правильний варіант — «itself».",
         "wrong_options": [
-          "„himself“ — стосується чоловіка.",
-          "„themselves“ — стосується множини.",
-          "„it“ — не виконує підсилювальної ролі."
+          "„himself“ — підсилювальний займенник для чоловіка; project — неістота, тому itself.",
+          "„themselves“ — займенник для множини, а project — однина.",
+          "„it“ — особовий займенник не підсилює іменник; «the project it» граматично неможливе."
         ],
         "typical_error": "Плутають «itself» і «themselves»."
       },
@@ -2645,9 +2645,9 @@
         ],
         "answer": "Правильний варіант — «benefits».",
         "wrong_options": [
-          "„losses“ — означає збитки.",
-          "„damages“ — означає пошкодження.",
-          "„harms“ — означає шкоду."
+          "„losses“ — «втрати»; журі шукає в проєктах користь для громади, а не збитки.",
+          "„damages“ — у множині означає «відшкодування збитків»; це не те, що цінують на науковому ярмарку.",
+          "„harms“ — «шкода»; проєкти оцінюють за користю, а не за тим, наскільки вони шкідливі."
         ],
         "typical_error": "Обирають негативні іменники."
       },
@@ -2690,9 +2690,9 @@
         ],
         "answer": "Правильний варіант — «lifetime».",
         "wrong_options": [
-          "„lifelong“ — прикметник, не ставиться після «a» без іменника.",
-          "„living“ — дієприкметник/іменник без значення «ціле життя».",
-          "„alive“ — прикметник."
+          "„lifelong“ — прикметник «довічний»; після «lasts a» потрібен іменник.",
+          "„living“ — «засоби до існування, прожиток»; «lasts a living» не має змісту.",
+          "„alive“ — прикметник «живий»; не вживається після неозначеного артикля без іменника."
         ],
         "typical_error": "Плутають «lifelong» і «a lifetime»."
       },
@@ -2735,9 +2735,9 @@
         ],
         "answer": "Правильний варіант — «refill».",
         "wrong_options": [
-          "„repair“ — означає «ремонтувати».",
-          "„return“ — означає «повертати».",
-          "„remove“ — означає «прибирати/видаляти»."
+          "„repair“ — «ремонтувати»; пляшку на вокзалі не лагодять, а наповнюють водою.",
+          "„return“ — «повертати»; пляшка ваша власна, її не здають на вокзалі.",
+          "„remove“ — «прибирати, знімати»; це суперечить пораді носити пляшку з собою."
         ],
         "typical_error": "Плутають дієслова з префіксом re-."
       },
@@ -2780,9 +2780,9 @@
         ],
         "answer": "Правильний варіант — «own».",
         "wrong_options": [
-          "„owe“ — означає «бути винним гроші».",
-          "„borrow“ — означає «позичати в когось».",
-          "„lend“ — означає «давати в борг»."
+          "„owe“ — «бути винним»; ємності для шампуню не можуть бути боргом.",
+          "„borrow“ — «позичати в когось»; а йдеться про ємності, які вже є у вас удома.",
+          "„lend“ — «позичати комусь»; «containers you already lend at home» не має змісту."
         ],
         "typical_error": "Плутають «own» і «owe»."
       },
@@ -2825,9 +2825,9 @@
         ],
         "answer": "Правильний варіант — «yet».",
         "wrong_options": [
-          "„so“ — виражає наслідок «тому».",
-          "„for“ — уживається в значенні «бо».",
-          "„nor“ — заперечне «ні»."
+          "„so“ — «тому»: мала вага сумки не є причиною того, що вона рятує від пакетів; ці дві якості протиставлено.",
+          "„for“ — «бо» вводить причину й потребує підмета; «for saves you» граматично неможливе.",
+          "„nor“ — «і не» вживається після заперечення, а перша частина речення ствердна."
         ],
         "typical_error": "Знають «yet» лише в кінці заперечень."
       },
@@ -2857,7 +2857,7 @@
       "choices": [
         "uses",
         "to using",
-        "used",
+        "usage",
         "using"
       ],
       "answer": 3,
@@ -2870,9 +2870,9 @@
         ],
         "answer": "Правильний варіант — «using».",
         "wrong_options": [
-          "„uses“ — форма 3-ї особи однини не підходить після «rather than».",
-          "„to using“ — після «to» герундій не ставиться.",
-          "„used“ — дієприкметник минулого часу не пасує тут."
+          "„uses“ — форма з -s потребує підмета; паралельно до pack після rather than ставимо -ing-форму.",
+          "„to using“ — прийменник to тут зайвий: «rather than to using foil» граматично неправильне.",
+          "„usage“ — іменник «вживання»; «rather than usage foil» не утворює словосполучення."
         ],
         "typical_error": "Не перевіряють узгодження форм."
       },
@@ -2915,8 +2915,8 @@
         ],
         "answer": "Правильний варіант — «on».",
         "wrong_options": [
-          "„in“ — не вживається після «spend money».",
-          "„at“ — не вживається тут.",
+          "„in“ — гроші витрачають на щось: spend money on; «spend money in» вказувало б на місце.",
+          "„at“ — теж вказувало б на місце, а не на те, на що витрачено гроші.",
           "„for“ — часто плутають з «pay for», але зі «spend» іде «on»."
         ],
         "typical_error": "Плутають «pay for» і «spend on»."
@@ -2960,9 +2960,9 @@
         ],
         "answer": "Правильний варіант — «cleaner».",
         "wrong_options": [
-          "„clean“ — початкова форма.",
-          "„cleanest“ — найвищий ступінь без «the».",
-          "„cleanly“ — прислівник."
+          "„clean“ — слово much перед прикметником вимагає вищого ступеня: much cleaner.",
+          "„cleanest“ — найвищий ступінь вимагає the і не поєднується з much.",
+          "„cleanly“ — прислівник; після «keep … destinations» потрібен прикметник."
         ],
         "typical_error": "Забувають узгодити ступінь порівняння після «and»."
       },
@@ -3050,9 +3050,9 @@
         ],
         "answer": "Правильний варіант — «management».",
         "wrong_options": [
-          "„manage“ — дієслово.",
-          "„manager“ — позначає особу.",
-          "„managed“ — дієприкметник."
+          "„manage“ — дієслово; у переліку навичок (speaking, editing) потрібен іменник — time management.",
+          "„manager“ — «менеджер» — людина, а не навичка.",
+          "„managed“ — дієприкметник; «time managed» не називає навички."
         ],
         "typical_error": "Плутають «management» і «manager»."
       },
@@ -3096,8 +3096,8 @@
         "answer": "Правильний варіант — «sure».",
         "wrong_options": [
           "„clear“ — «make clear» вимагає об'єкта («make it clear»).",
-          "„right“ — не утворює цієї фрази.",
-          "„true“ — не утворює цієї фрази."
+          "„right“ — «make right» — «виправити кривду»; пересвідчитися, що скрипт ввічливий, — make sure.",
+          "„true“ — «make true» — «здійснити (мрію)»; не означає «пересвідчитися»."
         ],
         "typical_error": "Плутають «make sure» і «be sure»."
       },
@@ -3140,9 +3140,9 @@
         ],
         "answer": "Правильний варіант — «arrange».",
         "wrong_options": [
-          "„argue“ — означає «сперечатися».",
-          "„arrest“ — означає «заарештовувати».",
-          "„arrive“ — означає «прибувати»."
+          "„argue“ — «сперечатися»; дієслово не бере прямого додатка playlists.",
+          "„arrest“ — «заарештовувати»; плейлисти не арештовують, їх укладають.",
+          "„arrive“ — «прибувати»; неперехідне дієслово не може мати додатка playlists."
         ],
         "typical_error": "Плутають слова на ar-."
       },
@@ -3172,7 +3172,7 @@
       "choices": [
         "more",
         "most",
-        "much",
+        "lot",
         "many"
       ],
       "answer": 0,
@@ -3185,9 +3185,9 @@
         ],
         "answer": "Правильний варіант — «more».",
         "wrong_options": [
-          "„most“ — найвищий ступінь без «the» не пасує тут.",
-          "„much“ — «much» не ставиться безпосередньо перед «at home».",
-          "„many“ — вживається зі злічуваною множиною."
+          "„most“ — найвищий ступінь без the не пасує: ідеться про порівняння з тим, як учні почувалися раніше.",
+          "„lot“ — без a та of не вживається; «feel lot at home» граматично неможливе.",
+          "„many“ — ставиться лише перед злічуваними іменниками в множині."
         ],
         "typical_error": "Ставлять «much» перед фразою з прийменником."
       },
@@ -3230,9 +3230,9 @@
         ],
         "answer": "Правильний варіант — «bring».",
         "wrong_options": [
-          "„take“ — не утворює цього значення з «together».",
-          "„carry“ — означає «нести фізично».",
-          "„fetch“ — означає «принести й повернутися»."
+          "„take“ — «take together» не означає «об'єднати»; об'єднати людей — bring together.",
+          "„carry“ — «нести фізично»; школу не носять.",
+          "„fetch“ — «сходити й принести»; «fetch a school together» не має змісту."
         ],
         "typical_error": "Плутають «bring» і «take»."
       },
@@ -3275,9 +3275,9 @@
         ],
         "answer": "Правильний варіант — «another».",
         "wrong_options": [
-          "„other“ — «other» зазвичай вимагає множини або артикля «the other».",
-          "„others“ — займенник без іменника після себе.",
-          "„the others“ — займенник без іменника після себе."
+          "„other“ — перед іменником в однині other потребує артикля: the other room або another room.",
+          "„others“ — займенник; після нього іменник room не ставиться.",
+          "„the others“ — займенник у множині; «the others room» неможливе."
         ],
         "typical_error": "Плутають «another» і «other»."
       },
@@ -3320,9 +3320,9 @@
         ],
         "answer": "Правильний варіант — «habit».",
         "wrong_options": [
-          "„custom“ — «custom» — народний або суспільний звичай.",
-          "„tradition“ — «tradition» — культурна традиція.",
-          "„hobby“ — «hobby» — улюблене заняття у вільний час."
+          "„custom“ — «звичай» суспільства; перевіряти сповіщення — звичка окремої людини.",
+          "„tradition“ — «традиція» культури; вона не буває «автоматичною».",
+          "„hobby“ — «хобі» — улюблене заняття, а не мимовільна дія."
         ],
         "typical_error": "Плутають «habit» і «custom»."
       },
@@ -3365,9 +3365,9 @@
         ],
         "answer": "Правильний варіант — «miss».",
         "wrong_options": [
-          "„lose“ — означає «загубити предмет» чи «програти».",
-          "„fail“ — означає «провалити іспит».",
-          "„drop“ — означає «упустити з рук»."
+          "„lose“ — «губити» речі; смак обіду чи пташку за вікном не губляють, їх не помічають.",
+          "„fail“ — «зазнати невдачі, провалити»; «things they normally fail» не має змісту.",
+          "„drop“ — «упускати з рук»; про розмову чи смак так не кажуть."
         ],
         "typical_error": "Плутають «miss» і «lose»."
       },
@@ -3410,9 +3410,9 @@
         ],
         "answer": "Правильний варіант — «being».",
         "wrong_options": [
-          "„be“ — голий інфінітив не ставиться після «without».",
-          "„to be“ — інфінітив із «to» не ставиться.",
-          "„been“ — без іншого варіанта тут неможливо."
+          "„be“ — після прийменника without потрібна -ing-форма: without being interrupted.",
+          "„to be“ — інфінітив із to не ставиться після прийменника.",
+          "„been“ — дієприкметник been потребує допоміжного have і не стоїть після without."
         ],
         "typical_error": "Пропускають «being» перед V3 після прийменника."
       },
@@ -3455,9 +3455,9 @@
         ],
         "answer": "Правильний варіант — «as».",
         "wrong_options": [
-          "„although“ — означає «хоча».",
-          "„unless“ — означає «якщо не».",
-          "„whereas“ — означає «тоді як» (контраст)."
+          "„although“ — «хоча»: друга частина не протиставлена, а пояснює, чому нудьга корисна.",
+          "„unless“ — «якщо не»: вийшло б, що нудьга корисна, лише коли не дає мозку простору, — це абсурд.",
+          "„whereas“ — «тоді як» зіставляє два різні факти, а тут друга частина — причина."
         ],
         "typical_error": "Знають «as» лише як порівняння."
       },
@@ -3500,8 +3500,8 @@
         ],
         "answer": "Правильний варіант — «control».",
         "wrong_options": [
-          "„controls“ — зайве закінчення -s.",
-          "„controlled“ — минулий час.",
+          "„controls“ — після let + додаток ставимо інфінітив без to, без закінчення -s.",
+          "„controlled“ — let не вживається з формою минулого часу: «letting it controlled» неправильне.",
           "„controlling“ — герундій не ставиться після «let»."
         ],
         "typical_error": "Додають -s або -ing після «let it»."
@@ -3545,9 +3545,9 @@
         ],
         "answer": "Правильний варіант — «on».",
         "wrong_options": [
-          "„at“ — не поєднується з «focus».",
-          "„in“ — не поєднується з «focus».",
-          "„to“ — не поєднується з «focus»."
+          "„at“ — дієслово focus вимагає on; «focus at» неправильне.",
+          "„in“ — «focus in» не означає «зосереджуватися на чомусь».",
+          "„to“ — «focus to» англійською не вживається."
         ],
         "typical_error": "Ставлять «focus in» або «focus at»."
       },
@@ -3591,8 +3591,8 @@
         "answer": "Правильний варіант — «last».",
         "wrong_options": [
           "„spend“ — «spend» вимагає підмета-людини («we spend 3 hours»).",
-          "„pass“ — означає «минути» без прямого додатка так.",
-          "„stay“ — означає «залишатися»."
+          "„pass“ — «минати» чи «передавати»; «adventures can pass three hours» не означає тривалості гри.",
+          "„stay“ — «залишатися»; «adventures can stay three hours» не описує, скільки триває гра."
         ],
         "typical_error": "Плутають «last» і «spend»."
       },
@@ -3635,9 +3635,9 @@
         ],
         "answer": "Правильний варіант — «reading».",
         "wrong_options": [
-          "„to read“ — інфінітив із «to» не вживається після «waste time».",
-          "„read“ — голий інфінітив не підходить.",
-          "„reads“ — особова форма неможлива."
+          "„to read“ — після waste time ставимо -ing-форму, а не інфінітив.",
+          "„read“ — інфінітив без to після waste time неможливий.",
+          "„reads“ — особова форма потребує підмета й не стоїть після waste time."
         ],
         "typical_error": "Ставлять «to read» після «waste time»."
       },
@@ -3680,9 +3680,9 @@
         ],
         "answer": "Правильний варіант — «alternative».",
         "wrong_options": [
-          "„alternatively“ — прислівник.",
-          "„alternate“ — дієслово/прикметник («чергувати»).",
-          "„alternation“ — означає «чергування»."
+          "„alternatively“ — прислівник «натомість»; після прикметника refreshing потрібен іменник.",
+          "„alternate“ — дієслово «чергувати» або прикметник «почерговий»; «a refreshing alternate to» неправильне.",
+          "„alternation“ — «чергування»; ігри не чергуються з екраном, а замінюють його."
         ],
         "typical_error": "Плутають «alternative» і «alternatively»."
       },
@@ -3725,9 +3725,9 @@
         ],
         "answer": "Правильний варіант — «against».",
         "wrong_options": [
-          "„toward“ — означає «у напрямку до».",
-          "„beside“ — означає «поруч».",
-          "„between“ — означає «між»."
+          "„toward“ — «у напрямку до»; гравці не рухаються до гри, а змагаються з нею.",
+          "„beside“ — «поруч»; «команда поруч із грою» не передає суперництва.",
+          "„between“ — «між»; «between the game itself» без другого учасника неможливе."
         ],
         "typical_error": "Плутають прийменники протиставлення."
       },
@@ -3770,9 +3770,9 @@
         ],
         "answer": "Правильний варіант — «truly».",
         "wrong_options": [
-          "„true“ — прикметник.",
-          "„truth“ — іменник.",
-          "„truthful“ — прикметник («правдивий»)."
+          "„true“ — прикметник; перед прислівником well потрібен прислівник truly.",
+          "„truth“ — іменник «правда»; між feel і well spent він граматично неможливий.",
+          "„truthful“ — «правдивий» описує людину, яка не бреше, а не міру."
         ],
         "typical_error": "Пишуть «truely» або ставлять прикметник."
       },
@@ -3815,9 +3815,9 @@
         ],
         "answer": "Правильний варіант — «survive».",
         "wrong_options": [
-          "„avoid“ — означає «уникати».",
-          "„escape“ — означає «утікати».",
-          "„prevent“ — означає «запобігати»."
+          "„avoid“ — «уникати»; клумба не може сховатися від злив і посухи, вона мусить їх витримати.",
+          "„escape“ — «втекти»; рослини нікуди не тікають від погоди.",
+          "„prevent“ — «запобігати»; рослини не можуть зупинити зливу чи посуху."
         ],
         "typical_error": "Плутають «survive» і «avoid»."
       },
@@ -3860,9 +3860,9 @@
         ],
         "answer": "Правильний варіант — «absorb».",
         "wrong_options": [
-          "„absolve“ — означає «прощати/звільняти».",
-          "„abolish“ — означає «скасовувати закон».",
-          "„observe“ — означає «спостерігати»."
+          "„absolve“ — «звільняти від провини»; до дощової води це не стосується.",
+          "„abolish“ — «скасовувати» закон чи звичай; дощову воду не скасовують.",
+          "„observe“ — «спостерігати»; корені не спостерігають за водою, а вбирають її."
         ],
         "typical_error": "Плутають «absorb» і «observe»."
       },
@@ -3905,9 +3905,9 @@
         ],
         "answer": "Правильний варіант — «as».",
         "wrong_options": [
-          "„until“ — означало б «допоки не».",
-          "„unless“ — означає «якщо не».",
-          "„though“ — означає «хоча»."
+          "„until“ — «доки не»: фільтрація не припиняється, коли вода вбереться, вона триває під час просочування.",
+          "„unless“ — «якщо не»: вийшло б, що бруд відфільтровується, лише коли вода не вбирається.",
+          "„though“ — «хоча»: між фільтрацією і вбиранням немає протиставлення."
         ],
         "typical_error": "Плутають «as» і «until»."
       },
@@ -3950,9 +3950,9 @@
         ],
         "answer": "Правильний варіант — «bees».",
         "wrong_options": [
-          "„beasts“ — великі звірі не живуть на клумбах уздовж тротуарів.",
-          "„berries“ — квіти не дають їжі ягодам.",
-          "„branches“ — гілки — частина рослини."
+          "„beasts“ — «великі звірі»; вони не живляться з квітів на клумбах біля тротуарів, на відміну від метеликів і бджіл.",
+          "„berries“ — «ягоди»; їм не можна дати їжу, бо це не живі істоти.",
+          "„branches“ — «гілки» — частина самих рослин; квіти їх не годують."
         ],
         "typical_error": "Не читають слово «butterflies» поруч."
       },
@@ -3995,9 +3995,9 @@
         ],
         "answer": "Правильний варіант — «with».",
         "wrong_options": [
-          "„to“ — не передає співпраці тут.",
-          "„for“ — означало б працювати на когось.",
-          "„at“ — не вживається."
+          "„to“ — «working to nature» не вживається; співпрацю передає with.",
+          "„for“ — «працювати на природу» — інший зміст; протиставлення з fighting against вимагає with.",
+          "„at“ — «work at» — «працювати над чимось»; природа тут не завдання, а партнер."
         ],
         "typical_error": "Плутають прийменники в контрастних парах."
       },
@@ -4040,9 +4040,9 @@
         ],
         "answer": "Правильний варіант — «it».",
         "wrong_options": [
-          "„them“ — множина не відповідає «nature».",
-          "„her“ — застарілий поетичний варіант.",
-          "„him“ — чоловічий рід не підходить."
+          "„them“ — займенник множини, а nature — однина.",
+          "„her“ — про природу трапляється лише в поезії (Mother Nature); у науково-популярному тексті — it.",
+          "„him“ — займенник чоловічого роду не відсилає до nature."
         ],
         "typical_error": "Замінюють «nature» на «them»."
       },
@@ -4085,9 +4085,9 @@
         ],
         "answer": "Правильний варіант — «exchanges».",
         "wrong_options": [
-          "„changes“ — означає «зміни».",
-          "„charges“ — означає «оплати/звинувачення».",
-          "„chances“ — означає «шанси»."
+          "„changes“ — «зміни»; до змін не приєднуються, а до обміну листами — так.",
+          "„charges“ — «оплати» або «звинувачення»; не стосується листування.",
+          "„chances“ — «шанси»; «join pen-pal chances» не має змісту."
         ],
         "typical_error": "Плутають «exchange» і «change»."
       },
@@ -4130,9 +4130,9 @@
         ],
         "answer": "Правильний варіант — «deeply».",
         "wrong_options": [
-          "„deep“ — прикметник, уживається з іменниками або у вузьких фізичних фразах.",
-          "„depth“ — іменник.",
-          "„deepen“ — дієслово."
+          "„deep“ — прикметник; дієслово think означує прислівник deeply.",
+          "„depth“ — іменник «глибина»; між think і about він граматично неможливий.",
+          "„deepen“ — дієслово «поглиблювати»; два дієслова поспіль (think deepen) неможливі."
         ],
         "typical_error": "Ставлять прикметник після дієслова «think»."
       },
@@ -4175,8 +4175,8 @@
         ],
         "answer": "Правильний варіант — «such as».",
         "wrong_options": [
-          "„as such“ — означає «як такий».",
-          "„so as“ — вживається з «to» для мети.",
+          "„as such“ — «як такий, сам по собі»; не вводить переліку прикладів.",
+          "„so as“ — вимагає to та інфінітива (so as to), а далі йдуть іменники.",
           "„so that“ вводить підрядне речення мети з підметом і присудком, а після пропуску стоїть лише перелік іменників."
         ],
         "typical_error": "Плутають «such as» і «as such»."
@@ -4206,7 +4206,7 @@
       "stimulus": "In an age of instant messages and voice notes, receiving a handwritten letter in a real envelope feels almost magical. Surprisingly, many teenagers and young adults have started writing letters on paper again, joining international pen-pal (1) _____. Unlike a two-second text message, sitting down with a fountain pen encourages you to slow down and think (2) _____ about what you want to share. Waiting a week or two for a reply from another country builds excitement and patience. Pen pals often include small extras inside the envelope, (3) _____ vintage stamps, dried autumn leaves, or simple sketches. Reading letters in English from peers abroad is also a wonderful way to pick (4) _____ natural everyday expressions. Years later, digital chats are easily forgotten, whereas a box of old letters can be (5) _____ and reread like a personal diary. Sometimes slower communication turns (6) _____ to be the most meaningful.",
       "choices": [
         "on",
-        "out",
+        "off",
         "over",
         "up"
       ],
@@ -4220,9 +4220,9 @@
         ],
         "answer": "Правильний варіант — «up».",
         "wrong_options": [
-          "„on“ — «pick on» означає чіплятися до когось.",
-          "„out“ — «pick out» означає вибирати з купи.",
-          "„over“ — не утворює цього значення."
+          "„on“ — «pick on» — «чіплятися до когось»; листи з виразами нікого не ображають.",
+          "„off“ — «pick off» — «зривати чи збивати по одному»; мову так не засвоюють.",
+          "„over“ — «pick over» — «перебирати, відкидаючи погане»; це не означає «засвоювати вирази»."
         ],
         "typical_error": "Плутають «pick up» і «pick out»."
       },
@@ -4265,9 +4265,9 @@
         ],
         "answer": "Правильний варіант — «kept».",
         "wrong_options": [
-          "„keep“ — початкова форма не утворює пасиву.",
-          "„keeping“ — форма на -ing утворює активний тривалий час.",
-          "„keeps“ — форма теперішнього часу."
+          "„keep“ — після can be потрібен дієприкметник минулого часу (пасив): can be kept.",
+          "„keeping“ — «can be keeping» — активна тривала форма: скринька з листами сама нічого не зберігає.",
+          "„keeps“ — особова форма теперішнього часу не стоїть після can be."
         ],
         "typical_error": "Забувають 3-тю форму «kept»."
       },
@@ -4355,9 +4355,9 @@
         ],
         "answer": "Правильний варіант — «themselves».",
         "wrong_options": [
-          "„them“ — об'єктний займенник, не передає «самі».",
-          "„their“ — присвійний прикметник.",
-          "„theirs“ — абсолютний присвійний займенник."
+          "„them“ — об'єктний займенник; «patch the inner tube them» неможливе, а «самі» передає themselves.",
+          "„their“ — присвійний займенник стоїть перед іменником (their tube), а не в кінці речення.",
+          "„theirs“ — «їхній» без іменника; «patch the inner tube theirs» не має змісту."
         ],
         "typical_error": "Плутають «them» і «themselves»."
       },
@@ -4386,7 +4386,7 @@
       "stimulus": "Cycling is one of the fastest and healthiest ways to get around a medium-sized city, yet many bikes sit unused in basements because of minor faults. Community bicycle workshops aim to change that by offering shared tools and friendly advice. Rather than paying a mechanic to fix a flat tyre, visitors are shown how to patch the inner tube (1) _____. Volunteering mechanics believe that once riders understand how brakes and gears work, they feel far more confident (2) _____ longer trips. Most workshops also collect donated old bicycles, replace worn parts, and give them to students who cannot (3) _____ a new one. Learning basic bike maintenance saves money and reduces waste at the (4) _____ time. Before heading out onto busy roads, instructors always remind newcomers to check tyre pressure, wear a helmet, and use front and rear lights after (5) _____. A well-maintained bicycle can easily turn a stressful morning commute into the best (6) _____ of the day.",
       "choices": [
         "of",
-        "with",
+        "from",
         "about",
         "to"
       ],
@@ -4400,9 +4400,9 @@
         ],
         "answer": "Правильний варіант — «about».",
         "wrong_options": [
-          "„of“ — не вживається тут.",
-          "„with“ — рідше, і не для майбутніх поїздок у цьому виразі.",
-          "„to“ — не поєднується з «confident»."
+          "„of“ — «confident of» — «упевнений, що щось станеться»; про впевненість у поїздках кажуть confident about.",
+          "„from“ — вказує на джерело; «confident from longer trips» не вживається.",
+          "„to“ — «confident to» вимагає інфінітива (confident to ride), а після пропуску стоїть іменник trips."
         ],
         "typical_error": "Ставлять «confident in» перед «trips»."
       },
@@ -4445,9 +4445,9 @@
         ],
         "answer": "Правильний варіант — «afford».",
         "wrong_options": [
-          "„effort“ — іменник «зусилля».",
-          "„offer“ — означає «пропонувати».",
-          "„affect“ — означає «впливати»."
+          "„effort“ — іменник «зусилля»; після cannot потрібне дієслово.",
+          "„offer“ — «пропонувати»; студентам не бракує змоги пропонувати велосипед, їм бракує грошей на нього.",
+          "„affect“ — «впливати»; «cannot affect a new one» не має змісту."
         ],
         "typical_error": "Плутають «afford» і «effort»."
       },
@@ -4490,9 +4490,9 @@
         ],
         "answer": "Правильний варіант — «same».",
         "wrong_options": [
-          "„similar“ — не утворює цього виразу.",
-          "„equal“ — не утворює цього виразу.",
-          "„exact“ — не утворює цього виразу."
+          "„similar“ — «at the similar time» не вживається; стала фраза — at the same time.",
+          "„equal“ — «рівний»; «at the equal time» англійською не кажуть.",
+          "„exact“ — «at the exact time» означає «точно в певну хвилину», а тут потрібне «водночас»."
         ],
         "typical_error": "Замінюють «same» на «similar»."
       },
@@ -4537,7 +4537,7 @@
         "wrong_options": [
           "„cloudy“ — прикметник «хмарний»; після after потрібен іменник, тож «after cloudy» граматично неможливе.",
           "„bright“ — «яскравий»; сталого виразу «after bright» англійська не має.",
-          "„black“ — не означає час доби."
+          "„black“ — «чорний»; «after black» не є виразом, а «після настання темряви» — after dark."
         ],
         "typical_error": "Не знають сталої фрази «after dark»."
       },
@@ -4568,7 +4568,7 @@
         "part",
         "piece",
         "slice",
-        "bit"
+        "lump"
       ],
       "answer": 0,
       "hint": "Стійкий вираз the best … of the day — «найкраща частина дня».",
@@ -4580,9 +4580,9 @@
         ],
         "answer": "Правильний варіант — «part».",
         "wrong_options": [
-          "„piece“ — означає фізичний шматок.",
-          "„slice“ — означає скибочку.",
-          "„bit“ — означає дрібку."
+          "„piece“ — «шматок» чогось фізичного; про день кажуть the best part of the day.",
+          "„slice“ — «скибка» хліба чи пирога; про частину дня так не кажуть.",
+          "„lump“ — «грудка»; «the best lump of the day» не має змісту."
         ],
         "typical_error": "Плутають «part» і «piece»."
       },
@@ -4625,9 +4625,9 @@
         ],
         "answer": "Правильний варіант — «memory».",
         "wrong_options": [
-          "„memorize“ — дієслово.",
-          "„memorable“ — прикметник.",
-          "„memorial“ — іменник «пам'ятник / меморіал»."
+          "„memorize“ — дієслово; після long-term потрібен іменник.",
+          "„memorable“ — прикметник «незабутній»; «long-term memorable» без іменника неможливе.",
+          "„memorial“ — «пам'ятник»; факти переходять у довготривалу пам'ять, а не в меморіал."
         ],
         "typical_error": "Плутають «memory» і «memorial»."
       },
@@ -4670,7 +4670,7 @@
         ],
         "answer": "Правильний варіант — «solve».",
         "wrong_options": [
-          "„decide“ — «decide» означає приймати рішення.",
+          "„decide“ — «приймати рішення»; арифметичний приклад не «вирішують» у цьому значенні, його розв'язують — solve.",
           "„choose“ — «вибирати»; арифметичний приклад не вибирають, а розв'язують.",
           "„create“ — «створювати»; ідеться про обчислення, яке треба виконати, а не придумати."
         ],
@@ -4703,7 +4703,7 @@
         "special",
         "especially",
         "especial",
-        "specially"
+        "specialty"
       ],
       "answer": 1,
       "hint": "Значення «особливо на вихідних».",
@@ -4715,9 +4715,9 @@
         ],
         "answer": "Правильний варіант — «especially».",
         "wrong_options": [
-          "„special“ — прикметник.",
-          "„especial“ — рідкісний прикметник.",
-          "„specially“ — означає «спеціально (для певної мети)»."
+          "„special“ — прикметник; перед «on weekends» потрібен прислівник.",
+          "„especial“ — книжний прикметник; прикметник не може уточнювати обставину «on weekends».",
+          "„specialty“ — іменник «спеціальність, фірмова страва»; між комою та «on weekends» він граматично неможливий."
         ],
         "typical_error": "Плутають «especially» і «specially»."
       },
@@ -4760,9 +4760,9 @@
         ],
         "answer": "Правильний варіант — «balanced».",
         "wrong_options": [
-          "„balance“ — іменник/дієслово.",
-          "„balancing“ — дієприкметник активної дії.",
-          "„balances“ — форма 3-ї особи."
+          "„balance“ — після stay потрібен прикметник (stay balanced), а не іменник чи дієслово.",
+          "„balancing“ — «stay balancing» означало б, що годинник сам щось урівноважує.",
+          "„balances“ — особова форма не ставиться після stay."
         ],
         "typical_error": "Ставлять іменник замість прикметника після «stay»."
       },
@@ -4792,7 +4792,7 @@
       "choices": [
         "too",
         "enough",
-        "very",
+        "much",
         "such"
       ],
       "answer": 0,
@@ -4806,8 +4806,8 @@
         "answer": "Правильний варіант — «too».",
         "wrong_options": [
           "„enough“ — стоїть ПІСЛЯ прикметника («late enough»).",
-          "„very“ — означає «дуже», без відтінку перебору.",
-          "„such“ — вживається з іменниками."
+          "„much“ — не стоїть перед звичайною формою прикметника чи прислівника; «much late» неправильне.",
+          "„such“ — ставиться перед іменником (such a late hour), а тут після пропуску прислівник late."
         ],
         "typical_error": "Плутають «too» і «very»."
       },
@@ -4850,8 +4850,8 @@
         ],
         "answer": "Правильний варіант — «decisions».",
         "wrong_options": [
-          "„decides“ — дієслово.",
-          "„decisive“ — прикметник.",
+          "„decides“ — дієслово; після «the smartest» потрібен іменник.",
+          "„decisive“ — прикметник «рішучий»; «the smartest decisive» без іменника неможливе.",
           "„decision“ — однина не узгоджується з «one of the»."
         ],
         "typical_error": "Ставлять однину після «one of the»."
@@ -4976,7 +4976,7 @@
         "was understanding"
       ],
       "answer": 1,
-      "hint": "Дієслова мислення (потрібна форма, know, believe) зазвичай не вживаються в Continuous.",
+      "hint": "Дієслова мислення й розуміння (як-от know, believe) зазвичай не вживаються в Continuous.",
       "explanation": {
         "idea": "Статичні дієслова (stative verbs).",
         "steps": [
@@ -4985,9 +4985,9 @@
         ],
         "answer": "«understand» — нормативна форма для дієслова стану.",
         "wrong_options": [
-          "„am understanding“ — форма Continuous нехарактерна для дієслова іншого варіанта.",
-          "„have been understanding“ — форма Perfect Continuous не вживається зі статичним іншого варіанта.",
-          "„was understanding“ — означає минулий тривалий стан, що суперечить «is tricky»."
+          "„am understanding“ — understand — дієслово стану (розуміння); такі дієслова зазвичай не вживаються в Continuous навіть про «зараз».",
+          "„have been understanding“ — Perfect Continuous теж тривала форма, а дієслово стану understand її не утворює.",
+          "„was understanding“ — минулий час не пасує: правило складне зараз (is tricky), і йдеться про теперішнє розуміння."
         ],
         "typical_error": "Додавання -ing до статичних дієслів (know, understand, want)."
       },
@@ -5302,7 +5302,7 @@
         "wrong_options": [
           "„will leave“ — передає прогноз або обіцянку, а не фіксований розклад.",
           "„is going to leave“ — виражає особистий намір, а не графік залізниці.",
-          "„left“ — означає минулий час."
+          "„left“ — минулий час суперечить слову tomorrow: потяг вирушить завтра за розкладом."
         ],
         "typical_error": "Обирають «will» для розкладів транспорту."
       },
@@ -5347,7 +5347,7 @@
         "wrong_options": [
           "„will relax“ — передає простий факт у майбутньому, а не тривалий процес у конкретну мить.",
           "„relax“ — не передає майбутнього тривалого процесу.",
-          "„have relaxed“ — означає теперішній результат."
+          "„have relaxed“ — Present Perfect говорить про результат на зараз, а «this time next week» — про процес у майбутньому."
         ],
         "typical_error": "Використання Future Simple при показникі «this time next week»."
       },
@@ -5527,7 +5527,7 @@
         "wrong_options": [
           "„go“ — у 3-й особі однини потрібне закінчення -es.",
           "„is going“ — передає дію зараз, а не звичку.",
-          "„went“ — означає минулий час."
+          "„went“ — минулий час не узгоджується з usually: ідеться про звичку брата тепер."
         ],
         "typical_error": "Пропускають -s/-es у 3-й особі однини."
       },
@@ -5571,7 +5571,7 @@
         "answer": "«is sleeping» описує дію в цю мить.",
         "wrong_options": [
           "„sleeps“ — означає звичку, а не момент мовлення.",
-          "„slept“ — стосується минулого.",
+          "„slept“ — минулий час: прохання поводитися тихо має сенс, лише коли дитина спить зараз.",
           "„has slept“ — передає результат дотепер, а не процес зараз."
         ],
         "typical_error": "Використовують Present Simple замість Continuous."
@@ -5617,7 +5617,7 @@
         "wrong_options": [
           "„visit“ — позначає регулярну дію в теперішньому.",
           "„have visited“ — Present Perfect не вживається з «last Sunday».",
-          "„are visiting“ — стосується теперішнього/майбутнього часу."
+          "„are visiting“ — Present Continuous описує теперішнє чи заплановане, а last Sunday — минулий момент."
         ],
         "typical_error": "Плутають Past Simple і Present Perfect із «last...»."
       },
@@ -5797,7 +5797,7 @@
         "wrong_options": [
           "„wrote“ — означає факт узагалі, а не процес о 8-й годині.",
           "„have written“ — Present Perfect не поєднується з «yesterday».",
-          "„write“ — стосується теперішнього часу."
+          "„write“ — Present Simple не узгоджується з «at eight o'clock yesterday evening» — моментом у минулому."
         ],
         "typical_error": "Ставлять Past Simple при зазначенні точної години в минулому."
       },
@@ -5842,7 +5842,7 @@
         "wrong_options": [
           "„left“ — не підкреслює, що парасольку забули ще раніше.",
           "„has left“ — Present Perfect не узгоджується з «realized».",
-          "„leaves“ — стосується теперішнього часу."
+          "„leaves“ — теперішній час після минулого realized не передає, що парасольку залишили ще до того."
         ],
         "typical_error": "Пропускають «had» у передуючій дії."
       },
@@ -5887,7 +5887,7 @@
         "wrong_options": [
           "„am helping“ — Present Continuous позначає заздалегідь домовлені плани.",
           "„help“ — Present Simple не передає спонтанної пропозиції.",
-          "„helped“ — стосується минулого."
+          "„helped“ — минулий час: пропозиція допомогти з коробкою стосується того, що буде зараз."
         ],
         "typical_error": "Плутають «will» і «going to» при спонтанних рішеннях."
       },
@@ -5932,7 +5932,7 @@
         "wrong_options": [
           "„will meet“ — «will» звучить як спонтанне рішення, а не запис до лікаря.",
           "„meet“ — Present Simple вживається для громадських розкладів, а не записів.",
-          "„met“ — стосується минулого часу."
+          "„met“ — минулий час суперечить «this afternoon»: зустріч із лікарем ще попереду."
         ],
         "typical_error": "Забувають про майбутнє значення Present Continuous."
       },
@@ -6005,7 +6005,7 @@
       "prompt": "Oh no! Someone _____ my bicycle from the yard.",
       "stimulus": "",
       "choices": [
-        "stole",
+        "was stolen",
         "was stealing",
         "has stolen",
         "steals"
@@ -6020,11 +6020,11 @@
         ],
         "answer": "«has stolen» акцентує результат до теперішнього моменту.",
         "wrong_options": [
-          "„stole“ — Past Simple зазвичай потребує контексту завершеного минулого часу.",
+          "„was stolen“ — пасив тут неможливий: підмет someone сам виконує дію, а my bicycle — її додаток.",
           "„was stealing“ — вказує на тривалий процес у певний момент минулого.",
-          "„steals“ — означає регулярну звичку."
+          "„steals“ — означає регулярну звичку, а «Oh no!» реагує на одну крадіжку, результат якої видно зараз."
         ],
-        "typical_error": "Автоматично ставлять Past Simple без часового показника."
+        "typical_error": "Ставлять Past Simple, хоча результат крадіжки видно зараз і час не названо."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -6111,7 +6111,7 @@
         "answer": "«was painting» передає паралельний тривалий процес.",
         "wrong_options": [
           "„painted“ — позначає завершений факт, а не паралельний процес.",
-          "„paints“ — стосується теперішнього часу.",
+          "„paints“ — теперішній час не узгоджується з минулим «was reading» у тому самому реченні.",
           "„has painted“ — Present Perfect не поєднується з «while... was reading»."
         ],
         "typical_error": "Ставлять Past Simple у другій частині при паралельних діях."
@@ -6247,7 +6247,7 @@
         "wrong_options": [
           "„am not“ — описує теперішній стан, а не обіцянку на майбутнє.",
           "„am not going to be“ — «going to» виражає план, а не безпосередню обіцянку.",
-          "„wasn't“ — означає минулий час."
+          "„wasn't“ — минулий час не підходить до обіцянки «I promise», яка стосується майбутнього."
         ],
         "typical_error": "Плутають форми майбутнього часу після «promise»."
       },
@@ -6562,7 +6562,7 @@
         "wrong_options": [
           "„listened“ — означає коротку завершену дію, а не фон.",
           "„have listened“ — Present Perfect не узгоджується з «didn't hear».",
-          "„listen“ — стосується теперішнього часу."
+          "„listen“ — теперішній час не узгоджується з минулим «didn't hear»."
         ],
         "typical_error": "Ставлять Past Simple замість тривалого фону."
       },
@@ -6651,7 +6651,7 @@
         "answer": "«will win» — природна форма прогнозу.",
         "wrong_options": [
           "„wins“ — Present Simple не виражає особистої думки про перемогу.",
-          "„won“ — означає минулу перемогу.",
+          "„won“ — минулий час суперечить «this spring» і «I think»: перемога — це прогноз на майбутнє.",
           "„has won“ — означає минулий результат дотепер."
         ],
         "typical_error": "Вживають Present Simple після «I think» про майбутнє."
@@ -6696,7 +6696,7 @@
         "answer": "«are wearing» описує те, що на людині саме сьогодні.",
         "wrong_options": [
           "„do / wear“ — позначає постійну звичку, що суперечить «today».",
-          "„did / wear“ — стосується минулого часу.",
+          "„did / wear“ — питання в минулому, а слово today і «It's twenty-five degrees» описують те, що відбувається зараз.",
           "„have / worn“ — означає досвід дотепер, а не теперішній одяг."
         ],
         "typical_error": "Плутають звичний одяг і тимчасовий вигляд сьогодні."
@@ -6786,7 +6786,7 @@
         "answer": "«is spoken» правильно передає теперішній пасив.",
         "wrong_options": [
           "„speaks“ — активний стан не підходить, бо мова не виконує дію.",
-          "„spoke“ — минулий активний час.",
+          "„spoke“ — активна форма в минулому: англійська мова сама не говорить, і факт стосується теперішнього.",
           "„was speaking“ — минулий тривалий активний час."
         ],
         "typical_error": "Плутають активний і пасивний стан."
@@ -6832,7 +6832,7 @@
         "wrong_options": [
           "„invented“ — активна форма без об'єкта.",
           "„is invented“ — теперішній час суперечить «1990s».",
-          "„has invented“ — активний Present Perfect."
+          "„has invented“ — активний стан (смартфон сам щось винайшов) і Present Perfect поруч із датою the early 1990s."
         ],
         "typical_error": "Забувають «was» у минулому пасиві."
       },
@@ -6876,7 +6876,7 @@
         "answer": "«is being built» передає пасивну дію в процесі зараз.",
         "wrong_options": [
           "„is built“ — простий теперішній пасив описує регулярність, а не «at the moment».",
-          "„was built“ — стосується минулого.",
+          "„was built“ — минулий час суперечить «at the moment»: доріжку будують саме зараз.",
           "„has built“ — активний стан без пасиву."
         ],
         "typical_error": "Пропускають «being» у тривалому пасиві."
@@ -6966,7 +6966,7 @@
         "answer": "«will be repaired» передає майбутній пасив.",
         "wrong_options": [
           "„will repair“ — активний стан, ніби міст сам ремонтуватиме.",
-          "„repairs“ — теперішній активний стан.",
+          "„repairs“ — активний теперішній час: міст сам не ремонтує, а next month вимагає майбутнього.",
           "„was repaired“ — минулий пасив суперечить «next month»."
         ],
         "typical_error": "Забувають «be» після «will» у пасиві."
@@ -7056,7 +7056,7 @@
         "answer": "«were being delivered» точно передає минулий пасив у процесі.",
         "wrong_options": [
           "„were delivering“ — активний стан, ніби посилки самі доставляли когось.",
-          "„delivered“ — активний Past Simple.",
+          "„delivered“ — активна форма: «посилки доставили» щось самі; до того ж не передає процесу в момент нашого приходу.",
           "„have been delivered“ — Present Perfect не узгоджується з «when we arrived»."
         ],
         "typical_error": "Плутають «were delivering» і «were being delivered»."
@@ -7146,7 +7146,7 @@
         "answer": "«is made» правильно описує виробництво.",
         "wrong_options": [
           "„makes“ — сир не виготовляє сам себе.",
-          "„made“ — минулий активний час.",
+          "„made“ — без is це активний минулий час: «сир зробив з молока», а йдеться про загальний факт виготовлення.",
           "„is making“ — означає тривалу активну дію."
         ],
         "typical_error": "Плутають «makes» і «is made»."
@@ -7191,8 +7191,8 @@
         "answer": "«has been translated» передає результат до сьогодні.",
         "wrong_options": [
           "„has translated“ — активний стан без «been».",
-          "„is translating“ — активний Continuous.",
-          "„translated“ — активний Past Simple."
+          "„is translating“ — активний Continuous: роман сам нікого не перекладає, і процес «саме зараз» тут ні до чого.",
+          "„translated“ — активний Past Simple без додатка: «Кобзар» не перекладав, його переклали."
         ],
         "typical_error": "Опускають «been» у Perfect Passive."
       },
@@ -7236,7 +7236,7 @@
         "answer": "«had been found» правильно передає минулий доконаний пасив.",
         "wrong_options": [
           "„had found“ — активний стан без «been».",
-          "„was finding“ — активний Past Continuous.",
+          "„was finding“ — активний Past Continuous: машина нічого не шукала, її знайшли до приїзду поліції.",
           "„has been found“ — Present Perfect не узгоджується з «arrived»."
         ],
         "typical_error": "Забувають «been» у Past Perfect Passive."
@@ -7280,9 +7280,9 @@
         ],
         "answer": "«were taken» — правильна форма множини Past Simple Passive.",
         "wrong_options": [
-          "„took“ — активний стан «took».",
+          "„took“ — активний стан: фотографії не фотографували, їх зробили (were taken).",
           "„are taken“ — теперішній пасив не підходить до минулої подорожі.",
-          "„have taken“ — активний Present Perfect."
+          "„have taken“ — активний Present Perfect: фото самі нічого не зробили, а поїздка вже минула."
         ],
         "typical_error": "Вживають «was taken» із множиною «photos»."
       },
@@ -7325,8 +7325,8 @@
         ],
         "answer": "«be repaired» — правильний модальний пасив.",
         "wrong_options": [
-          "„repair“ — активний інфінітив.",
-          "„repaired“ — бракує «be».",
+          "„repair“ — активний інфінітив: планшет не може сам щось ремонтувати, його мають полагодити.",
+          "„repaired“ — після модального can потрібен інфінітив; пасив утворюють так: can be repaired.",
           "„be repairing“ — пасив вимагає 3-ї форми, а не -ing."
         ],
         "typical_error": "Забувають «be» у питальному модальному пасиві."
@@ -7371,7 +7371,7 @@
         "answer": "«being told» точно передає пасивне значення після «like».",
         "wrong_options": [
           "„telling“ — означає, що вона сама не любить казати іншим.",
-          "„to tell“ — інфінітив активного стану.",
+          "„to tell“ — активний інфінітив: «не любить казати, що робити» — а йдеться про те, що їй кажуть інші.",
           "„told“ — без «being» звучить граматично неповно."
         ],
         "typical_error": "Ставлять активний герундій замість пасивного."
@@ -7415,9 +7415,9 @@
         ],
         "answer": "«are delivered» передає регулярний пасив.",
         "wrong_options": [
-          "„deliver“ — активний стан.",
+          "„deliver“ — активний стан: листи самі нічого не доставляють, їх доставляють.",
           "„were delivered“ — минулий час суперечить «every morning».",
-          "„are delivering“ — активний тривалий час."
+          "„are delivering“ — активний тривалий час: «листи доставляють щось» не має змісту, а every morning — про регулярність."
         ],
         "typical_error": "Плутають «are delivered» і «were delivered»."
       },
@@ -7552,7 +7552,7 @@
         "wrong_options": [
           "„what“ — «what» не поєднує головне й підрядне тут.",
           "„which“ — «which» вводить означальне підрядне до іменника.",
-          "„who“ — «who» стосується людей."
+          "„who“ — вводить речення про людину, а після «It is believed» потрібен сполучник that."
         ],
         "typical_error": "Плутають «that» і «what» у безособових конструкціях."
       },
@@ -7597,7 +7597,7 @@
         "wrong_options": [
           "„repaired“ — означає, що велосипед сам ремонтував.",
           "„is repaired“ — теперішній час суперечить «yesterday».",
-          "„repairs“ — теперішній актив."
+          "„repairs“ — активний теперішній час: велосипед не ремонтує, а yesterday вимагає минулого."
         ],
         "typical_error": "Уживають активний стан для неістот."
       },
@@ -7641,7 +7641,7 @@
         "answer": "«is played» передає загальновідомий факт.",
         "wrong_options": [
           "„plays“ — футбол сам не грає.",
-          "„played“ — минулий час.",
+          "„played“ — активний минулий час: «футбол зіграв» не має змісту, а факт стосується теперішнього.",
           "„playing“ — дієприкметник без допоміжного дієслова."
         ],
         "typical_error": "Ставлять активне дієслово з неістотою."
@@ -7715,7 +7715,7 @@
       "prompt": "If you heat ice, it _____ into water.",
       "stimulus": "",
       "choices": [
-        "will melt",
+        "is melting",
         "melted",
         "would melt",
         "melts"
@@ -7730,11 +7730,11 @@
         ],
         "answer": "«melts» правильно описує незмінний факт.",
         "wrong_options": [
-          "„will melt“ — «will» властиве 1st Conditional для конкретної ситуації.",
+          "„is melting“ — Present Continuous описує процес саме зараз, а речення формулює загальний фізичний закон.",
           "„melted“ — Past Simple вживається в 2nd Conditional.",
           "„would melt“ — «would» не вживається для фізичних законів."
         ],
-        "typical_error": "Ставлять «will» у Zero Conditional."
+        "typical_error": "Ставлять тривалу форму (is melting), хоча Zero Conditional описує загальний закон у Present Simple."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -7912,7 +7912,7 @@
         "wrong_options": [
           "„would catch“ — «would catch» стосується теперішнього/майбутнього (2nd Conditional).",
           "„caught“ — Past Simple не передає гіпотетичного результату.",
-          "„will catch“ — «will» стосується майбутнього."
+          "„will catch“ — майбутній час не пасує до умови про минуле «If she had left earlier»."
         ],
         "typical_error": "Ставлять 2nd Conditional замість 3rd при «had + V3»."
       },
@@ -8047,7 +8047,7 @@
         "wrong_options": [
           "„unless“ — «unless» означає «якщо не».",
           "„until“ — «until» означає «поки не».",
-          "„although“ — «although» означає «хоча»."
+          "„although“ — «хоча»: прохолодний вечір — причина взяти куртку, а не протиставлення."
         ],
         "typical_error": "Плутають «if» і «in case»."
       },
@@ -8226,7 +8226,7 @@
         "answer": "«could» виражає бажання щодо теперішнього.",
         "wrong_options": [
           "„can“ — «can» не вживається після «wish» для нереального бажання.",
-          "„will“ — «will» тут недоречне.",
+          "„will“ — після wish про нереальне теперішнє will не вживається, і «will speak» тут без потрібного зсуву часу.",
           "„am able“ — «am able» — теперішній час без зсуву."
         ],
         "typical_error": "Ставлять «can» або «will» після «I wish»."
@@ -8407,7 +8407,7 @@
         "wrong_options": [
           "„have“ — «have» належить до 1st Conditional.",
           "„will have“ — «will» не ставиться в частині з «if».",
-          "„having“ — дієприкметник без дієслова-присудка."
+          "„having“ — форма на -ing не може бути присудком у частині з if: потрібен підмет we і особове дієслово."
         ],
         "typical_error": "Вживають «have» замість «had» у 2nd Conditional."
       },
@@ -8477,7 +8477,7 @@
         "eng.grammar.conditionals"
       ],
       "difficulty": 1,
-      "prompt": "If the weather is fine, we _____ cycling along the river.",
+      "prompt": "If the weather is fine tomorrow, we _____ cycling along the river.",
       "stimulus": "",
       "choices": [
         "go",
@@ -8495,7 +8495,7 @@
         ],
         "answer": "«will go» завершує реальну умову.",
         "wrong_options": [
-          "„go“ — Present Simple тут менш природний для конкретного плану.",
+          "„go“ — Present Simple у головній частині описував би звичку, а слово tomorrow вказує на одну конкретну майбутню подію.",
           "„went“ — минулий час не поєднується з «is».",
           "„would go“ — «would» поєднується з «were», а не «is»."
         ],
@@ -8720,7 +8720,7 @@
         ],
         "answer": "«was» правильно дотримується зсуву й порядку слів.",
         "wrong_options": [
-          "„am“ — немає зсуву часу.",
+          "„am“ — після минулого asked потрібен зсув часу: am → was.",
           "„will be“ — «will» не зсунуто в минулий.",
           "„have been“ — Present Perfect без зсуву."
         ],
@@ -8765,7 +8765,7 @@
         ],
         "answer": "«not to talk» — єдино правильна форма.",
         "wrong_options": [
-          "„not talk“ — бракує частки «to».",
+          "„not talk“ — після told us потрібен інфінітив з to: not to talk.",
           "„don't talk“ — прямий імператив «don't» у непрямій мові не вживається.",
           "„to not talking“ — після «to» не ставимо -ing."
         ],
@@ -8801,7 +8801,7 @@
         "whether"
       ],
       "answer": 3,
-      "hint": "Непряме загальне питання (так/ні) вводимо через «if» або «потрібна форма».",
+      "hint": "Непряме загальне питання (відповідь «так» чи «ні») вводять спеціальними сполучниками, а не that чи what.",
       "explanation": {
         "idea": "Непрямі загальні питання.",
         "steps": [
@@ -9036,7 +9036,7 @@
         "answer": "«to make» — правильна форма після «advise us».",
         "wrong_options": [
           "„making“ — герундій після «advise» вживається без особи («advised making»).",
-          "„make“ — бракує частки «to».",
+          "„make“ — після advise someone ставиться інфінітив з to: advised us to make.",
           "„made“ — друга форма тут неможлива."
         ],
         "typical_error": "Забувають «to» або ставлять герундій при наявності додатка."
@@ -9065,7 +9065,7 @@
       "prompt": "She said she _____ that film the week before.",
       "stimulus": "",
       "choices": [
-        "saw",
+        "will see",
         "has seen",
         "sees",
         "had seen"
@@ -9080,9 +9080,9 @@
         ],
         "answer": "«had seen» точно передає попередню дію.",
         "wrong_options": [
-          "„saw“ — немає зсуву часу назад.",
+          "„will see“ — майбутній час суперечить the week before: фільм вона побачила раніше, ніж про це розповіла.",
           "„has seen“ — Present Perfect не поєднується з «the week before».",
-          "„sees“ — теперішній час."
+          "„sees“ — теперішній час не узгоджується з минулим said і з тим, що фільм переглянули тиждень тому."
         ],
         "typical_error": "Не роблять зсув у Past Perfect при «the week before»."
       },
@@ -9201,7 +9201,7 @@
       "stimulus": "",
       "choices": [
         "not to go",
-        "to not go",
+        "not going",
         "don't go",
         "against to go"
       ],
@@ -9215,11 +9215,11 @@
         ],
         "answer": "«not to go» — єдина правильна форма.",
         "wrong_options": [
-          "„to not go“ — «to not» порушує стандартний порядок часток.",
+          "„not going“ — після warn someone ставиться інфінітив з to (warn someone not to do); форма на -ing без прийменника тут неможлива.",
           "„don't go“ — прямий імператив не вживається в непрямому звітуванні.",
           "„against to go“ — після «against» потрібен герундій («against going»)."
         ],
-        "typical_error": "Ставлять «to not» або «don't»."
+        "typical_error": "Переносять у непряму мову заперечний наказ «don't go» замість «not to go»."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -9486,7 +9486,7 @@
         "answer": "«mustn't» точно передає заборону.",
         "wrong_options": [
           "„hadn't“ — «hadn't» не має сенсу без V3.",
-          "„didn't“ — стосується минулого.",
+          "„didn't“ — минулий час не підходить до напису, що діє зараз, і не виражає заборони.",
           "„won't“ — майбутній час не передає заборони."
         ],
         "typical_error": "Роблять зсув часу навіть коли «says» у теперішньому."
@@ -9620,9 +9620,9 @@
         ],
         "answer": "«must» точно передає вимогу закону.",
         "wrong_options": [
-          "„might“ — означає лише можливість.",
+          "„might“ — означає лише можливість, а «it's the law» вказує на обов'язок.",
           "„could“ — означає минулу здатність або ввічливе прохання.",
-          "„would“ — не виражає обов'язку."
+          "„would“ — виражає умовність чи звичку в минулому, а не обов'язок, установлений законом."
         ],
         "typical_error": "Плутають «must» і «might»."
       },
@@ -9666,7 +9666,7 @@
         "answer": "«don't have to» правильно передає відсутність потреби.",
         "wrong_options": [
           "„mustn't“ — «mustn't» означає сувору заборону.",
-          "„can't“ — «can't» означає неможливість.",
+          "„can't“ — «не можеш поспішати» — нелогічно: ідеться про те, що поспішати не потрібно, бо часу ще 40 хвилин.",
           "„couldn't“ — «couldn't» означає минулу неможливість."
         ],
         "typical_error": "Вживають «mustn't» замість «don't have to»."
@@ -9876,7 +9876,7 @@
       "stimulus": "",
       "choices": [
         "can",
-        "could",
+        "is able",
         "might",
         "was able to"
       ],
@@ -9891,10 +9891,10 @@
         "answer": "«was able to» підкреслює конкретний успіх у минулому.",
         "wrong_options": [
           "„can“ — «can» стосується теперішнього часу.",
-          "„could“ — «could» без заперечення зазвичай не передає разовий успіх.",
+          "„is able“ — бракує to перед land, а теперішній час не пасує до посадки, що вже відбулася.",
           "„might“ — «might» означає ймовірність, а не успішну дію."
         ],
-        "typical_error": "Плутають «could» і «was able to» для разового досягнення."
+        "typical_error": "Ставлять could, хоча для разового успіху в минулому вживають was able to."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -10106,7 +10106,7 @@
         "should"
       ],
       "answer": 1,
-      "hint": "У минулому часі («Yesterday») замість «must» уживаємо «потрібна форма».",
+      "hint": "Must не має форми минулого часу, тому про вчорашній обов'язок говорять іншим дієсловом.",
       "explanation": {
         "idea": "Минула форма обов'язку «had to».",
         "steps": [
@@ -10207,7 +10207,7 @@
         "wrong_options": [
           "„can“ — «can» стосується теперішнього часу.",
           "„may“ — «may» означає дозвіл чи припущення.",
-          "„must“ — «must» означає обов'язок."
+          "„must“ — означає обов'язок, а речення про вміння: сестра вже вміла читати в чотири роки."
         ],
         "typical_error": "Забувають замінити «can» на «could» у минулому."
       },
@@ -10376,7 +10376,7 @@
         "able to"
       ],
       "answer": 1,
-      "hint": "У майбутньому часі після «will» замість «can» уживаємо «потрібна форма».",
+      "hint": "Після will не можна ставити інше модальне дієслово, тому can замінюють описовою формою.",
       "explanation": {
         "idea": "Майбутня форма здатності.",
         "steps": [
@@ -10387,7 +10387,7 @@
         "wrong_options": [
           "„can“ — «will ... can» — груба помилка.",
           "„could“ — «could» не ставиться після «will».",
-          "„able to“ — бракує дієслова «be»."
+          "„able to“ — після will бракує дієслова be: will be able to."
         ],
         "typical_error": "Поєднують «will can»."
       },
@@ -10506,7 +10506,7 @@
       "stimulus": "",
       "choices": [
         "needn't",
-        "mustn't",
+        "hadn't",
         "couldn't",
         "wouldn't"
       ],
@@ -10520,7 +10520,7 @@
         ],
         "answer": "«needn't» означає «немає потреби хвилюватися».",
         "wrong_options": [
-          "„mustn't“ — «mustn't» звучить як сувора заборона.",
+          "„hadn't“ — hadn't не є модальним дієсловом і не ставиться перед інфінітивом worry; «You hadn't worry» граматично неможливе.",
           "„couldn't“ — «couldn't» означає минулу неможливість.",
           "„wouldn't“ — «wouldn't» не передає заспокоєння тут."
         ],
@@ -10567,7 +10567,7 @@
         "wrong_options": [
           "„read“ — голий інфінітив не вживається.",
           "„to read“ — інфінітив із «to» не вживається після «enjoy».",
-          "„to reading“ — зайвий прийменник «to»."
+          "„to reading“ — після enjoy одразу ставимо -ing-форму, без прийменника to."
         ],
         "typical_error": "Ставлять «to read» після «enjoy»."
       },
@@ -10656,8 +10656,8 @@
         "answer": "«to lock» правильно передає нагадування.",
         "wrong_options": [
           "„locking“ — «locking» означало б «забути, що ти вже замкнув двері».",
-          "„lock“ — бракує «to».",
-          "„locked“ — минулий час неможливий."
+          "„lock“ — після forget потрібен to: «не забудь замкнути» — forget to lock.",
+          "„locked“ — форма минулого часу не стоїть після forget; ідеться про дію, яку ще треба виконати."
         ],
         "typical_error": "Плутають значення «forget to do» і «forget doing»."
       },
@@ -10972,7 +10972,7 @@
         "wrong_options": [
           "„solve“ — інфінітив без «to» не ставиться після «at».",
           "„to solve“ — інфінітив із «to» не ставиться після «at».",
-          "„solved“ — минулий час неможливий."
+          "„solved“ — після прийменника at потрібна -ing-форма, а не форма минулого часу."
         ],
         "typical_error": "Плутають «good at to solve» і «good at solving»."
       },
@@ -11000,7 +11000,7 @@
       "prompt": "I tried _____ the window, but it was completely stuck.",
       "stimulus": "",
       "choices": [
-        "opening",
+        "to opening",
         "open",
         "to open",
         "opened"
@@ -11015,8 +11015,8 @@
         ],
         "answer": "«to open» точно передає спробу з зусиллям.",
         "wrong_options": [
-          "„opening“ — «opening» означало б «спробуй відчинити як варіант, якщо жарко».",
-          "„open“ — бракує «to».",
+          "„to opening“ — після try ставимо або to + інфінітив, або -ing-форму; поєднання to + -ing тут неможливе.",
+          "„open“ — після tried інфінітив ставиться з to (tried to open).",
           "„opened“ — минулий час не ставиться після «tried»."
         ],
         "typical_error": "Плутають «try to do» і «try doing»."
@@ -11061,7 +11061,7 @@
         "answer": "«to call» — правильна модель після «promise».",
         "wrong_options": [
           "„calling“ — герундій не ставиться після «promise».",
-          "„call“ — бракує «to».",
+          "„call“ — після promise потрібен інфінітив з to: promised to call.",
           "„called“ — друга форма не підходить."
         ],
         "typical_error": "Ставлять герундій після «promise»."
@@ -11090,7 +11090,7 @@
       "prompt": "It is no use _____ over spilled milk.",
       "stimulus": "",
       "choices": [
-        "to cry",
+        "to crying",
         "cry",
         "cried",
         "crying"
@@ -11105,11 +11105,11 @@
         ],
         "answer": "«crying» правильно завершує прислів'я.",
         "wrong_options": [
-          "„to cry“ — після «It's no use» зазвичай іде герундій, а не «to cry».",
+          "„to crying“ — після It is no use одразу ставимо -ing-форму; частка to перед нею зайва.",
           "„cry“ — голий інфінітив не вживається.",
           "„cried“ — друга форма не вживається."
         ],
-        "typical_error": "Ставлять «to cry» після «It's no use»."
+        "typical_error": "Ставлять інфінітив після It is no use замість -ing-форми."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -11152,7 +11152,7 @@
         "wrong_options": [
           "„to answer“ — інфінітив із «to» не вживається після «avoid».",
           "„answer“ — голий інфінітив не вживається.",
-          "„answered“ — друга форма неможлива."
+          "„answered“ — після avoid потрібна -ing-форма; форма минулого часу тут неможлива."
         ],
         "typical_error": "Вживають «avoid to do»."
       },
@@ -11241,8 +11241,8 @@
         "answer": "«to see» правильно поєднується з «hope».",
         "wrong_options": [
           "„seeing“ — герундій не ставиться після «hope».",
-          "„see“ — бракує «to».",
-          "„saw“ — минулий час неможливий."
+          "„see“ — після hope потрібен інфінітив з to: hope to see.",
+          "„saw“ — минулий час не може стояти після hope, а надія стосується майбутнього табору."
         ],
         "typical_error": "Плутають «hope» та «enjoy»."
       },
@@ -11286,7 +11286,7 @@
         "answer": "«to drive» правильно доповнює «too young».",
         "wrong_options": [
           "„driving“ — герундій не вживається після «too young».",
-          "„drive“ — бракує «to».",
+          "„drive“ — після too young ставиться інфінітив з to: too young to drive.",
           "„drove“ — минулий час не підходить."
         ],
         "typical_error": "Ставлять герундій після «too + adj»."
@@ -11332,7 +11332,7 @@
         "wrong_options": [
           "„say“ — голий інфінітив не вживається.",
           "„to say“ — інфінітив із «to» не ставиться після «without».",
-          "„said“ — друга форма неможлива."
+          "„said“ — після прийменника without потрібна -ing-форма, а не форма минулого часу."
         ],
         "typical_error": "Вживають «without to say»."
       },
@@ -11376,7 +11376,7 @@
         "answer": "«stay» правильно поєднується з «I'd rather».",
         "wrong_options": [
           "„to stay“ — після «would rather» частка «to» зайва.",
-          "„staying“ — герундій не вживається.",
+          "„staying“ — після would rather ставиться інфінітив без to; паралельне «than go» це підтверджує.",
           "„stayed“ — минулий час тут не стосується «tonight»."
         ],
         "typical_error": "Ставлять «to» після «would rather»."
@@ -11422,7 +11422,7 @@
         "wrong_options": [
           "„to watch“ — інфінітив із «to» не вживається після «worth».",
           "„watch“ — голий інфінітив не вживається.",
-          "„watched“ — дієприкметник не підходить."
+          "„watched“ — після be worth ставиться -ing-форма: worth watching."
         ],
         "typical_error": "Кажуть «worth to watch»."
       },
@@ -11466,8 +11466,8 @@
         "answer": "«to answer» правильно поєднується з «refused».",
         "wrong_options": [
           "„answering“ — герундій не ставиться після «refuse».",
-          "„answer“ — бракує «to».",
-          "„answered“ — друга форма неможлива."
+          "„answer“ — після refuse потрібен інфінітив з to: refused to answer.",
+          "„answered“ — два особові дієслова поспіль (refused answered) неможливі."
         ],
         "typical_error": "Ставлять герундій після «refuse»."
       },
@@ -11601,7 +11601,7 @@
         "answer": "Нульовий артикль правильний перед «Hoverla».",
         "wrong_options": [
           "„a“ — «a/an» не ставиться з власними назвами гір.",
-          "„an“ — іншого варіанта не ставиться перед окремою вершиною.",
+          "„an“ — ставиться перед голосним звуком і лише перед загальною назвою; Hoverla — власна назва вершини, артикля не потребує.",
           "„the“ — «the» вживається лише з хребтами."
         ],
         "typical_error": "Ставлять «the» перед «Hoverla» або «Everest» за аналогією до «the Carpathians»."
@@ -11632,7 +11632,7 @@
       "choices": [
         "a",
         "an",
-        "—",
+        "a few",
         "the"
       ],
       "answer": 3,
@@ -11646,8 +11646,8 @@
         "answer": "«the violin» — стандартна форма для гри на інструменті.",
         "wrong_options": [
           "„a“ — «a» вживається, коли говоримо про купівлю інструмента як предмета.",
-          "„an“ — неможливий перед приголосним.",
-          "„—“ — без артикля вживаємо види спорту («play chess»)."
+          "„an“ — ставиться перед голосним звуком, а violin починається з приголосного [v]; до того ж з інструментами — the.",
+          "„a few“ — «кілька» поєднується лише з множиною (a few violins), а тут гра на одному інструменті: play the violin."
         ],
         "typical_error": "Плутають «play football» (без артикля) і «play the violin» (з «the»)."
       },
@@ -11813,7 +11813,7 @@
         "—",
         "a",
         "an",
-        "the"
+        "these"
       ],
       "answer": 0,
       "hint": "Усталене значення «бути госпіталізованим як пацієнт» — без артикля.",
@@ -11825,11 +11825,11 @@
         ],
         "answer": "Нульовий артикль передає лікування в лікарні.",
         "wrong_options": [
-          "„a“ — «a» або іншого варіанта вказувало б на відвідування будівлі з іншою метою.",
+          "„a“ — «a hospital» означало б якусь лікарню як будівлю; про пацієнта британська норма — taken to hospital без артикля.",
           "„an“ — перед [h] не ставиться.",
-          "„the“ — «the» позначало б візит до знайомого в конкретну будівлю."
+          "„these“ — вказівний займенник множини не поєднується з однинним hospital."
         ],
-        "typical_error": "Ставлять «the» перед «hospital / school / prison» при прямому призначенні."
+        "typical_error": "Ставлять «a» перед hospital, school, prison, коли йдеться про саме призначення закладу."
       },
       "status": "draft",
       "reviewed_at": null,
@@ -11872,7 +11872,7 @@
         "wrong_options": [
           "„a“ — «a/an» вживається лише з описовим прикметником («a bright moon»).",
           "„an“ — перед [m] не підходить.",
-          "„—“ — не вживається тут."
+          "„—“ — без артикля moon не вживається: Місяць єдиний, тому the moon."
         ],
         "typical_error": "Забувають «the» перед «sun / moon / sky»."
       },
@@ -11917,7 +11917,7 @@
         "wrong_options": [
           "„a“ — не поєднується з незлічуваним «history».",
           "„an“ — не поєднується з незлічуваним «history».",
-          "„—“ — уточнення з «of» потребує іншого варіанта."
+          "„—“ — без артикля history означає історію загалом; уточнення «of Eastern Europe» робить її конкретною, тому потрібне the."
         ],
         "typical_error": "Залишають нульовий артикль при уточненні з «of»."
       },
@@ -12668,7 +12668,7 @@
         "at",
         "in",
         "to",
-        "for"
+        "of"
       ],
       "answer": 0,
       "hint": "Стійке поєднання в британській англійській: «at the weekend» (або «on» у США).",
@@ -12680,9 +12680,9 @@
         ],
         "answer": "«at the weekend» — правильний стандарт.",
         "wrong_options": [
-          "„in“ — «in» вживається з «in the morning».",
+          "„in“ — in вживаємо з частинами доби (in the morning), а з the weekend у британському варіанті — at.",
           "„to“ — «to» вказує на напрямок.",
-          "„for“ — «for» позначає тривалість."
+          "„of“ — of не позначає часу; з the weekend кажуть at (брит.) або on (амер.)."
         ],
         "typical_error": "Плутають «in» і «at» у виразі «at the weekend»."
       },
@@ -12761,7 +12761,7 @@
         "among"
       ],
       "answer": 1,
-      "hint": "Перехід через поверхню або міст з одного боку на інший — «потрібна форма».",
+      "hint": "Ідеться про рух з одного боку мосту на інший по його поверхні, а не крізь щось.",
       "explanation": {
         "idea": "«Across» vs «through».",
         "steps": [
@@ -12800,13 +12800,13 @@
       "prompt": "Please divide the cake equally _____ the four children.",
       "stimulus": "",
       "choices": [
-        "between",
+        "beside",
         "among",
         "through",
         "across"
       ],
       "answer": 1,
-      "hint": "Розподіл між трьома і більше особами («four children») — «потрібна форма».",
+      "hint": "Ідеться про поділ серед групи з чотирьох дітей.",
       "explanation": {
         "idea": "«Between» vs «among».",
         "steps": [
@@ -12815,9 +12815,9 @@
         ],
         "answer": "«among» точно передає поділ серед групи.",
         "wrong_options": [
-          "„between“ — «between» переважно для двох об'єктів.",
-          "„through“ — «through» означає «крізь».",
-          "„across“ — «across» означає «через»."
+          "„beside“ — «поруч»; торт ділять серед дітей, а не кладуть поруч із ними.",
+          "„through“ — «крізь»: торт не ділять крізь дітей.",
+          "„across“ — «через, упоперек»: ідеться не про напрямок, а про те, між ким розподіляють торт."
         ],
         "typical_error": "Плутають «between» і «among»."
       },
@@ -12906,8 +12906,8 @@
         "answer": "«responsible for» — правильне поєднання.",
         "wrong_options": [
           "„to“ — «to» означало б підзвітність комусь, а не завдання.",
-          "„of“ — «of» не вживається.",
-          "„with“ — «with» не вживається."
+          "„of“ — прикметник responsible не керує прийменником of; кажуть responsible for.",
+          "„with“ — «responsible with» означає «відповідально поводитися з чимось» (with money), а не «відповідальний за справу»."
         ],
         "typical_error": "Плутають «responsible for» і «responsible of»."
       },
@@ -12941,7 +12941,7 @@
         "despite of"
       ],
       "answer": 2,
-      "hint": "Перед іменниковою групою («heavy snowfall») ставимо «потрібна форма» (або «because of»).",
+      "hint": "Перед іменниковою групою («heavy snowfall») потрібен складений прийменник причини, а не сполучник.",
       "explanation": {
         "idea": "«Due to» vs «because».",
         "steps": [
@@ -12951,7 +12951,7 @@
         "answer": "«due to» граматично правильне перед «heavy snowfall».",
         "wrong_options": [
           "„because“ — «because» без «of» вимагає підмета і присудка.",
-          "„although“ — «although» означає «хоча».",
+          "„although“ — «хоча» вводить речення-протиставлення, а тут після пропуску іменникова група-причина.",
           "„despite of“ — «despite of» — помилка («despite» вживається без «of»)."
         ],
         "typical_error": "Плутають «because» і «because of / due to»."
@@ -12997,7 +12997,7 @@
         "wrong_options": [
           "„in“ — «in» вживається з «interested».",
           "„at“ — «at» вживається з «good».",
-          "„for“ — «for» не підходить."
+          "„for“ — прикметник keen у значенні «захоплюватися» вимагає on: keen on photography."
         ],
         "typical_error": "Плутають «interested in» і «keen on»."
       },
@@ -13040,7 +13040,7 @@
         ],
         "answer": "«off» точно передає вимкнення.",
         "wrong_options": [
-          "„on“ — «on» означає «увімкнути».",
+          "„on“ — «turn on» — «увімкнути»; під час іспиту телефон, навпаки, вимикають.",
           "„up“ — «up» означає «зробити голосніше».",
           "„in“ — «in» означає «здати/лягти спати»."
         ],
@@ -13086,7 +13086,7 @@
         "answer": "«easier» — нормативна форма вищого ступеня.",
         "wrong_options": [
           "„easy“ — початкова форма не поєднується з «than».",
-          "„more easy“ — подвійний чи неточний варіант для іншого варіанта.",
+          "„more easy“ — двоскладовий прикметник на -y утворює вищий ступінь закінченням -ier, а не словом more.",
           "„easiest“ — найвищий ступінь не вживається з «than»."
         ],
         "typical_error": "Пишуть «more easy» або «more easier»."
@@ -13175,7 +13175,7 @@
         ],
         "answer": "«worst» — правильна форма суперлатива.",
         "wrong_options": [
-          "„bad“ — початкова форма.",
+          "„bad“ — початкова форма: після the і з «he had ever made» потрібен найвищий ступінь worst.",
           "„worse“ — вищий ступінь без «than».",
           "„most bad“ — форми «most bad» не існує."
         ],
@@ -13222,7 +13222,7 @@
         "wrong_options": [
           "„colder“ — вищий ступінь не ставиться всередині «as ... as».",
           "„coldest“ — найвищий ступінь не ставиться.",
-          "„more cold“ — «more» не ставиться."
+          "„more cold“ — у конструкції as … as стоїть початкова форма, а cold і так утворює ступінь закінченням -er."
         ],
         "typical_error": "Ставлять «colder» усередині «as ... as»."
       },
@@ -13265,7 +13265,7 @@
         ],
         "answer": "«The more ..., the more...» — стала конструкція.",
         "wrong_options": [
-          "„much“ — початкова форма.",
+          "„much“ — у конструкції «the …, the more» в обох частинах потрібен вищий ступінь (the more … the more).",
           "„most“ — найвищий ступінь не вживається тут.",
           "„many“ — «many» — початкова форма."
         ],
@@ -13391,7 +13391,7 @@
         "fewer"
       ],
       "answer": 3,
-      "hint": "«People» — злічувана множина, отже «менше людей» — «потрібна форма».",
+      "hint": "People — злічуваний іменник у множині; про меншу кількість таких іменників кажуть інакше, ніж про воду чи час.",
       "explanation": {
         "idea": "«Fewer» vs «less».",
         "steps": [
@@ -13401,7 +13401,7 @@
         "answer": "«fewer» нормативно поєднується з «people» і «than».",
         "wrong_options": [
           "„less“ — «less» вживається з незлічуваними (less water).",
-          "„little“ — початкова форма.",
+          "„little“ — початкова форма для незлічуваних іменників; з than і злічуваним people потрібне fewer.",
           "„fewest“ — найвищий ступінь не поєднується з «than»."
         ],
         "typical_error": "Уживають «less people» замість «fewer people»."
@@ -13436,7 +13436,7 @@
         "farthest"
       ],
       "answer": 0,
-      "hint": "Виняток «far» у вищому ступені: потрібна форма / further.",
+      "hint": "Far має неправильні ступені порівняння, а тут порівнюють лише два міста.",
       "explanation": {
         "idea": "Неправильні ступені «far».",
         "steps": [
@@ -13526,7 +13526,7 @@
         "a more"
       ],
       "answer": 0,
-      "hint": "Найвищий ступінь довгого прикметника («потрібна форма important»).",
+      "hint": "Important — довгий прикметник, тому найвищий ступінь утворюють описово, з артиклем.",
       "explanation": {
         "idea": "Найвищий ступінь.",
         "steps": [
@@ -13537,7 +13537,7 @@
         "wrong_options": [
           "„the more“ — «the more» не вживається для найвищого ступеня.",
           "„most“ — без артикля «the» суперлатив неповний.",
-          "„a more“ — граматично хибно."
+          "„a more“ — вищий ступінь з a не передає «найважливіше в житті»; потрібен найвищий ступінь the most."
         ],
         "typical_error": "Пропускають «the» перед «most»."
       },
@@ -13582,7 +13582,7 @@
         "wrong_options": [
           "„more far“ — неправильний порядок слів.",
           "„most“ — найвищий ступінь не поєднується з «than».",
-          "„much most“ — «much» не поєднується з іншого варіанта так."
+          "„much most“ — much підсилює лише вищий ступінь (much more), а most — найвищий і з than не поєднується."
         ],
         "typical_error": "Ставлять «very» перед вищим ступенем («very more»)."
       },
@@ -13671,8 +13671,8 @@
         "answer": "«heavy» — правильна форма в конструкції «twice as ... as».",
         "wrong_options": [
           "„heavier“ — вищий ступінь тут зайвий.",
-          "„heaviest“ — найвищий ступінь зайвий.",
-          "„more heavy“ — «more» не вживається."
+          "„heaviest“ — у конструкції twice as … as найвищий ступінь неможливий.",
+          "„more heavy“ — між as … as ставимо початкову форму, а heavy і так не утворює ступенів через more."
         ],
         "typical_error": "Ставлять «heavier» після «twice as»."
       },
@@ -13761,7 +13761,7 @@
         "answer": "«which» правильно описує «the laptop».",
         "wrong_options": [
           "„who“ — «who» вживається лише для людей.",
-          "„whose“ — «whose» позначає належність.",
+          "„whose“ — «чий» потребує іменника після себе (whose screen), а тут одразу I bought.",
           "„where“ — «where» вказує на місце."
         ],
         "typical_error": "Ставлять «who» для предметів."
@@ -13852,7 +13852,7 @@
         "wrong_options": [
           "„which“ — «which» потребувало б прийменника («in which» або «at» у кінці).",
           "„who“ — «who» вживається для людей.",
-          "„whose“ — «whose» позначає належність."
+          "„whose“ — «чий» потребує іменника після себе, а після пропуску одразу we first met."
         ],
         "typical_error": "Ставлять «which» без прийменника замість «where»."
       },
@@ -13925,7 +13925,7 @@
       "prompt": "Everything _____ she said during the interview was true.",
       "stimulus": "",
       "choices": [
-        "which",
+        "whose",
         "what",
         "who",
         "that"
@@ -13940,9 +13940,9 @@
         ],
         "answer": "«that» — нормативний вибір після «everything».",
         "wrong_options": [
-          "„which“ — після «everything / nothing» віддають перевагу іншого варіанта.",
+          "„whose“ — означає «чий» і потребує іменника після себе (whose book), а тут одразу йде she said.",
           "„what“ — «what» уживається без опорного слова («I heard what she said»).",
-          "„who“ — «who» стосується людей."
+          "„who“ — вводить речення про людей, а everything означає речі, слова."
         ],
         "typical_error": "Ставлять «what» після «everything» або «all»."
       },
@@ -13986,8 +13986,8 @@
         "answer": "«when» правильно вказує на час події.",
         "wrong_options": [
           "„which“ — «which» потребувало б прийменника «on which».",
-          "„where“ — «where» позначає місце.",
-          "„whose“ — «whose» позначає належність."
+          "„where“ — «де» позначає місце, а the day — час, тому when.",
+          "„whose“ — «чий» потребує іменника після себе, а тут одразу I passed."
         ],
         "typical_error": "Ставлять «which» без прийменника для дня."
       },
@@ -14031,8 +14031,8 @@
         "answer": "«whom» є обов'язковим після «to».",
         "wrong_options": [
           "„who“ — «who» не вживається одразу після прийменника.",
-          "„which“ — «which» стосується неістот.",
-          "„whose“ — «whose» показує належність."
+          "„which“ — уживається для неістот, а the student — людина.",
+          "„whose“ — після прийменника to потрібна особа-адресат (whom), а whose означає «чий» і вимагає іменника."
         ],
         "typical_error": "Ставлять «who» одразу після прийменника «to / for / with»."
       },
@@ -14076,8 +14076,8 @@
         "answer": "«which» граматично точне при «visited».",
         "wrong_options": [
           "„where“ — «where» означало б «у якій ми відвідали» (зайве «у»).",
-          "„who“ — «who» стосується людей.",
-          "„whose“ — «whose» позначає належність."
+          "„who“ — уживається для людей, а library — будівля.",
+          "„whose“ — «чий» потребує іменника після себе, а тут одразу we visited."
         ],
         "typical_error": "Автоматично ставлять «where» після «city / library / school»."
       },
@@ -14165,9 +14165,9 @@
         ],
         "answer": "«why» правильно пояснює причину.",
         "wrong_options": [
-          "„where“ — «where» стосується місця.",
+          "„where“ — «де» позначає місце, а після the reason йдеться про причину.",
           "„which“ — «which» потребувало б «for which».",
-          "„who“ — «who» стосується людей."
+          "„who“ — уживається для людей, а the reason — не особа."
         ],
         "typical_error": "Ставлять «because» або «which» після «the reason»."
       },
@@ -14257,7 +14257,7 @@
         "wrong_options": [
           "„that“ — «that» зазвичай не дає значення «те, що» без опорного слова тут.",
           "„which“ — «which» потребує опорного іменника або вибору.",
-          "„who“ — «who» стосується людей."
+          "„who“ — «хто»: «не зрозумів, хто мав на увазі доповідач» не має змісту, бо пропущено додаток до meant."
         ],
         "typical_error": "Плутають «that» і «what» після дієслів."
       },
@@ -14302,7 +14302,7 @@
         "wrong_options": [
           "„who“ — «who» — для людей.",
           "„where“ — «where» — для місця дії, а не підмета перед «attracts».",
-          "„whose“ — «whose» позначає належність."
+          "„whose“ — «чий» потребує іменника після себе, а тут одразу дієслово attracts."
         ],
         "typical_error": "Ставлять «where» перед дієсловом «attracts»."
       },

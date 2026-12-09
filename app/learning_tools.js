@@ -15,10 +15,56 @@ export function searchCountText(count, query, pluralUk) {
 }
 export function createLearningTools(deps) {
   const {getContent, getState, saveState, allTopics, topicById, allFlashcards, questionById, getSubject, lessonOrPracticeButton, $, $$, escapeHTML, pluralUk, getMastery, startPractice, navigate, showToast} = deps;
+const NMT_TRAPS_CHEATSHEET = [
+  {
+    subjectTitle: 'МАТЕМАТИКА · ЛАЙФХАКИ НМТ',
+    title: 'Топ-пастки НМТ за 30 секунд',
+    items: [
+      'ОДЗ: у дробах знаменник ≠ 0; під коренем парного степеня ≥ 0; під логарифмом > 0, основа > 0 і ≠ 1.',
+      'Нерівності: множення/ділення на від’ємне число МІНЯЄ знак нерівності; метод інтервалів — не забудь виколоті точки.',
+      'Модуль: √(x²) = |x|, а не просто x! Якщо невідомий знак — розкривай із ±.',
+      'Тригонометрія: sin(90°+α) = cos α (функція міняється на 90°/270°, знак — за початковою функцією).'
+    ]
+  },
+  {
+    subjectTitle: 'УКРАЇНСЬКА МОВА · ЛАЙФХАКИ НМТ',
+    title: 'Топ-пастки НМТ за 30 секунд',
+    items: [
+      'Наголоси: ви́падок, ві́рші, завда́ння, запита́ння, чита́ння, сере́дина, о́лень, спи́на, цеме́нт, фено́мен.',
+      'Кличний відмінок: Олегу (але друже, сину, пане, Олександре), Маріє, земле, Іллє.',
+      'Пів: окремо з іменниками (пів Києва, пів години), але разом у складних словах із значенням «половина» (півострів, півкуля).',
+      'Фразеологізми й пароніми: розрізняй «ефективний» (дієвий) і «ефектний» (вражаючий), «адрес» (вітання) і «адреса» (місце).'
+    ]
+  },
+  {
+    subjectTitle: 'ІСТОРІЯ УКРАЇНИ · ЛАЙФХАКИ НМТ',
+    title: 'Топ-пастки НМТ за 30 секунд',
+    items: [
+      'Універсали УЦР (1917–1918): I — автономія (VI.1917), II — компроміс із Тимчасовим урядом (VII.1917), III — проголошення УНР (XI.1917), IV — незалежність (I.1918).',
+      'Злука УНР і ЗУНР — 22 січня 1919 року (Софійський майдан, Київ).',
+      'Гадяцький договір (1658, Виговський) vs Андрусівське перемир’я (1667, поділ по Дніпру) vs Вічний мир (1686).',
+      'Не плутай Рух опору (1960–1980-ті, шістдесятники/УГГ) із подіями 1990–1991 рр. (Декларація про суверенітет 16.07.1990, Акт незалежності 24.08.1991).'
+    ]
+  },
+  {
+    subjectTitle: 'АНГЛІЙСЬКА МОВА · ЛАЙФХАКИ НМТ',
+    title: 'Топ-пастки НМТ за 30 секунд',
+    items: [
+      'Present Perfect (have/has + V3) — результат/досвід (already, yet, since, for); Past Simple (V2) — точний час у минулому (yesterday, in 2020, ago).',
+      'Незлічувані іменники (НЕ мають -s і a/an): advice, information, luggage, news, money, furniture, equipment.',
+      'Умовні (Conditionals): 1st (If + Present, will + V1); 2nd (If + Past, would + V1); 3rd (If + had + V3, would have + V3).',
+      'Після модальних (can, must, should) та допоміжних do/does/did завжди початкова форма дієслова (V1) без to й без -s/-ed.'
+    ]
+  }
+];
+
 function renderSummaries(filter = '') {
   const needle = filter.toLocaleLowerCase('uk-UA').trim();
+  const traps = NMT_TRAPS_CHEATSHEET.filter(card => !needle || [card.subjectTitle, card.title, ...card.items].join(' ').toLocaleLowerCase('uk-UA').includes(needle));
+  const trapsHtml = traps.map(card => `<article class="panel summary-sheet summary-traps"><div class="eyebrow">${escapeHTML(card.subjectTitle)}</div><h2>${escapeHTML(card.title)}</h2><ul>${card.items.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul></article>`).join('');
   const topics = allTopics().filter(t => t.lesson?.summary?.length && (!needle || [t.title, ...t.lesson.summary].join(' ').toLocaleLowerCase('uk-UA').includes(needle)));
-  $('#summary-list').innerHTML = topics.length ? topics.map(t => `<article class="panel summary-sheet"><div class="eyebrow">${escapeHTML(t.subjectTitle)}</div><h2>${escapeHTML(t.title)}</h2><ul>${t.lesson.summary.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul>${lessonOrPracticeButton(t, 'Відкрити повний урок')}</article>`).join('') : emptyStateMarkup('Шпаргалок за запитом не знайдено', 'Спробуй назву теми або ключове слово з правила.', 'Перейти до предметів');
+  const topicsHtml = topics.map(t => `<article class="panel summary-sheet"><div class="eyebrow">${escapeHTML(t.subjectTitle)}</div><h2>${escapeHTML(t.title)}</h2><ul>${t.lesson.summary.map(x => `<li>${escapeHTML(x)}</li>`).join('')}</ul>${lessonOrPracticeButton(t, 'Відкрити повний урок')}</article>`).join('');
+  $('#summary-list').innerHTML = (trapsHtml || topicsHtml) ? (trapsHtml + topicsHtml) : emptyStateMarkup('Шпаргалок за запитом не знайдено', 'Спробуй назву теми або ключове слово з правила.', 'Перейти до предметів');
   const visuals = (getContent().visual_materials || []).filter(v => !needle || `${v.title} ${v.description} ${v.subject}`.toLocaleLowerCase('uk-UA').includes(needle));
   const pinned = new Set(getState().visualPins || []);
   let block = $('#visual-materials');

@@ -1,4 +1,5 @@
 import {masteryPercent} from '../dom.js';
+import {isTopicMastered} from '../recommenders.js';
 // «Карта знань»: the topic prerequisite graph of one subject, coloured by the learner's BKT estimate.
 // Pure layout/classification helpers are exported for tests; rendering is plain HTML buttons laid out
 // in layers plus an SVG layer for the arrows, so every node stays a real, focusable control.
@@ -32,12 +33,16 @@ export function layoutTopicGraph(topics) {
   return {layers: layers.filter(Boolean), edges};
 }
 
-/** State of one topic from its BKT estimate {p, n}. */
-export function topicStatus(mastery) {
+/** State of one topic from its BKT estimate {p, n} and attempt sequence. */
+export function topicStatus(mastery, attempts = null, topicId = '') {
   const n = Number(mastery?.n || 0);
   const p = Number(mastery?.p || 0);
   if (!n) return 'unseen';
-  if (n >= MIN_EVIDENCE && p >= MASTERED_P) return 'mastered';
+  if (Array.isArray(attempts) && topicId) {
+    if (isTopicMastered(attempts, topicId, mastery)) return 'mastered';
+  } else if (n >= MIN_EVIDENCE && p >= MASTERED_P) {
+    return 'mastered';
+  }
   if (n >= MIN_EVIDENCE && p < WEAK_P) return 'weak';
   return 'learning';
 }
@@ -46,8 +51,8 @@ export function topicStatus(mastery) {
  * Topics the learner is ready for: not yet mastered, while every prerequisite is mastered
  * (the «outer fringe» of the known part of the graph). A root qualifies once it has been started.
  */
-export function readyTopics(topics, masteryById) {
-  const status = id => topicStatus(masteryById(id));
+export function readyTopics(topics, masteryById, attempts = null) {
+  const status = id => topicStatus(masteryById(id), attempts, id);
   const ids = new Set(topics.map(topic => topic.id));
   return new Set(topics
     .filter(topic => status(topic.id) !== 'mastered')
@@ -68,7 +73,7 @@ const STATUS_LABEL = {
   unseen: 'ще не перевірено',
 };
 
-export function createKnowledgeMap({$, getContent, getMastery, getSubjectId, escapeHTML, escapeAttr, percent}) {
+export function createKnowledgeMap({$, getContent, getMastery, getAttempts = () => [], getSubjectId, escapeHTML, escapeAttr, percent}) {
   let resizeObserver = null;
 
   function subjectForMap() {
@@ -84,23 +89,27 @@ export function createKnowledgeMap({$, getContent, getMastery, getSubjectId, esc
     if (!subject) { host.innerHTML = ''; return; }
     const topics = subject.topics || [];
     const masteryById = id => getMastery({id});
+    const attempts = getAttempts();
     const {layers, edges} = layoutTopicGraph(topics);
-    const ready = readyTopics(topics, masteryById);
+    const ready = readyTopics(topics, masteryById, attempts);
     const byId = new Map(topics.map(topic => [topic.id, topic]));
     const counts = {mastered: 0, learning: 0, weak: 0, unseen: 0};
-    topics.forEach(topic => counts[topicStatus(masteryById(topic.id))]++);
+    topics.forEach(topic => counts[topicStatus(masteryById(topic.id), attempts, topic.id)]++);
 
     const node = id => {
       const topic = byId.get(id);
       const mastery = masteryById(id);
-      const status = topicStatus(mastery);
+      const status = topicStatus(mastery, attempts, id);
       const estimate = mastery.n >= MIN_EVIDENCE ? `${masteryPercent(mastery.p)}%` : mastery.n ? `${mastery.n} відп.` : '—';
       const isReady = ready.has(id);
       const label = `${topic.title}: ${STATUS_LABEL[status]}${mastery.n >= MIN_EVIDENCE ? `, оцінка ${masteryPercent(mastery.p)}%` : ''}${isReady ? ', готова до вивчення' : ''}. Відкрити тренування`;
       return `<button type="button" class="km-node km-${status}${isReady ? ' km-ready' : ''}" data-km-topic="${escapeAttr(id)}" data-practice-topic="${escapeAttr(id)}" aria-label="${escapeAttr(label)}"><span class="km-title">${escapeHTML(topic.title)}</span><span class="km-meta">${escapeHTML(isReady ? (mastery.n ? `${estimate} · можна починати` : 'можна починати') : estimate)}</span></button>`;
     };
 
-    const summary = `Засвоєно ${counts.mastered} із ${topics.length} тем · можна починати: ${ready.size}`;
+    // A fresh learner has no «ready» topics by design (see readyTopics), so point at the first layer instead of «0».
+    const summary = counts.unseen === topics.length
+      ? `Засвоєно 0 із ${topics.length} тем · почни з будь-якої теми першого рівня (ліворуч)`
+      : `Засвоєно ${counts.mastered} із ${topics.length} тем · можна починати: ${ready.size}`;
     host.innerHTML = `
       <p class="km-summary">${escapeHTML(summary)}</p>
       <div class="km-scroll" tabindex="0" aria-label="Граф тем: прокрути, щоб побачити всі рівні">

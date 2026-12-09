@@ -10,6 +10,27 @@ export function createStudyEvents(ctx) {
   function bindEventsA() {
     ctx.renderExamLibrary();
     $('#exam-library-subject')?.addEventListener('change', event => ctx.renderExamLibrary(event.target.value));
+    $('#practice-difficulty')?.addEventListener('change', () => {
+      if (ctx.session.mode !== 'exam') ctx.startPractice(ctx.selectedSubject);
+    });
+    $('#home-quick-mission')?.addEventListener('click', () => ctx.startWeakPractice?.());
+    $('#home-quick-vocab')?.addEventListener('click', async () => {
+      await ctx.ensureEnglishVocabularyContent?.();
+      ctx.navigate('vocab');
+      setTimeout(() => $('#vocab-train-all')?.click(), 80);
+    });
+    $('#home-quick-stress')?.addEventListener('click', async () => {
+      await ctx.ensureSubjectContent?.('ukrainian');
+      ctx.navigate('cards');
+      setTimeout(() => {
+        const deck = $('#card-deck');
+        const stressOpt = deck ? [...deck.options].find(o => /наголос|stress/i.test(o.textContent || o.value)) : null;
+        if (stressOpt) { deck.value = stressOpt.value; deck.dispatchEvent(new Event('change', {bubbles: true})); }
+      }, 80);
+    });
+    $('#home-quick-nmt')?.addEventListener('click', () => {
+      ctx.navigate('exam-library');
+    });
     const pilotActive = ctx.pilotRequested || ctx.state.pilot.enabled;
     let edgeGesture = null;
     document.addEventListener('pointerdown', event => {

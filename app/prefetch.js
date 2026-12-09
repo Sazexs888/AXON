@@ -1,6 +1,26 @@
-// Starts the two first-screen data requests while the module graph is still loading.
+// Starts the two first-screen data requests and active UI style CSS before first paint (zero FOUC).
 // content_loader.js picks these promises up instead of fetching the same files again.
 (function () {
+  try {
+    var styleMap = {classic: 'classic_fx.css', editorial: 'editorial.css', cushion: 'cushion.css', swiss: 'swiss.css', glass: 'glass.css'};
+    // First visit (no saved state): Frosted Glass on the Pop Art palette, matching defaultState() in app_state.js.
+    var uiStyle = 'glass';
+    try {
+      var saved = JSON.parse(localStorage.getItem('vektor-prototype-state-v2') || 'null');
+      if (saved && saved.profile) uiStyle = styleMap[saved.profile.uiStyle] ? saved.profile.uiStyle : 'classic';
+      // First visit: paint the static welcome card right away (CSS in ui/polish.css) instead of waiting
+      // for ~100 modules; app_init turns it into the real modal dialog and drops this class.
+      var pilot = /[?&#]pilot=1\b/.test(location.search + location.hash) || (saved && saved.pilot && saved.pilot.enabled);
+      if (!pilot && !(saved && saved.onboardingDone)) document.documentElement.classList.add('ax-first-run');
+    } catch (e) {}
+    if (document.head && !document.getElementById('axon-ui-style-css')) {
+      var link = document.createElement('link');
+      link.id = 'axon-ui-style-css';
+      link.rel = 'stylesheet';
+      link.href = 'ui/' + styleMap[uiStyle];
+      document.head.appendChild(link);
+    }
+  } catch (e) {}
   try {
     var urls = ['../data/seed_content.json', '../data/official/math/index.json'];
     var store = {};

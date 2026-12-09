@@ -1,6 +1,11 @@
 __pycache__/
 *.pyc
 .venv/
+.pytest_cache/
+.Trash-1000/
+.claude/
+Claude outputs/
+incoming/
 tmp/
 dist/
 .env
@@ -10,3 +15,4 @@ docs/man/
 node_modules/
 .DS_Store
 Thumbs.db
+SECURITY_AUDIT.md

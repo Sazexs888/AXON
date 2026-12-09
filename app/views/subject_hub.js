@@ -27,6 +27,9 @@ export function createSubjectHubView({$, escapeHTML, escapeAttr, subjectColors, 
       id: `year:${year}`, icon: '▣', title: `Завдання ${year} року`, copy: `${count} ${pluralUk(count, ['офіційне завдання', 'офіційні завдання', 'офіційних завдань'])}`,
     }));
     const tiles = [...actions.slice(0, 4), ...yearTiles, ...actions.slice(4)];
+    if (subject.id === 'english') {
+      tiles.splice(4, 0, {id: 'vocab', icon: 'Aa', title: 'Словник 5000', copy: 'Усі слова, «Знаю / Не знаю», рівні й квіз'});
+    }
     $('#subject-hub-grid').innerHTML = tiles.map(tile => {
       const action = tile.id.startsWith('year:') ? 'year' : tile.id;
       const year = tile.id.startsWith('year:') ? tile.id.slice(5) : '';

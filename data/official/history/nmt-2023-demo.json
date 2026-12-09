@@ -747,7 +747,7 @@
     {
       "format_year": 2023,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",
@@ -828,7 +828,7 @@
     {
       "format_year": 2023,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",
@@ -909,7 +909,7 @@
     {
       "format_year": 2023,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",
@@ -990,7 +990,7 @@
     {
       "format_year": 2023,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",
@@ -1071,7 +1071,7 @@
     {
       "format_year": 2023,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",
@@ -1152,7 +1152,7 @@
     {
       "format_year": 2023,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",

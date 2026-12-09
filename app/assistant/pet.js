@@ -51,6 +51,8 @@ if (pet) {
   const mapId = id => ({ atom: 'atomik', cat: 'atomik', fox: 'sigma', owl: 'sonechko', dragon: 'kometa', capybara: 'teabit' }[id] || id);
   // Saved settings are read directly: the settings event from app.js fires before the pet is ready.
   const saved = (() => { try { return JSON.parse(localStorage.getItem('vektor-prototype-state-v2') || '{}')?.profile || {}; } catch { return {}; } })();
+  enabled = saved.petEnabled !== false;
+  rememberPosition = saved.petRememberPosition !== false;
   let userScale = Math.max(2, Math.min(4, Number(saved.petScale) || 3));
   let renderMode = saved.petStyle === 'pixel' ? 'pixel' : 'hd';
   if (!pet.dataset.petCharacter && saved.petCharacter) character = saved.petCharacter;
@@ -95,7 +97,7 @@ if (pet) {
     const tuck = hovered ? 0 : Number(pet.dataset.tuck || 0);
     const raw = pet.getBoundingClientRect();
     const pr = {left: raw.left - tuck, right: raw.right - tuck, top: raw.top, bottom: raw.bottom, width: raw.width, height: raw.height};
-    const answers = [...document.querySelectorAll('#answer-list,.question-actions,.answer-feedback')].filter(el => !el.hidden && el.offsetParent !== null);
+    const answers = [...document.querySelectorAll('#answer-list,.question-actions,.answer-feedback,.practice-mode-primary,.question-tools')].filter(el => !el.hidden && el.offsetParent !== null);
     const overlaps = answers.some(el => { const r = el.getBoundingClientRect(); return pr.left < r.right && pr.right > r.left && pr.top < r.bottom && pr.bottom > r.top; });
     pet.classList.toggle('pet-over-content', overlaps);
     // A closed pet over buttons or answers slides half off the screen edge (still tappable) instead of covering them.
@@ -106,6 +108,13 @@ if (pet) {
     const bubble = pet.querySelector('[data-pet-bubble]');
     const br = bubble && !bubble.hidden ? bubble.getBoundingClientRect() : {width: 0, height: 0};
     const room = {top: pr.top - band.top, bottom: band.bottom - pr.bottom, left: pr.left, right: view.width - pr.right};
+    const explanationEl = pet.querySelector('[data-pet-explanation]');
+    if (explanationEl && !explanationEl.hidden) {
+      explanationEl.style.transform = '';
+      const er = explanationEl.getBoundingClientRect();
+      if (er.right > view.width - 8) explanationEl.style.transform = `translateX(${Math.round(view.width - 8 - er.right)}px)`;
+      else if (er.left < 8) explanationEl.style.transform = `translateX(${Math.round(8 - er.left)}px)`;
+    }
     pet.dataset.petPosition = pr.left + pr.width / 2 < view.width / 2 ? 'left' : 'right';
     pet.dataset.petSide = room.top >= br.height + 18 ? 'top' : room.bottom >= br.height + 18 ? 'bottom' : room.left >= br.width + 18 ? 'left' : 'right';
   };
@@ -122,6 +131,7 @@ if (pet) {
   };
   const onOuterDown = event => {
     if (exam || disabled || !enabled || event.button > 0) return;
+    if (event.target.closest?.('.vpet-collapse-btn')) return;
     const tuck = Number(pet.dataset.tuck || 0);
     if (tuck) { pet.dataset.tuck = '0'; pet.style.translate = ''; }
     const rect = pet.getBoundingClientRect();
@@ -257,13 +267,24 @@ if (pet) {
     renderMathIn(explanation);
   };
   // An action closes the menu; the step-by-step panel opens on its own (no page jump to the in-page assistant).
+  pet.querySelector('[data-pet-close-exp]')?.addEventListener('click', () => { if (explanation) explanation.hidden = true; requestAnimationFrame(place); });
   pet.querySelector('[data-pet-help]')?.addEventListener('click', () => { helped = true; stepIndex = 0; if (explanation) explanation.hidden = false; showStep(); closeMenu(); requestAnimationFrame(place); });
   nextStep?.addEventListener('click', () => { stepIndex += 1; showStep(); });
   referenceGuide?.addEventListener('click', () => { helped = true; if (typeof window.vektorOpenReference === 'function') window.vektorOpenReference(); else document.querySelector('#reference-toggle')?.click(); });
   pet.querySelector('[data-pet-hint]')?.addEventListener('click', () => { helped = true; closeMenu(); document.querySelector('#hint-button')?.click(); document.querySelector('#question-hint')?.scrollIntoView({block: 'nearest'}); });
   pet.querySelector('[data-pet-reference]')?.addEventListener('click', () => { helped = true; closeMenu(); if (typeof window.vektorOpenReference === 'function') window.vektorOpenReference(); else document.querySelector('#reference-toggle')?.click(); });
   pet.querySelector('[data-pet-ai]')?.addEventListener('click', async () => {
-    if (!attempted || exam || !currentQuestion) return;
+    if (exam || !currentQuestion) return;
+    if (!attempted) {
+      if (explanation && stepText) {
+        explanation.hidden = false;
+        stepText.textContent = 'Спочатку обери й перевір свою відповідь, а потім натисни «Пояснення ШІ».';
+        if (nextStep) nextStep.disabled = true;
+      }
+      closeMenu();
+      requestAnimationFrame(place);
+      return;
+    }
     helped = true;
     const button = pet.querySelector('[data-pet-ai]');
     if (button) { button.disabled = true; button.textContent = 'Думаю…'; }
@@ -274,7 +295,10 @@ if (pet) {
     } catch (_) { if (stepText) stepText.textContent = 'Не вдалося отримати пояснення. Офлайн-розбір залишається доступним.'; }
     if (button) { button.disabled = false; button.textContent = 'Пояснення ШІ'; }
   });
-  pet.querySelector('[data-pet-disable]')?.addEventListener('click', () => { disabled = true; render(); });
+  pet.querySelector('[data-pet-disable]')?.addEventListener('click', () => {
+    disabled = true; enabled = false; collapsed = true; render();
+    document.dispatchEvent(new CustomEvent('vektor:pet-disable'));
+  });
   const clearSavedOuterPositions = () => { try { localStorage.removeItem(POSITION_KEY); } catch { /* private mode */ } };
   pet.querySelector('[data-pet-reset-position]')?.addEventListener('click', () => { clearSavedOuterPositions(); instance.resetPosition?.(); pet.style.left=''; pet.style.top=''; pet.style.right=''; pet.style.bottom=''; requestAnimationFrame(place); });
   document.addEventListener('vektor:pet-settings', e => { const settings=e.detail||{}; enabled=settings.enabled !== false; rememberPosition = settings.rememberPosition !== false; pet.style.opacity=String(Math.max(0.4,Math.min(1,Number(settings.opacity)||1))); userScale=Math.max(2,Math.min(4,Number(settings.scale)||3)); instance.setScale(fitScale()); renderMode = settings.style==='pixel'?'pixel':'hd'; instance.setRenderMode(renderMode); render(); restoreOuterPosition(); });

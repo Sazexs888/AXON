@@ -30,16 +30,19 @@ export function createScreenHelpers(ctx) {
     }
   }
 
-  function openDiagnostic(hypothesisId) {
+  async function openDiagnostic(hypothesisId) {
     let hypothesis = ctx.state.hypotheses.find(h => h.id === hypothesisId);
     if (!hypothesis || hypothesis.status !== 'open') { showToast('Цю перевірку вже завершено.'); ctx.navigate('diagnostics'); return; }
     ctx.activeDiagnosticHypothesis = hypothesisId;
+    const prereq = ctx.topicById(hypothesis.prerequisite);
+    await ctx.ensureGeneratedMathContent?.();
+    if (prereq?.subjectId) await ctx.ensureSubjectContent?.(prereq.subjectId);
     const checked = ctx.ensureNextProbe(hypothesis);
     if (checked !== hypothesis) { ctx.state.hypotheses = ctx.state.hypotheses.map(h => h.id === hypothesisId ? checked : h); ctx.saveState(); hypothesis = checked; }
     if (hypothesis.status !== 'open') { ctx.navigate('diagnostics'); showToast('Для цієї базової теми немає ще одного діагностичного завдання: даних недостатньо, висновку немає.'); return; }
     const question = ctx.questionById(hypothesis.question);
+    if (!question) { showToast('Діагностичне завдання ще не завантажено.'); ctx.navigate('diagnostics'); return; }
     ctx.lessonView = null;
-    const prereq = ctx.topicById(hypothesis.prerequisite);
     const count = (hypothesis.evidence || []).length;
     ctx.navigate('diagnostic');
     $('#diagnostic-why').textContent = `Перевірка ${count + 1} із 2 для базової теми «${prereq?.title}». Висновку з однієї відповіді не буде. Якщо дві відповіді відрізнятимуться, система утримається від висновку.`;

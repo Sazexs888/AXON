@@ -11,11 +11,19 @@ export function inlineFormulaTex(tex, display = false) {
 // not at startup. renderMathIn() without a loaded KaTeX schedules the load and
 // renders the same root once it is ready.
 const KATEX_SRC = new URL('./vendor/katex/katex.min.js', import.meta.url).href;
+const KATEX_CSS = new URL('./vendor/katex/katex.min.css', import.meta.url).href;
 const HAS_FORMULA = /\$(?:\$)?[^$\n]+\$\$?/;
 let katexLoading = null;
 export function ensureKatex(documentRef = globalThis.document) {
   if (globalThis.katex) return Promise.resolve(globalThis.katex);
   if (!documentRef?.createElement) return Promise.resolve(null);
+  if (!documentRef.querySelector('link[data-katex-css]')) {
+    const link = documentRef.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = KATEX_CSS;
+    link.dataset.katexCss = '1';
+    documentRef.head.append(link);
+  }
   katexLoading ||= new Promise(resolve => {
     const script = documentRef.createElement('script');
     script.src = KATEX_SRC;

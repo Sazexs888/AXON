@@ -1,0 +1,373 @@
+/* Editorial x Tactile (UI Style 2)
+   Supports all AXON themes (light & dark), custom accents, background textures, and typography settings.
+   Scoped to body[data-ui-style="editorial"]. */
+
+body[data-ui-style="editorial"] {
+  --ed-ink: color-mix(in srgb, var(--text) 92%, #000);
+  --ed-border: color-mix(in srgb, var(--text) 88%, #000);
+  --ed-surface: color-mix(in srgb, var(--surface) 78%, #fff);
+  --ed-shadow: 3px 3px 0 var(--ed-border);
+  --ed-shadow-lg: 4px 4px 0 var(--ed-border);
+  --ed-shadow-sm: 2px 2px 0 var(--ed-border);
+  --ed-accent-surface: color-mix(in srgb, var(--accent) 16%, var(--ed-surface));
+  --ed-accent-pill: color-mix(in srgb, var(--accent-2, var(--accent)) 22%, var(--ed-surface));
+  --ed-on-accent: #ffffff;
+}
+
+body[data-ui-style="editorial"][data-theme="dark"] {
+  --ed-ink: color-mix(in srgb, var(--text) 86%, var(--bg));
+  --ed-border: color-mix(in srgb, var(--accent) 38%, var(--text));
+  --ed-surface: color-mix(in srgb, var(--surface) 92%, var(--bg));
+  --ed-shadow: 3px 3px 0 #05070B;
+  --ed-shadow-lg: 4px 4px 0 #05070B;
+  --ed-shadow-sm: 2px 2px 0 #05070B;
+  --ed-accent-surface: color-mix(in srgb, var(--accent) 22%, var(--ed-surface));
+  --ed-accent-pill: color-mix(in srgb, var(--accent-2, var(--accent)) 26%, var(--ed-surface));
+  --ed-on-accent: #0D1017;
+}
+
+/* Structural chrome */
+body[data-ui-style="editorial"] .sidebar {
+  border-right: 2px solid var(--ed-border);
+}
+
+body[data-ui-style="editorial"] .topbar {
+  border-bottom: 2px solid var(--ed-border);
+}
+
+body[data-ui-style="editorial"] .beta-tag {
+  border: 1.5px solid var(--ed-border);
+  background: var(--ed-accent-pill);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* Typography keeps user-selected --ui-font / --reading-font */
+body[data-ui-style="editorial"] h1,
+body[data-ui-style="editorial"] h2,
+body[data-ui-style="editorial"] .hero-content h2 {
+  letter-spacing: -0.015em;
+}
+
+/* Navigation & profile pill */
+body[data-ui-style="editorial"] .nav-item.active,
+body[data-ui-style="editorial"] .practice-subject-item.active {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 12px;
+}
+
+body[data-ui-style="editorial"] .nav-item.profile-link {
+  background: var(--surface);
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 12px;
+}
+
+/* Cards & panels */
+body[data-ui-style="editorial"] .panel,
+body[data-ui-style="editorial"] .hero-card,
+body[data-ui-style="editorial"] .subject-card,
+body[data-ui-style="editorial"] .subject-hub-tile,
+body[data-ui-style="editorial"] .exam-library-card,
+body[data-ui-style="editorial"] .summary-card,
+body[data-ui-style="editorial"] .study-card,
+body[data-ui-style="editorial"] .vocab-summary-card,
+body[data-ui-style="editorial"] .vocab-row,
+body[data-ui-style="editorial"] .auth-user-card,
+body[data-ui-style="editorial"] .support-card,
+body[data-ui-style="editorial"] .note-banner {
+  background: var(--ed-surface);
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow);
+  border-radius: 14px;
+}
+
+body[data-ui-style="editorial"] .hero-card {
+  background: var(--ed-surface);
+  box-shadow: var(--ed-shadow-lg);
+}
+
+body[data-ui-style="editorial"] .hero-orbit,
+body[data-ui-style="editorial"] .support-glow {
+  display: none;
+}
+
+/* Badges, kickers & pills */
+body[data-ui-style="editorial"] .hero-kicker,
+body[data-ui-style="editorial"] .eyebrow,
+body[data-ui-style="editorial"] .badge,
+body[data-ui-style="editorial"] .free-tag,
+body[data-ui-style="editorial"] .question-topic {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  border: 1.5px solid var(--ed-border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: var(--ed-accent-pill);
+  color: var(--text);
+  font-weight: 700;
+}
+
+body[data-ui-style="editorial"] .streak-pill {
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 999px;
+  background: var(--ed-accent-pill);
+  color: var(--text);
+}
+
+/* Subject hub tiles */
+body[data-ui-style="editorial"] .subject-hub-tile[data-hub-action="course"] {
+  background: var(--accent);
+  color: var(--ed-on-accent);
+  border-color: var(--ed-border);
+}
+
+body[data-ui-style="editorial"] .subject-hub-tile[data-hub-action="course"] small,
+body[data-ui-style="editorial"] .subject-hub-tile[data-hub-action="course"] .muted {
+  color: color-mix(in srgb, var(--ed-on-accent) 88%, transparent);
+}
+
+body[data-ui-style="editorial"] .subject-hub-tile[data-hub-action="vocab"] {
+  background: var(--ed-accent-surface);
+  color: var(--text);
+  border-color: var(--ed-border);
+}
+
+/* Buttons & tactile press */
+body[data-ui-style="editorial"] .primary-button,
+body[data-ui-style="editorial"] .secondary-button,
+body[data-ui-style="editorial"] .subtle-button,
+body[data-ui-style="editorial"] .danger-button,
+body[data-ui-style="editorial"] .mode-option,
+body[data-ui-style="editorial"] .date-chip,
+body[data-ui-style="editorial"] .icon-button,
+body[data-ui-style="editorial"] .save-question,
+body[data-ui-style="editorial"] .flag-button,
+body[data-ui-style="editorial"] .choice-zoom-button {
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 10px;
+}
+
+body[data-ui-style="editorial"] .primary-button {
+  background: var(--accent);
+  color: var(--ed-on-accent);
+  font-weight: 700;
+}
+
+body[data-ui-style="editorial"] :is(.primary-button, .secondary-button, .subtle-button, .danger-button, .theme-options button, .subject-hub-tile, .answer-option):active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--ed-border);
+}
+
+/* Settings tabs & theme preset cards */
+body[data-ui-style="editorial"] .settings-tab {
+  border: 2px solid transparent;
+  border-radius: 10px;
+}
+
+body[data-ui-style="editorial"] .settings-tab[aria-selected="true"] {
+  background: var(--ed-accent-surface);
+  color: var(--text);
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  font-weight: 700;
+}
+
+body[data-ui-style="editorial"] .theme-options button {
+  background: var(--surface);
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 10px;
+}
+
+body[data-ui-style="editorial"] .theme-options button[aria-pressed="true"],
+body[data-ui-style="editorial"] .mode-option.selected,
+body[data-ui-style="editorial"] .vocab-summary-card.active,
+body[data-ui-style="editorial"] .auth-tab.active {
+  background: var(--ed-accent-pill);
+  color: var(--text);
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  font-weight: 700;
+}
+
+/* Inputs & selects */
+body[data-ui-style="editorial"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+body[data-ui-style="editorial"] select,
+body[data-ui-style="editorial"] textarea {
+  border: 2px solid var(--ed-border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+/* Progress tracks */
+body[data-ui-style="editorial"] .progress-track {
+  border: 1.5px solid var(--ed-border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  height: 10px;
+  overflow: hidden;
+}
+
+/* NMT simulator & quiz answers */
+body[data-ui-style="editorial"] .exam-strict-bar,
+body[data-ui-style="editorial"] .more-menu-sheet,
+body[data-ui-style="editorial"] .exam-mode-sheet,
+body[data-ui-style="editorial"] .first-run-content,
+body[data-ui-style="editorial"] .pilot-dialog {
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow);
+  border-radius: 14px;
+}
+
+body[data-ui-style="editorial"] .exam-strict-timer {
+  border: 2px solid var(--ed-border);
+  border-radius: 10px;
+  padding: 4px 10px;
+  background: var(--surface-2);
+}
+
+body[data-ui-style="editorial"] .exam-question-number {
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 9px;
+  font-weight: 700;
+}
+
+body[data-ui-style="editorial"] .exam-question-number.active,
+body[data-ui-style="editorial"] .exam-question-number[aria-current="step"] {
+  background: var(--accent);
+  color: var(--ed-on-accent);
+}
+
+body[data-ui-style="editorial"] .exam-question-number.answered {
+  background: var(--ed-accent-pill);
+  color: var(--text);
+}
+
+body[data-ui-style="editorial"] .answer-option {
+  background: var(--surface);
+  border: 2px solid var(--ed-border);
+  box-shadow: var(--ed-shadow-sm);
+  border-radius: 12px;
+}
+
+body[data-ui-style="editorial"] .answer-option .answer-letter {
+  border: 2px solid var(--ed-border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+}
+
+body[data-ui-style="editorial"] .answer-option.selected {
+  background: var(--ed-accent-surface);
+  border-color: var(--ed-border);
+}
+
+body[data-ui-style="editorial"] .answer-option.selected .answer-letter {
+  background: var(--accent);
+  color: var(--ed-on-accent);
+  border-color: var(--ed-border);
+}
+
+/* ===== Signature Editorial x Tactile Animations & Micro-interactions ===== */
+@keyframes edStampIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes edStripeMove {
+  from { background-position: 0 0; }
+  to { background-position: 24px 0; }
+}
+
+body[data-ui-style="editorial"] :is(.panel, .hero-card, .subject-card, .subject-hub-tile, .exam-library-card, .summary-card, .study-card, .vocab-summary-card, .primary-button, .secondary-button, .subtle-button, .danger-button, .theme-options button, .settings-tab, .answer-option, .exam-question-number, .nav-item, .streak-pill) {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease;
+}
+
+body[data-ui-style="editorial"] .page.active :is(.hero-card, .subject-card, .subject-hub-tile, .exam-library-card, .summary-card) {
+  animation: edStampIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body[data-ui-style="editorial"] .page.active :is(.subject-card, .subject-hub-tile):nth-child(2) { animation-delay: 0.035s; }
+body[data-ui-style="editorial"] .page.active :is(.subject-card, .subject-hub-tile):nth-child(3) { animation-delay: 0.07s; }
+body[data-ui-style="editorial"] .page.active :is(.subject-card, .subject-hub-tile):nth-child(4) { animation-delay: 0.105s; }
+
+/* Tactile offset lift on hover */
+@media (hover: hover) {
+  body[data-ui-style="editorial"] :is(.subject-card, .subject-hub-tile, .exam-library-card, .summary-card, .vocab-summary-card, .theme-options button, .answer-option, .exam-question-number):hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ed-border);
+  }
+
+  body[data-ui-style="editorial"] :is(.primary-button, .secondary-button, .subtle-button, .danger-button, .nav-item.profile-link, .streak-pill):hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--ed-border);
+  }
+
+  body[data-ui-style="editorial"] .settings-tab:hover:not([aria-selected="true"]) {
+    transform: translate(-1px, -1px);
+    border-color: var(--ed-border);
+    box-shadow: var(--ed-shadow-sm);
+  }
+
+  body[data-ui-style="editorial"] .subject-card:hover .subject-badge,
+  body[data-ui-style="editorial"] .subject-hub-tile:hover .hub-icon {
+    transform: rotate(-5deg) scale(1.08);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Tactile striped progress indicator */
+body[data-ui-style="editorial"] .progress-track i {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--accent),
+    var(--accent) 8px,
+    color-mix(in srgb, var(--accent) 78%, #fff) 8px,
+    color-mix(in srgb, var(--accent) 78%, #fff) 16px
+  );
+  background-size: 24px 24px;
+  animation: edStripeMove 1.4s linear infinite;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Active NMT step highlight */
+body[data-ui-style="editorial"] .exam-question-number.active,
+body[data-ui-style="editorial"] .exam-question-number[aria-current="step"] {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--ed-border);
+}
+
+/* Respect reduced motion */
+body[data-ui-style="editorial"].reduce-motion *,
+body[data-ui-style="editorial"].reduce-motion *::before,
+body[data-ui-style="editorial"].reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-ui-style="editorial"] * {
+    animation: none !important;
+  }
+}

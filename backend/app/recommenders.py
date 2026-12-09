@@ -14,28 +14,34 @@ REVIEW_INTERVAL_DAYS = (3, 7, 14)
 def mastery_review_status(attempts: list[dict], topic_id: str, mastery: dict, now_ms: int) -> dict:
     """Product-level mastered label and spaced review schedule (mirrors app/recommenders.js).
 
-    Mastery needs p >= 0.8 after >= 3 observations, a trailing run of >= 3 correct
-    answers and >= 60 % accuracy once five answers exist. Mastery starts a 3-day
+    Mastery needs p >= 0.8, at least 4 correct out of the last 5 answers,
+    and no errors in the last 2 attempts. Mastery starts a 3-day
     interval; only a correct answer given when the review is due advances to 7 and
     then 14 days. Extra answers before the due date do not change the schedule.
     """
     rows = sorted((a for a in attempts if a.get("topic") == topic_id and a.get("mode") in ALLOWED_MODES),
                   key=lambda a: (int(a.get("timestamp", 0)), str(a.get("id") or "")))
     not_mastered = {"mastered": False, "due": True, "dueAt": 0, "intervalDays": 0}
-    if int(mastery.get("n", 0)) < 3 or float(mastery.get("p", 0)) < 0.8:
+    if int(mastery.get("n", 0)) < 4 or float(mastery.get("p", 0)) < 0.8:
         return dict(not_mastered)
     correct_count = sum(row.get("correct") is True for row in rows)
     if len(rows) >= 5 and correct_count / len(rows) < 0.6:
+        return dict(not_mastered)
+    recent5 = rows[-5:]
+    if sum(row.get("correct") is True for row in recent5) < 4:
+        return dict(not_mastered)
+    if len(rows) < 2 or any(row.get("correct") is not True for row in rows[-2:]):
         return dict(not_mastered)
     run_start = len(rows)
     while run_start > 0 and rows[run_start - 1].get("correct") is True:
         run_start -= 1
     run = rows[run_start:]
-    if len(run) < 3:
+    if len(run) < 2:
         return dict(not_mastered)
+    anchor_idx = min(len(run) - 1, 3)
     stage = 0
-    due_at = int(run[2].get("timestamp", 0)) + REVIEW_INTERVAL_DAYS[0] * 86400000
-    for row in run[3:]:
+    due_at = int(run[anchor_idx].get("timestamp", 0)) + REVIEW_INTERVAL_DAYS[0] * 86400000
+    for row in run[anchor_idx + 1:]:
         at = int(row.get("timestamp", 0))
         if at < due_at:
             continue

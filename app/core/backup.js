@@ -23,7 +23,24 @@ export function validateBackup(value) {
   const badAttempt = state.attempts.findIndex(attempt => !isValidAttempt(attempt));
   if (badAttempt >= 0) return {ok: false, reason: `Запис відповіді №${badAttempt + 1} у копії пошкоджений. Прогрес не змінено.`};
   if (state.bookmarks.some(id => typeof id !== 'string')) return {ok: false, reason: 'Список обраного в копії пошкоджений. Прогрес не змінено.'};
+  if (state.examHistory !== undefined) {
+    if (!Array.isArray(state.examHistory) || state.examHistory.length > 1000) return {ok: false, reason: 'Історія іспитів у копії пошкоджена.'};
+    const badExam = state.examHistory.findIndex(row => !isValidExamRow(row));
+    if (badExam >= 0) return {ok: false, reason: `Запис іспиту №${badExam + 1} у копії пошкоджений. Прогрес не змінено.`};
+  }
   return {ok: true, state};
+}
+
+function isValidExamRow(row) {
+  if (!row || typeof row !== 'object' || Array.isArray(row)) return false;
+  const score = Number(row.score);
+  const maxScore = Number(row.maxScore);
+  if (!Number.isFinite(score) || score < 0 || score > 500) return false;
+  if (!Number.isFinite(maxScore) || maxScore < 0 || maxScore > 500) return false;
+  if (row.title !== undefined && (typeof row.title !== 'string' || row.title.length > 200)) return false;
+  if (row.subjectTitle !== undefined && (typeof row.subjectTitle !== 'string' || row.subjectTitle.length > 120)) return false;
+  if (row.id !== undefined && (typeof row.id !== 'string' || row.id.length > 120)) return false;
+  return true;
 }
 
 function isValidAttempt(attempt) {
@@ -88,4 +105,89 @@ export function attemptsToCsv(attempts, participantId = '') {
 /** Change only the identifier used for future attempts; historical rows retain their pseudonym. */
 export function withFutureParticipantCode(state, code) {
   return {...state, participantId: code};
+}
+
+function latestTimestamp(state, explicitIso) {
+  const explicit = explicitIso ? Date.parse(explicitIso) : NaN;
+  const maxAttempt = (Array.isArray(state?.attempts) ? state.attempts : [])
+    .reduce((m, row) => Math.max(m, Number(row?.timestamp) || 0), 0);
+  const maxCourse = Object.values(state?.courseProgress || {})
+    .reduce((m, row) => Math.max(m, Number(row?.completedAt) || 0, Number(row?.updatedAt) || 0), 0);
+  return Math.max(Number.isFinite(explicit) ? explicit : 0, maxAttempt, maxCourse);
+}
+
+export function compareProgressStates(localState, cloudPayload, {localUpdatedAt = null, cloudUpdatedAt = null} = {}) {
+  const cloudState = cloudPayload?.state || cloudPayload || {};
+  const localAttempts = Array.isArray(localState?.attempts) ? localState.attempts : [];
+  const cloudAttempts = Array.isArray(cloudState?.attempts) ? cloudState.attempts : [];
+  const cloudIds = new Set(cloudAttempts.map(a => a?.id).filter(Boolean));
+  const localOnlyAttempts = localAttempts.filter(a => a?.id && !cloudIds.has(a.id)).length;
+  const localTs = latestTimestamp(localState, localUpdatedAt);
+  const cloudTs = latestTimestamp(cloudState, cloudUpdatedAt || cloudPayload?.exportedAt);
+  const hasLocalProgress = localAttempts.length > 0
+    || Object.keys(localState?.courseProgress || {}).length > 0
+    || Object.keys(localState?.vocabMastery || {}).length > 0;
+  const needsChoice = hasLocalProgress && (
+    localAttempts.length > cloudAttempts.length
+    || localOnlyAttempts > 0
+    || (localTs > 0 && cloudTs > 0 && localTs > cloudTs)
+  );
+  return {
+    needsChoice,
+    hasLocalProgress,
+    localAttemptsCount: localAttempts.length,
+    cloudAttemptsCount: cloudAttempts.length,
+    localOnlyAttempts,
+    localTs,
+    cloudTs,
+  };
+}
+
+export function mergeBackups(localState, cloudPayload, {localUpdatedAt = null, cloudUpdatedAt = null} = {}) {
+  const cloudState = cloudPayload?.state || cloudPayload || {};
+  const localTs = latestTimestamp(localState, localUpdatedAt);
+  const cloudTs = latestTimestamp(cloudState, cloudUpdatedAt || cloudPayload?.exportedAt);
+  const base = cloudTs >= localTs ? {...localState, ...cloudState} : {...cloudState, ...localState};
+
+  const attemptMap = new Map();
+  for (const row of [...(localState?.attempts || []), ...(cloudState?.attempts || [])]) {
+    if (row?.id) attemptMap.set(row.id, row);
+  }
+  const attempts = [...attemptMap.values()].sort((a, b) => Number(a.timestamp || 0) - Number(b.timestamp || 0));
+
+  const bookmarks = [...new Set([...(localState?.bookmarks || []), ...(cloudState?.bookmarks || [])])];
+
+  const examMap = new Map();
+  for (const row of [...(localState?.examHistory || []), ...(cloudState?.examHistory || [])]) {
+    const key = row?.id || `${row?.subjectId || ''}:${row?.finishedAt || ''}`;
+    if (key) examMap.set(key, row);
+  }
+  const examHistory = [...examMap.values()].sort((a, b) => Number(a.finishedAt || 0) - Number(b.finishedAt || 0));
+
+  const courseProgress = {...(localState?.courseProgress || {})};
+  for (const [id, row] of Object.entries(cloudState?.courseProgress || {})) {
+    const prev = courseProgress[id];
+    const prevTs = Math.max(Number(prev?.completedAt) || 0, Number(prev?.updatedAt) || 0);
+    const nextTs = Math.max(Number(row?.completedAt) || 0, Number(row?.updatedAt) || 0);
+    if (!prev || nextTs >= prevTs) courseProgress[id] = row;
+  }
+
+  const cardSchedule = {...(localState?.cardSchedule || {}), ...(cloudState?.cardSchedule || {})};
+  const vocabMastery = {...(localState?.vocabMastery || {}), ...(cloudState?.vocabMastery || {})};
+
+  const eventMap = new Map();
+  for (const ev of [...(localState?.recommendationEvents || []), ...(cloudState?.recommendationEvents || [])]) {
+    if (ev?.id) eventMap.set(ev.id, ev);
+  }
+
+  return makeBackup({
+    ...base,
+    attempts,
+    bookmarks,
+    examHistory,
+    courseProgress,
+    cardSchedule,
+    vocabMastery,
+    recommendationEvents: [...eventMap.values()],
+  });
 }

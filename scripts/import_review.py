@@ -153,6 +153,44 @@ def apply_review(file: Path, reviewer: str, reviewed_on: str, *, template_path: 
     return sum(row["verdict"].strip().lower() == "ok" for row in rows), len(fix_rows)
 
 
+def parse_review_csv(csv_path: Path) -> dict[str, dict]:
+    """Return {question_id: {decision, comment}} only for rows explicitly marked by a teacher."""
+    decisions: dict[str, dict] = {}
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as fh:
+        for row in csv.DictReader(fh):
+            qid = str(row.get("id") or "").strip()
+            verdict = str(row.get("OK / помилка / коментар") or row.get("status") or "").strip()
+            if not qid or not verdict:
+                continue
+            upper = verdict.upper()
+            if upper == "OK" or upper.startswith("OK ") or upper.startswith("OK:"):
+                decisions[qid] = {"decision": "reviewed", "comment": verdict}
+            else:
+                decisions[qid] = {"decision": "flagged", "comment": verdict}
+    return decisions
+
+
+def apply_decisions_to_items(items: list[dict], decisions: dict[str, dict], reviewed_at: str | None = None) -> int:
+    """Apply explicit teacher decisions to item dicts in memory; never sets reviewed without OK."""
+    stamp = reviewed_at or date.today().isoformat()
+    updated = 0
+    for q in items:
+        if not isinstance(q, dict):
+            continue
+        qid = str(q.get("id") or "")
+        info = decisions.get(qid)
+        if not info:
+            continue
+        if info["decision"] == "reviewed":
+            q["status"] = "reviewed"
+            q["reviewed_at"] = stamp
+            updated += 1
+        else:
+            q["review_note"] = info["comment"]
+            updated += 1
+    return updated
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--file", type=Path, required=True)

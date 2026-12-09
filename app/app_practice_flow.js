@@ -8,6 +8,7 @@ export function createPracticeFlow(ctx) {
   function showQuestion() {
     const item = ctx.questionPool[ctx.poolIndex];
     if (!item) return;
+    $('#page-practice')?.classList.remove('is-session-result');
     ctx.currentQuestion = item;
     ctx.session.helpUsed = false;
     document.dispatchEvent(new CustomEvent('vektor:question', {detail:{question:{...item, topicTitle: item.topicTitle || ctx.topicById(item.topic)?.title || ctx.getSubject(item.subjectId)?.title || ''}, exam:ctx.session.mode==='exam' && !ctx.session.assisted}}));
@@ -19,7 +20,8 @@ export function createPracticeFlow(ctx) {
     const topic = ctx.topicById(item.topic);
     $('#question-count').textContent = questionCounterLabel({index: ctx.poolIndex, total: ctx.questionPool.length, finite: ctx.session.mode === 'exam' || Boolean(ctx.session.finite), mode: ctx.session.mode, flashcard: ctx.session.mode === 'flashcards'});
     // A finished result screen hides these; every new question brings them back.
-    $('#save-question').hidden = false; $('#flag-question').hidden = false;
+    $('#save-question').hidden = false; $('#save-question').disabled = false;
+    $('#flag-question').hidden = false; $('#flag-question').disabled = false;
     $('#question-subject').textContent = subject?.title || '';
     const topicLabel = (typeof item.topic_title === 'string' && item.topic_title.length <= 70 ? item.topic_title : '') || topic?.title || (/[а-яіїєґ]/i.test(String(ctx.currentQuestion.topic || '')) ? String(ctx.currentQuestion.topic) : ctx.EXAM_SUBJECT_LABELS[ctx.currentQuestion.subjectId] || 'Завдання');
     $('#question-topic').textContent = topicLabel.toLocaleUpperCase('uk-UA');
@@ -37,23 +39,33 @@ export function createPracticeFlow(ctx) {
     renderQuestionResponse(item);
     $('#question-hint')?.remove();
     syncReportButton(item);
+    const strictExam = ctx.session.mode === 'exam' && !ctx.session.assisted;
     const workpad = $('#question-workpad');
-    workpad.hidden = item.subjectId !== 'math';
+    workpad.hidden = !strictExam && item.subjectId !== 'math';
+    if (strictExam && item.subjectId === 'math') workpad.open = true;
+    const strictRef = $('#exam-strict-ref');
+    if (strictRef) strictRef.hidden = item.subjectId !== 'math';
+    const refToggle = $('#reference-toggle');
+    if (refToggle) refToggle.hidden = strictExam;
     const workpadText = $('#question-workpad-text');
     workpadText.value = ctx.state.questionNotes?.[item.id] || '';
     workpadText.oninput = () => {
       ctx.state.questionNotes ||= {};
-      ctx.state.questionNotes[item.id] = workpadText.value;
+      if (!workpadText.value) delete ctx.state.questionNotes[item.id];
+      else {
+        delete ctx.state.questionNotes[item.id];
+        ctx.state.questionNotes[item.id] = workpadText.value.slice(0, 4000);
+      }
       ctx.saveState();
     };
     const feedback = $('#answer-feedback');
     feedback.hidden = true; feedback.className = 'answer-feedback';
     const responseReady = ctx.responseIsComplete(item, ctx.selectedAnswer);
     $('#submit-answer').hidden = false; $('#submit-answer').disabled = flashcard ? false : !responseReady;
-    const strictExam = ctx.session.mode === 'exam' && !ctx.session.assisted;
     $('#submit-answer').innerHTML = flashcard ? 'Показати відповідь <span aria-hidden="true">→</span>' : strictExam ? 'Зберегти відповідь <span aria-hidden="true">→</span>' : 'Перевірити відповідь <span aria-hidden="true">→</span>';
     // On a strict exam there is no help at all: hide the hint instead of showing a dead button.
     $('#hint-button').hidden = strictExam;
+    $('#hint-button').disabled = strictExam;
     $('#next-question').hidden = ctx.session.mode !== 'exam';
     $('#next-question').textContent = flashcard ? 'Наступна картка →' : (ctx.session.mode === 'exam' && ctx.poolIndex === ctx.questionPool.length - 1 ? 'Завершити варіант →' : ctx.session.mode === 'exam' ? 'Пропустити →' : 'Наступне завдання →');
     updateSessionPanel();
@@ -142,6 +154,7 @@ export function createPracticeFlow(ctx) {
 
   /** Result screens replace the question: drop the last task's figure, draft pad and per-task buttons. */
   function showResultChrome() {
+    $('#page-practice')?.classList.add('is-session-result');
     $('#question-count').textContent = 'Підсумок';
     $('#question-stimulus').hidden = true;
     $('#question-workpad').hidden = true;
@@ -150,6 +163,7 @@ export function createPracticeFlow(ctx) {
     $('#flag-question').hidden = true;
     $('#hint-button').hidden = true;
     $('#question-hint')?.remove();
+    $('.offline-assistant')?.setAttribute('hidden', '');
   }
 
   function finishPracticeCollection() {
@@ -188,7 +202,7 @@ export function createPracticeFlow(ctx) {
       $('#answer-list').innerHTML = '';
       const breakdown = [...byTopic].map(([id, g]) => `<li>${escapeHTML(ctx.topicById(id)?.title || id)} — ${g.correct}/${g.total}</li>`).join('');
       const errors = ctx.quizResults.filter(x => !x.correct);
-      feedback.innerHTML = `${resultRing(earned, available, 'Тест за темою')}${ctx.masteryDeltaMarkup([...byTopic.keys()], ctx.session.started)}<h3>Результат за темами</h3><ul>${breakdown}</ul><h3>Пояснення помилок</h3>${ctx.quizResults.map(({item, pick, response, result, correct}) => correct ? `<details><summary>✓ ${escapeHTML(ctx.topicById(item.topic)?.title || '')}: ${escapeHTML(item.prompt)} — ${result.score}/${result.max}</summary>${ctx.detailedMarkup(item)}</details>` : ctx.errorReviewMarkup(item, pick ? response : null, result.score, result.max, previousAttempts)).join('')}<button class="subtle-button" id="retry-topic-errors" ${errors.length ? '' : 'disabled'}>Повторити помилки цього тесту (${errors.length})</button>`;
+      feedback.innerHTML = `${resultRing(earned, available, 'Тест за темою', 'балів')}${ctx.masteryDeltaMarkup([...byTopic.keys()], ctx.session.started)}<h3>Результат за темами</h3><ul>${breakdown}</ul><div class="quiz-actions"><button class="subtle-button" id="retry-topic-errors" ${errors.length ? '' : 'disabled'}>Повторити помилки цього тесту (${errors.length})</button></div><h3>Пояснення помилок</h3>${ctx.quizResults.map(({item, pick, response, result, correct}) => correct ? `<details><summary>✓ ${escapeHTML(ctx.topicById(item.topic)?.title || '')}: ${escapeHTML(item.prompt)} — ${result.score}/${result.max}</summary>${ctx.detailedMarkup(item)}</details>` : ctx.errorReviewMarkup(item, pick ? response : null, result.score, result.max, previousAttempts)).join('')}`;
       feedback.querySelector('#retry-topic-errors')?.addEventListener('click', () => {
         ctx.questionPool = errors.map(x => ({...x.item, subjectId: x.item.subjectId}));
         ctx.session = {mode: 'mistakes', answered: 0, correct: 0, picks: {}, started: Date.now(), finite: true};
@@ -224,7 +238,7 @@ export function createPracticeFlow(ctx) {
   }
 
   function showHint() {
-    if (!ctx.currentQuestion || ctx.session.mode === 'exam') return;
+    if (!ctx.currentQuestion || (ctx.session.mode === 'exam' && !ctx.session.assisted)) return;
     ctx.session.helpUsed = true;
     // A persistent block: a toast disappears before a learner can use it.
     let box = $('#question-hint');

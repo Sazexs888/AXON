@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -13,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 MARKER = ".axon-pages-build"
 TEXT_ASSETS = {".html", ".js", ".css", ".json", ".webmanifest", ".svg"}
+JWT_RE = re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\b")
+FORBIDDEN_KEY_MARKERS = ("sk-ant-api03-", "sk-proj-", "sb_secret_", "ghp_", "-----begin", "axon-teacher-")
 
 
 def verify_pages(destination: Path) -> None:
@@ -30,11 +34,23 @@ def verify_pages(destination: Path) -> None:
         if relative_parts & forbidden_parts:
             raise ValueError(f"До Pages потрапила службова папка: {path.relative_to(destination)}")
         if path.suffix.lower() in TEXT_ASSETS:
-            text = path.read_text(encoding="utf-8", errors="replace").lower()
+            raw_text = path.read_text(encoding="utf-8", errors="replace")
+            text = raw_text.lower()
             if "localhost" in text or "127.0.0.1" in text:
                 raise ValueError(f"У Pages лишилося посилання на локальний сервер: {path.relative_to(destination)}")
-            if "sk-ant-api03-" in text or "sk-proj-" in text:
+            if any(marker in text for marker in FORBIDDEN_KEY_MARKERS):
                 raise ValueError(f"У Pages виявлено схожий на секрет ключ: {path.relative_to(destination)}")
+            for token in JWT_RE.findall(raw_text):
+                try:
+                    payload_b64 = token.split(".")[1]
+                    payload_b64 += "=" * (-len(payload_b64) % 4)
+                    payload = json.loads(base64.urlsafe_b64decode(payload_b64.encode("ascii")).decode("utf-8"))
+                except Exception:
+                    continue
+                if isinstance(payload, dict) and payload.get("role") != "anon":
+                    raise ValueError(
+                        f"У Pages виявлено не-anon JWT (role={payload.get('role')}): {path.relative_to(destination)}"
+                    )
     # Since task 66 app.js is split into app_*.js modules; the registration lives in app_init.js.
     app_source = "\n".join(path.read_text(encoding="utf-8") for path in sorted(app.glob("app*.js")))
     if "serviceWorker.register('sw.js'" not in app_source:

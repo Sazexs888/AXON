@@ -44,6 +44,18 @@
   },
   "modules": [
     {
+      "id": "foundation_a1_a2",
+      "title": "Англійська з нуля: часи й речення (A1–A2)",
+      "lessons": [
+        "eng.foundation.01",
+        "eng.foundation.02",
+        "eng.foundation.03",
+        "eng.foundation.04",
+        "eng.foundation.05",
+        "eng.foundation.06"
+      ]
+    },
+    {
       "id": "reading",
       "title": "Читання й робота з текстом",
       "lessons": [
@@ -110,6 +122,14 @@
         "eng.grammar_b2.04",
         "eng.grammar_b2.05",
         "eng.grammar_b2.06"
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Англійська для подорожей (Travel)",
+      "lessons": [
+        "eng.travel.01",
+        "eng.travel.02"
       ]
     }
   ],
@@ -689,6 +709,111 @@
         "eng.program.grammar_b2"
       ],
       "estimated_minutes": 30,
+      "status": "draft"
+    },
+    {
+      "id": "eng.foundation.01",
+      "title": "З нуля: займенники, дієслово to be та порядок слів",
+      "goal": "Ти навчишся будувати базові англійські речення з нуля за схемою SVO та правильно вживати am / is / are.",
+      "prerequisites": [],
+      "program_refs": [
+        "eng.program.grammar_b1"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.foundation.02",
+      "title": "Present Simple і Present Continuous: звичка проти моменту",
+      "goal": "Ти чітко розрізнятимеш регулярні дії (Present Simple) та дії, що відбуваються просто зараз (Present Continuous).",
+      "prerequisites": [
+        "eng.foundation.01"
+      ],
+      "program_refs": [
+        "eng.program.grammar_b1"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.foundation.03",
+      "title": "Past Simple та неправильні дієслова: розповідь про минуле",
+      "goal": "Ти зможеш упевнено говорити про завершені події в минулому (yesterday, last week, ago) та не плутатися з did.",
+      "prerequisites": [
+        "eng.foundation.02"
+      ],
+      "program_refs": [
+        "eng.program.grammar_b1"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.foundation.04",
+      "title": "Майбутній час (will vs going to) та всі типи питань",
+      "goal": "Ти навчишся висловлювати плани, спонтанні рішення та впевнено ставити загальні й спеціальні питання.",
+      "prerequisites": [
+        "eng.foundation.03"
+      ],
+      "program_refs": [
+        "eng.program.grammar_b1"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.foundation.05",
+      "title": "Артиклі (a / an / the), there is / are та базові прийменники",
+      "goal": "Ти навчишся без помилок ставити a/an/the, будувати речення з there is/there are та розрізняти in / on / at.",
+      "prerequisites": [
+        "eng.foundation.01"
+      ],
+      "program_refs": [
+        "eng.program.grammar_b1"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.foundation.06",
+      "title": "Система часів англійської (12 часів): карта від A1 до B2",
+      "goal": "Ти побачиш усю матрицю часів як єдину логічну систему (3 часи × 4 аспекти) й навчишся безпомилково обирати потрібний час.",
+      "prerequisites": [
+        "eng.foundation.04"
+      ],
+      "program_refs": [
+        "eng.program.grammar_b1",
+        "eng.program.grammar_b2"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.travel.01",
+      "title": "Англійська для подорожей: аеропорт, кордон, готель і транспорт",
+      "goal": "Ти знатимеш ключові фрази й діалоги для реєстрації на рейс, паспортного контролю, заселення в готель та купівлі квитків.",
+      "prerequisites": [
+        "eng.foundation.02"
+      ],
+      "program_refs": [
+        "eng.program.communication",
+        "eng.program.lexicon"
+      ],
+      "estimated_minutes": 25,
+      "status": "draft"
+    },
+    {
+      "id": "eng.travel.02",
+      "title": "Англійська для подорожей: кафе, покупки, місто та екстрені ситуації",
+      "goal": "Ти зможеш замовляти їжу, запитувати дорогу, оплачувати покупки й пояснити проблему в аптеці чи поліції.",
+      "prerequisites": [
+        "eng.travel.01"
+      ],
+      "program_refs": [
+        "eng.program.communication",
+        "eng.program.lexicon"
+      ],
+      "estimated_minutes": 25,
       "status": "draft"
     }
   ],

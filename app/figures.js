@@ -6,7 +6,7 @@ const attrs = 'fill:none;stroke:currentColor;stroke-width:2.5';
 const plainMath = value => String(value ?? '').replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2').replace(/\\cdot/g, '·').replace(/\$/g, '');
 
 function wrapSvg(title, description, body, viewBox = '0 0 720 220') {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-labelledby="course-fig-title course-fig-desc" focusable="false"><title id="course-fig-title">${escapeSvg(title)}</title><desc id="course-fig-desc">${escapeSvg(description)}</desc><style>text{font:22px system-ui,sans-serif;fill:currentColor}.figure-line{${attrs}}.figure-mark{fill:var(--accent,#287b68);stroke:currentColor;stroke-width:1.5}.figure-soft{fill:var(--accent-soft,#dceee8);stroke:currentColor;stroke-width:1.5}</style>${body}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" role="img" aria-labelledby="course-fig-title course-fig-desc" focusable="false"><title id="course-fig-title">${escapeSvg(title)}</title><desc id="course-fig-desc">${escapeSvg(description)}</desc><style>text{font:600 20px system-ui,-apple-system,sans-serif;fill:#0f172a}.figure-line{fill:none;stroke:#0f172a;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.figure-mark{fill:#0d9488;stroke:#0f172a;stroke-width:2}.figure-soft{fill:#ccfbf1;stroke:#0d9488;stroke-width:2}</style><rect width="100%" height="100%" rx="14" fill="#f8fafc"/>${body}</svg>`;
 }
 
 export function renderCourseFigure(spec, title = 'Навчальна схема') {

@@ -2307,7 +2307,7 @@ The first sentence may introduce a topic and later sentences may explain its eff
 
 #### Алгоритм відповіді
 
-Read the question, then skim the whole text once. Name the topic in two or three words, write the author’s claim, and cross out options that are details, opinions, or stronger than the text. Finally, identify at least two different sentences приклад support your choice. This short proof prevents guessing from one familiar word. Keep the writer’s attitude. If the text calmly describes results, do not choose an option saying the writer attacks a policy. Tone is a useful final filter when two options have similar facts. The safest answer is factual, balanced, and supported by more than one sentence. On a second read, inspect only the lines connected with the question. This saves time while preserving the whole-text check.
+Read the question, then skim the whole text once. Name the topic in two or three words, write the author’s claim, and cross out options that are details, opinions, or stronger than the text. Finally, identify at least two different sentences that support your choice. This short proof prevents guessing from one familiar word. Keep the writer’s attitude. If the text calmly describes results, do not choose an option saying the writer attacks a policy. Tone is a useful final filter when two options have similar facts. The safest answer is factual, balanced, and supported by more than one sentence. On a second read, inspect only the lines connected with the question. This saves time while preserving the whole-text check.
 
 #### Перевірка обсягу
 

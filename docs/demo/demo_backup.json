@@ -1,0 +1,708 @@
+{
+  "format": "vektor-progress",
+  "version": 2,
+  "exportedAt": "2026-12-03T10:00:00.000Z",
+  "state": {
+    "participantId": "demo-defense-2026",
+    "onboardingDone": true,
+    "selectedSubjects": [
+      "math",
+      "ukrainian",
+      "history",
+      "english"
+    ],
+    "profile": {
+      "name": "Демо-профіль",
+      "uiStyle": "classic",
+      "theme": "dark"
+    },
+    "planner": {
+      "minutesPerDay": 30,
+      "targetScore": 175,
+      "examDate": "2027-05-20",
+      "focusTopics": [
+        "math.powers_roots",
+        "math.quadratic_equations"
+      ]
+    },
+    "attempts": [
+      {
+        "id": "demo-att-001",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.fraction_add.001",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 34,
+        "timestamp": 1796119295000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-002",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent.005",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 40,
+        "timestamp": 1796119390000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-003",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent.003",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 40,
+        "timestamp": 1796119485000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-004",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "m19",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 42,
+        "timestamp": 1796119580000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-005",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent_short.005",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 65,
+        "timestamp": 1796119675000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-006",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 50,
+        "timestamp": 1796119770000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-007",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.fraction_add.007",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 58,
+        "timestamp": 1796119865000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-008",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent_short.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 22,
+        "timestamp": 1796119960000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-009",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent_short.007",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 64,
+        "timestamp": 1796120055000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-010",
+        "subject": "math",
+        "topic": "math.numbers",
+        "question": "gen.tpl.math.numbers.percent.001",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 39,
+        "timestamp": 1796120150000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-011",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.solve_short.006",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 44,
+        "timestamp": 1796120245000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-012",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.solve_short.008",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 54,
+        "timestamp": 1796120340000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-013",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.ax_b_c.007",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 48,
+        "timestamp": 1796120435000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-014",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.a_x_plus_b.004",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 50,
+        "timestamp": 1796120530000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-015",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.ax_b_c.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 51,
+        "timestamp": 1796120625000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-016",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.solve_short.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 19,
+        "timestamp": 1796120720000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-017",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "m33",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 54,
+        "timestamp": 1796120815000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-018",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.a_x_plus_b.001",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 32,
+        "timestamp": 1796120910000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-019",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.solve_short.003",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 26,
+        "timestamp": 1796121005000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-020",
+        "subject": "math",
+        "topic": "math.linear_equations",
+        "question": "gen.tpl.math.linear.ax_b_c.005",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 21,
+        "timestamp": 1796121100000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-021",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "m5",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 30,
+        "timestamp": 1796121195000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-022",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "gen.tpl.math.geometry.triangle_angle.003",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 36,
+        "timestamp": 1796121290000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-023",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "gen.tpl.math.geometry.rectangle_perimeter.001",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 35,
+        "timestamp": 1796121385000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-024",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "gen.tpl.math.geometry.triangle_angle.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 18,
+        "timestamp": 1796121480000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-025",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "m18",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 20,
+        "timestamp": 1796121575000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-026",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "gen.tpl.math.geometry.rectangle_perimeter.006",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 27,
+        "timestamp": 1796121670000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-027",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "gen.tpl.math.geometry.triangle_angle.006",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 59,
+        "timestamp": 1796121765000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-028",
+        "subject": "math",
+        "topic": "math.geometry",
+        "question": "gen.tpl.math.geometry.rectangle_perimeter.008",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 56,
+        "timestamp": 1796121860000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-029",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "gen.tpl.math.functions.slope.008",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 62,
+        "timestamp": 1796121955000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-030",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "m3",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 63,
+        "timestamp": 1796122050000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-031",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "gen.tpl.math.functions.evaluate_linear.006",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 50,
+        "timestamp": 1796122145000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-032",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "m34",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 34,
+        "timestamp": 1796122240000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-033",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "gen.tpl.math.functions.evaluate_linear.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 46,
+        "timestamp": 1796122335000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-034",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "m20",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 29,
+        "timestamp": 1796122430000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-035",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "gen.tpl.math.functions.evaluate_linear.007",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 45,
+        "timestamp": 1796122525000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-036",
+        "subject": "math",
+        "topic": "math.functions",
+        "question": "m2",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 64,
+        "timestamp": 1796122620000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-037",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.powers.product_same_base.003",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 52,
+        "timestamp": 1796122715000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-038",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.roots.cube_root_perfect_cube.003",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 32,
+        "timestamp": 1796122810000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-039",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.roots.principal_square.002",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 48,
+        "timestamp": 1796122905000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-040",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.roots.cube_root_perfect_cube.007",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 55,
+        "timestamp": 1796123000000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-041",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.roots.cube_root_perfect_cube.001",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 26,
+        "timestamp": 1796123095000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-042",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.roots.principal_square.007",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 56,
+        "timestamp": 1796123190000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-043",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.roots.principal_square.008",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 62,
+        "timestamp": 1796123285000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-044",
+        "subject": "math",
+        "topic": "math.powers_roots",
+        "question": "gen.tpl.math.powers.product_same_base.008",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 50,
+        "timestamp": 1796123380000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-045",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.exponential.same_base_equation.003",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 46,
+        "timestamp": 1796123475000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-046",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.logarithm.definition.007",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 38,
+        "timestamp": 1796123570000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-047",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.exponential.same_base_equation.001",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 25,
+        "timestamp": 1796123665000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-048",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.logarithm_product.007",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 49,
+        "timestamp": 1796123760000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-049",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.exponential.same_base_equation.004",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 47,
+        "timestamp": 1796123855000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-050",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.logarithm_product.003",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 54,
+        "timestamp": 1796123950000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-051",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.logarithm_product.002",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 57,
+        "timestamp": 1796124045000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-052",
+        "subject": "math",
+        "topic": "math.exponential_logarithmic",
+        "question": "gen.tpl.math.logarithm.definition.001",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 28,
+        "timestamp": 1796124140000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-053",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "gen.tpl.math.quadratic.vieta_product.008",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 26,
+        "timestamp": 1796124235000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-054",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "gen.tpl.math.quadratic.vieta_sum.007",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 59,
+        "timestamp": 1796124330000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-055",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "m22",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 51,
+        "timestamp": 1796124425000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-056",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "gen.tpl.math.quadratic.vieta_product.001",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 31,
+        "timestamp": 1796124520000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-057",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "gen.tpl.math.quadratic.vieta_product.004",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 51,
+        "timestamp": 1796124615000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-058",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "gen.tpl.math.quadratic.vieta_sum.008",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 26,
+        "timestamp": 1796124710000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-059",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "m9",
+        "correct": true,
+        "mode": "learn",
+        "seconds": 28,
+        "timestamp": 1796124805000,
+        "assisted": false
+      },
+      {
+        "id": "demo-att-060",
+        "subject": "math",
+        "topic": "math.quadratic_equations",
+        "question": "gen.tpl.math.quadratic.vieta_product.006",
+        "correct": false,
+        "mode": "learn",
+        "seconds": 60,
+        "timestamp": 1796124900000,
+        "assisted": false
+      }
+    ],
+    "mastery": {},
+    "bookmarks": [
+      "gen.tpl.math.numbers.fraction_add.001",
+      "gen.tpl.math.linear.solve_short.006",
+      "m5",
+      "gen.tpl.math.functions.slope.008"
+    ],
+    "examHistory": [
+      {
+        "id": "demo-exam-1",
+        "title": "Математика · стартова перевірка",
+        "subjectTitle": "Математика",
+        "score": 14,
+        "maxScore": 22,
+        "timestamp": 1796032800000
+      }
+    ]
+  }
+}

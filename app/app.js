@@ -22,6 +22,8 @@ import {createPilotCloud} from './pilot_cloud.js';
 import {PILOT_CLOUD} from './pilot_config.js';
 import {choosePlacementQuestion, placementShouldStop, placementPoolIsSufficient} from './placement.js';
 import {createCardsController} from './cards.js';
+import {createVocabView} from './vocab_view.js';
+import {scheduleTelemetrySync} from './telemetry.js';
 import {formatNumericOption} from './math_render.js';
 import {$, $$, percent, escapeHTML, escapeAttr, resultRing, emptyStateMarkup, showToast} from './dom.js';
 import {subjectColors, glyphs, MODE_LABELS, defaultState} from './app_state.js';
@@ -58,7 +60,7 @@ const ctx = {
   get cards() { return cards; }, get clearErrorLog() { return clearErrorLog; }, get completeErrorLogContent() { return completeErrorLogContent; },
   get completeOnboarding() { return completeOnboarding; }, get content() { return content; }, set content(value) { content = value; }, get courseView() { return courseView; },
   get createPlacement() { return createPlacement; }, get currentQuestion() { return currentQuestion; }, set currentQuestion(value) { currentQuestion = value; },
-  get detailedMarkup() { return detailedMarkup; }, get diagnosticNextStep() { return diagnosticNextStep; }, get ensureAllOfficialContent() { return ensureAllOfficialContent; },
+  get detailedMarkup() { return detailedMarkup; }, get diagnosticNextStep() { return diagnosticNextStep; }, get difficultyLevel() { return difficultyLevel; }, get ensureAllOfficialContent() { return ensureAllOfficialContent; },
   get ensureEnglishVocabularyContent() { return ensureEnglishVocabularyContent; }, get ensureGeneratedMathContent() { return ensureGeneratedMathContent; },
   get ensureNextProbe() { return ensureNextProbe; }, get ensureSubjectContent() { return ensureSubjectContent; }, get ensureSubjectOfficialContent() { return ensureSubjectOfficialContent; },
   get errorReviewMarkup() { return errorReviewMarkup; }, get examNavOpen() { return examNavOpen; }, set examNavOpen(value) { examNavOpen = value; },
@@ -111,7 +113,8 @@ const ctx = {
   get startTopicMini() { return startTopicMini; }, get startTopicTest() { return startTopicTest; }, get startTypedGame() { return startTypedGame; },
   get startWeakPractice() { return startWeakPractice; }, get startZeroRoute() { return startZeroRoute; }, get startZeroRouteQuestions() { return startZeroRouteQuestions; },
   get state() { return state; }, set state(value) { state = value; }, get stateChannel() { return stateChannel; }, set stateChannel(value) { stateChannel = value; },
-  get stateStore() { return stateStore; }, get stopCardGame() { return stopCardGame; }, get storageGet() { return storageGet; }, get subjectHubView() { return subjectHubView; },
+  get emailAuth() { return emailAuth; }, set emailAuth(v) { emailAuth = v; },
+  get stateStore() { return stateStore; }, get stopCardGame() { return stopCardGame; }, get storageGet() { return storageGet; }, get subjectHubView() { return subjectHubView; }, get vocabView() { return vocabView; },
   get syncSidebar() { return syncSidebar; }, get timedThemeRefresh() { return timedThemeRefresh; }, set timedThemeRefresh(value) { timedThemeRefresh = value; },
   get titleObserver() { return titleObserver; }, set titleObserver(value) { titleObserver = value; }, get toggleQuestionReport() { return toggleQuestionReport; },
   get topicById() { return topicById; }, get updateDashboard() { return updateDashboard; }, get updateExamPill() { return updateExamPill; },
@@ -209,7 +212,8 @@ const stateStore = createStateStore({topicById, notify: message => stateChannel?
 function storageGet(key) { return stateStore.storageGet(key); }
 function loadState() { return stateStore.loadState(); }
 function repairState(loaded) { return stateStore.repairState(loaded); }
-function saveState() { return stateStore.saveState(state); }
+let emailAuth = null;
+function saveState() { const ok = stateStore.saveState(state); scheduleTelemetrySync(state); emailAuth?.scheduleCloudSync(); return ok; }
 
 let timedThemeRefresh = null;
 
@@ -221,7 +225,7 @@ function renderSubjectCards() {
 function renderTopics() { return subjectsView.renderTopics(); }
 
 let knowledgeMapSubject = 'math';
-const knowledgeMap = createKnowledgeMap({$, getContent: () => content, getMastery, getSubjectId: () => knowledgeMapSubject, escapeHTML, escapeAttr, percent});
+const knowledgeMap = createKnowledgeMap({$, getContent: () => content, getMastery, getAttempts: () => state.attempts, getSubjectId: () => knowledgeMapSubject, escapeHTML, escapeAttr, percent});
 function renderMastery() { const result = progressView.renderMastery(); knowledgeMap.render(); return result; }
 function renderActivityAndAchievements() { return progressView.renderActivityAndAchievements(); }
 function renderHistory() { return progressView.renderHistory(); }
@@ -282,7 +286,7 @@ const subjectsView = createSubjectsView({
   isSubjectLoaded: id => !content.isSubjectLoaded || content.isSubjectLoaded(id),
 });
 const subjectHubView = createSubjectHubView({$, escapeHTML, escapeAttr, subjectColors, glyphs, pluralUk});
-const courseView = createCourse({root: $('#course-content'), getState: () => state, saveState, onProgress: () => updateDashboard(), onSubjectChange: id => { selectedSubject = id; }});
+const courseView = createCourse({root: $('#course-content'), getState: () => state, saveState, recordAnswer, onProgress: () => updateDashboard(), onSubjectChange: id => { selectedSubject = id; }});
 
 function localDayKey(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -297,6 +301,7 @@ const cards = createCardsController({
   localDayKey,
   $, $$, escapeHTML, showToast, saveState, pluralUk,
 });
+const vocabView = createVocabView({$, $$, escapeHTML, escapeAttr, getState: () => state, saveState, cards});
 const {allFlashcards, renderCards, renderDailyChallenge, stopCardGame, startPairGame, startLightningGame, startTypedGame, startClozeGame, startDailyChallenge,
   revealScheduledCard, flipScheduledCard, rateScheduledCard, speakScheduledEnglishCard} = cards;
 import {createLearningTools} from './learning_tools.js';
@@ -321,7 +326,7 @@ let navEpoch = 0;
 const EXAM_SUBJECT_LABELS = {math: 'Математика', ukrainian: 'Українська мова', history: 'Історія України', english: 'Англійська мова'};
 const EXAM_LIBRARY_GROUPS = [
   {id: 'official', title: 'Офіційні демоваріанти', copy: 'Матеріали УЦОЯО для знайомства з форматом.', modes: [['officialExamMath','Математика 2026','22 завдання · 60 хв'],['officialExamUkrainian','Українська мова 2026','30 завдань · 60 хв'],['officialExamHistory','Історія України 2026','23 завдання · 60 хв'],['officialExamEnglish','Англійська мова 2026','20 завдань · 60 хв'],['officialMath2023','Банк математики 2023','22 завдання'],['officialMath2024','Банк математики 2024','22 завдання'],['officialMath2026','Банк математики 2026','22 завдання']]},
-  {id: 'mock', title: 'Пробні блоки', copy: 'Варіанти у форматі НМТ: перед стартом бачиш кількість завдань і час. Результат — у тестових балах, без переведення у шкалу 100–200.', modes: [['mockMath1','Математика · варіант 1','22 завдання · 60 хв'],['mockMath2','Математика · варіант 2','22 завдання · 60 хв'],['mockMath3','Математика · варіант 3','22 завдання · 60 хв'],['mockMath4','Математика · варіант 4','22 завдання · 60 хв'],['mockMath5','Математика · варіант 5','22 завдання · 60 хв'],['mockMath6','Математика · варіант 6','22 завдання · 60 хв'],['mockEnglish1','Англійська · варіант 1','20 завдань · 60 хв'],['mockEnglish2','Англійська · варіант 2','20 завдань · 60 хв'],['mockEnglish3','Англійська · варіант 3','20 завдань · 60 хв'],['mockEnglish4','Англійська · варіант 4','20 завдань · 60 хв'],['mockEnglish5','Англійська · варіант 5','20 завдань · 60 хв'],['mockUkrainian1','Українська · варіант 1','29 завдань · 60 хв'],['mockUkrainian2','Українська · варіант 2','28 завдань · 60 хв'],['mockUkrainian3','Українська · варіант 3','27 завдань · 60 хв'],['mockHistory1','Історія · варіант 1','29 завдань · 60 хв'],['mockHistory2','Історія · варіант 2','28 завдань · 60 хв'],['mockHistory3','Історія · варіант 3','29 завдань · 60 хв'],['mockHistory4','Історія · варіант 4','29 завдань · 60 хв'],['mockHistory5','Історія · варіант 5','26 завдань · 60 хв']]},
+  {id: 'mock', title: 'Пробні блоки', copy: 'Варіанти у форматі НМТ: перед стартом бачиш кількість завдань і час. Для повних варіантів результат показується в тестових балах та за орієнтовною шкалою НМТ 100–200.', modes: [['mockMath1','Математика · варіант 1','22 завдання · 60 хв'],['mockMath2','Математика · варіант 2','22 завдання · 60 хв'],['mockMath3','Математика · варіант 3','22 завдання · 60 хв'],['mockMath4','Математика · варіант 4','22 завдання · 60 хв'],['mockMath5','Математика · варіант 5','22 завдання · 60 хв'],['mockMath6','Математика · варіант 6','22 завдання · 60 хв'],['mockEnglish1','Англійська · варіант 1','20 завдань · 60 хв'],['mockEnglish2','Англійська · варіант 2','20 завдань · 60 хв'],['mockEnglish3','Англійська · варіант 3','20 завдань · 60 хв'],['mockEnglish4','Англійська · варіант 4','20 завдань · 60 хв'],['mockEnglish5','Англійська · варіант 5','20 завдань · 60 хв'],['mockUkrainian1','Українська · варіант 1','29 завдань · 60 хв'],['mockUkrainian2','Українська · варіант 2','28 завдань · 60 хв'],['mockUkrainian3','Українська · варіант 3','27 завдань · 60 хв · скорочений варіант'],['mockHistory1','Історія · варіант 1','29 завдань · 60 хв'],['mockHistory2','Історія · варіант 2','28 завдань · 60 хв'],['mockHistory3','Історія · варіант 3','29 завдань · 60 хв'],['mockHistory4','Історія · варіант 4','29 завдань · 60 хв'],['mockHistory5','Історія · варіант 5','26 завдань · 60 хв · скорочений варіант']]},
   {id: 'sets', title: 'Тематичні добірки', copy: '52 навчальні добірки на предмет із різною складністю. Це тренувальні набори, а не офіційні варіанти.', generated: true}
 ];
 let pendingReveal = false;
@@ -342,7 +347,7 @@ let questionIndex = {signature: '', list: [], byId: new Map()};
 let allContentReady = false;
 
 // ---------- one-question quiz (lesson check and diagnostic) ----------
-function renderQuiz(container, question, onAnswer) { return quizRenderer.renderQuiz(container, question, onAnswer); }
+function renderQuiz(container, question, onAnswer, options) { return quizRenderer.renderQuiz(container, question, onAnswer, options); }
 
 // ---------- lesson screen ----------
 let lessonView = null; // {topicId, step}

@@ -25,7 +25,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Tests
+      - name: Install Python dev dependencies
+        run: python3 -m pip install --upgrade pip && pip install -r backend/requirements-dev.txt
+      - name: Check service worker manifest
+        run: python3 scripts/build_sw_manifest.py --check
+      - name: Check & audit content
+        run: |
+          python3 scripts/check_content.py
+          python3 scripts/audit_content.py
+      - name: Run full test & audit suite
+        run: python3 scripts/check_all.py --skip-simulation
+      - name: Node tests
         run: node --test tests/*.test.mjs
       - name: Build static site
         run: python3 scripts/build_pages.py --out dist/pages

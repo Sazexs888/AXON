@@ -4,6 +4,7 @@ import {showToast, $, escapeHTML, resultRing} from './dom.js';
 import {taskCountLabel} from './practice_labels.js';
 import {countUk, questionsFor, FORMS, scoreAnswer, responseDisplay} from './model.js';
 import {buildNmt2026Practice} from './exam_builder.js';
+import {estimateNmt200} from './nmt_score.js';
 import {getSubject as findSubject} from './content_queries.js';
 import {parseExamDraft, EXAM_DRAFT_KEY, serializeExamDraft} from './session_draft.js';
 
@@ -30,7 +31,15 @@ export function createExamFlow(ctx) {
       if (group.generated) {
         // 4×52 cards would make the page ~26 000 px tall on a phone: one collapsible block per subject.
         const subjects = ['math','ukrainian','history','english'].filter(subject => filter === 'all' || filter === subject);
-        return `<section class="exam-library-group"><div class="exam-library-group-heading"><h3>${group.title}</h3><span>${countUk(52 * subjects.length, ['добірка', 'добірки', 'добірок'])}</span></div><p class="muted">${group.copy}</p>${subjects.map(subject => `<details class="exam-library-sets"${filter !== 'all' ? ' open' : ''}><summary><span>${ctx.EXAM_SUBJECT_LABELS[subject]}</span><small>52 добірки · ${subject === 'math' ? '22 завдання' : '20 завдань'} · 60 хв</small></summary><div class="exam-library-grid">${Array.from({length:52}, (_, i) => examCard(String(i+1), `Добірка ${String(i+1).padStart(2,'0')}`, subject === 'math' ? '22 завдання · 60 хв' : '20 завдань · 60 хв', true, subject)).join('')}</div></details>`).join('')}</section>`;
+        return `<section class="exam-library-group"><div class="exam-library-group-heading"><h3>${group.title}</h3><span>${countUk(52 * subjects.length, ['добірка', 'добірки', 'добірок'])}</span></div><p class="muted">${group.copy}</p>${subjects.map(subject => {
+          const topics = ctx.getSubject(subject)?.topics || [];
+          return `<details class="exam-library-sets"${filter !== 'all' ? ' open' : ''}><summary><span>${ctx.EXAM_SUBJECT_LABELS[subject]}</span><small>52 тематичні набори · ${subject === 'math' ? '22 завдання' : '20 завдань'} · 60 хв</small></summary><div class="exam-library-grid">${Array.from({length:52}, (_, i) => {
+            const topicTitle = topics.length ? topics[i % topics.length].title : ctx.EXAM_SUBJECT_LABELS[subject];
+            const cycle = Math.floor(i / Math.max(1, topics.length)) + 1;
+            const setLabel = `${topicTitle}${cycle > 1 ? ` · ч. ${cycle}` : ''}`;
+            return examCard(String(i+1), setLabel, subject === 'math' ? '22 завдання · 60 хв' : '20 завдань · 60 хв', true, subject);
+          }).join('')}</div></details>`;
+        }).join('')}</section>`;
       }
       const modes = group.modes.filter(([mode]) => { const m = mode.match(/(?:Math|English|Ukrainian|History)/)?.[0]?.toLowerCase(); return filter === 'all' || !m || m === filter; });
       return `<section class="exam-library-group"><div class="exam-library-group-heading"><h3>${group.title}</h3><span>${modes.length} варіантів</span></div><p class="muted">${group.copy}</p><div class="exam-library-grid">${modes.map(row => examCard(...row)).join('')}</div></section>`;
@@ -91,7 +100,7 @@ export function createExamFlow(ctx) {
       if (officialPractice && !resume && !assisted) { const seconds = ctx.session.timerSeconds; $('#session-time').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`; }
       $('#hint-button').disabled = !assisted;
       if (assisted) $('#exam-note').textContent += ' Режим «З учителем»: підказка й розбір доступні після твоєї спроби.';
-      ctx.renderSubjectCards(); ctx.showQuestion(); ctx.requestReveal();
+      ctx.navigate('practice'); ctx.renderSubjectCards(); ctx.showQuestion(); ctx.requestReveal();
       if (restoredComplete) finishExam();
     };
     const answeredBefore = Object.keys(savedDraft?.picks || {}).length;
@@ -99,12 +108,49 @@ export function createExamFlow(ctx) {
     void ctx.askConfirm(`Знайдено незавершений варіант (відповідей: ${answeredBefore} з ${ctx.questionPool.length}). Продовжити з місця, де зупинився?`, {ok: 'Продовжити', cancel: 'Почати заново'}).then(begin);
   }
 
+  let strictBarBound = false;
+  function bindStrictExamBar() {
+    if (strictBarBound) return;
+    strictBarBound = true;
+    $('#exam-strict-ref')?.addEventListener('click', () => window.vektorOpenReference?.());
+    $('#exam-strict-submit')?.addEventListener('click', requestFinishExam);
+    $('#exam-strict-exit')?.addEventListener('click', () => {
+      if (ctx.session.mode !== 'exam' || ctx.session.finished) return;
+      saveCurrentExamSelection();
+      void ctx.askConfirm('Вийти із симулятора НМТ? Твої збережені відповіді й чернетка залишаться на цьому пристрої, тож зможеш продовжити пізніше.', {ok: 'Вийти з НМТ', cancel: 'Повернутися'}).then(yes => {
+        if (!yes) return;
+        document.body.classList.remove('exam-running', 'exam-strict');
+        const bar = $('#exam-strict-bar');
+        if (bar) bar.hidden = true;
+        ctx.session = {mode: 'learn', answered: 0, correct: 0, picks: {}, started: Date.now()};
+        ctx.questionPool = [];
+        ctx.currentQuestion = null;
+        ctx.navigate('practice');
+      });
+    });
+  }
+
   // Phone: the exam clock sits below the question; a small sticky pill keeps it visible.
   function updateExamPill() {
+    bindStrictExamBar();
     let pill = document.getElementById('exam-pill');
     const active = ctx.session.mode === 'exam' && !ctx.session.finished && ctx.questionPool.length > 1 && $('#page-practice')?.classList.contains('active');
+    const strict = Boolean(active && !ctx.session.assisted);
     // A running exam hides the subject switcher: one click there used to abandon the variant.
     document.body.classList.toggle('exam-running', Boolean(active));
+    document.body.classList.toggle('exam-strict', strict);
+    const bar = $('#exam-strict-bar');
+    if (bar) {
+      bar.hidden = !strict;
+      if (strict) {
+        const counter = $('#exam-strict-counter');
+        const timer = $('#exam-strict-time');
+        const refBtn = $('#exam-strict-ref');
+        if (counter) counter.textContent = `№ ${ctx.poolIndex + 1} / ${ctx.questionPool.length}`;
+        if (timer) timer.textContent = $('#session-time')?.textContent || '00:00';
+        if (refBtn) refBtn.hidden = (ctx.currentQuestion?.subjectId || ctx.selectedSubject) !== 'math';
+      }
+    }
     if (!active) { if (pill) pill.hidden = true; return; }
     if (!pill) {
       pill = document.createElement('div');
@@ -113,7 +159,7 @@ export function createExamFlow(ctx) {
     // In the panel flow (sticky), so it never covers the question text.
     const panel = $('#page-practice .question-panel');
     if (panel && pill.parentElement !== panel) panel.prepend(pill);
-    pill.hidden = false;
+    pill.hidden = strict;
     pill.textContent = `№ ${ctx.poolIndex + 1}/${ctx.questionPool.length} · ${$('#session-time')?.textContent || ''}`;
   }
 
@@ -218,6 +264,7 @@ export function createExamFlow(ctx) {
       if (!result.correct) review.push({item, pick, response: pick.response ?? pick.answer, result});
     });
     ctx.session.correct = fullyCorrect; ctx.session.finished = true;
+    updateExamPill();
     const mockSubject = ctx.session.examType.match(/^mock(Math|English|Ukrainian|History)/)?.[1];
     const subjectTitle = mockSubject ? ({Math: 'математика', English: 'англійська мова', Ukrainian: 'українська мова', History: 'історія України'}[mockSubject]) : (ctx.session.examInfo?.title || 'НМТ');
     ctx.state.examHistory = Array.isArray(ctx.state.examHistory) ? ctx.state.examHistory : [];
@@ -228,6 +275,7 @@ export function createExamFlow(ctx) {
     ctx.state.sessions++;
     ctx.saveState();
     ctx.showResultChrome();
+    window.scrollTo?.({top: 0, behavior: 'auto'});
     $('#question-topic').textContent = 'РЕЗУЛЬТАТ';
     $('#question-prompt').textContent = ctx.session.examInfo
       ? `${ctx.session.examInfo.title}: ${score} із ${maxScore} тестових балів`
@@ -241,15 +289,27 @@ export function createExamFlow(ctx) {
     const byTopic = [...topicScores].map(([id, row]) => '<li>' + escapeHTML(ctx.topicById(id)?.title || id) + ' — ' + row.score + '/' + row.max + ' балів</li>').join('');
     const examCompleteness = ctx.session.examInfo && !ctx.session.examInfo.complete
       ? `<p>У банку зараз ${ctx.session.examInfo.questions.length} із ${ctx.session.examInfo.target} позицій. Це неповна навчальна добірка; у ній немає оцінки за відсутні завдання.</p>` : '';
-    // Practice variants shortened by hidden items cannot reach the full NMT-2026 maximum: say so plainly.
+    // Practice variants shortened by hidden items cannot reach the full NMT-2026 maximum: say so plainly and do not scale to 100–200.
     const fullMax = {math: 32, english: 32, ukrainian: 45, history: 54}[/^mock(Math|English|Ukrainian|History)/.exec(ctx.session.examType || '')?.[1]?.toLowerCase()];
-    const shortenedNote = fullMax && maxScore < fullMax ? `<p class="muted">Цей пробний варіант скорочено: частину завдань приховано до перевірки, тому максимум — ${maxScore} замість ${fullMax} балів НМТ-2026. Порівнюй відсоток, а не суму балів.</p>` : '';
     const skippedCount = ctx.questionPool.length - Object.keys(ctx.session.picks || {}).length;
     const assistedCount = Object.values(ctx.session.picks || {}).filter(p => p.assisted).length;
-    feedback.innerHTML = resultRing(score, maxScore, 'Пробний варіант') + shortenedNote + ctx.masteryDeltaMarkup([...topicScores.keys()], ctx.session.started) + '<p>Загальний результат: ' + score + '/' + maxScore + '. Самостійно: ' + selfScore + '/' + maxScore + (assistedCount ? `; із допомогою — ${assistedCount} завд.` : '') + `${skippedCount ? `. Без відповіді: ${countUk(skippedCount, FORMS.task)}` : ''}. Результат не переведено у шкалу 100–200.</p>` + examCompleteness + '<h3>Результат за темами</h3><ul>' + byTopic + '</ul>' +
-      `<div class="exam-result-actions"><button class="subtle-button" data-page="home">На головну</button>${review.length ? '<span class="muted">Нижче — розбір відповідей, які варто повторити.</span>' : (skipped.length ? `<span class="muted">Помилок серед відповідей немає, але без відповіді залишилось ${countUk(skipped.length, FORMS.task)}.</span>` : '<span class="muted">Чудова робота: у цьому варіанті помилок немає.</span>')}</div>` +
+    const examSubjectId = ctx.questionPool[0]?.subjectId || ctx.selectedSubject;
+    const nmtEstimate = estimateNmt200(examSubjectId, score, maxScore);
+    const isShortened = Boolean(fullMax && maxScore < fullMax) || Boolean(nmtEstimate?.scaledFromShort);
+    const shortenedNote = isShortened ? `<p class="muted">Це <b>скорочений варіант</b>: частину завдань приховано до перевірки, тому максимум — ${maxScore}${fullMax ? ` замість ${fullMax}` : ''} балів НМТ-2026. Перерахунок у шкалу 100–200 не виконується.</p>` : '';
+    const totalSec = Math.max(1, Math.floor((Date.now() - ctx.session.started) / 1000));
+    const avgSec = Math.round(totalSec / Math.max(1, ctx.questionPool.length));
+    const nmtBadgeMarkup = nmtEstimate && !isShortened
+      ? `<div class="nmt-score-card panel"><div><span class="eyebrow">ШКАЛА НМТ 100–200 (ОРІЄНТОВНО)</span><strong>${nmtEstimate.passed ? `${nmtEstimate.score200} / 200` : 'Поріг не пройдено'}</strong></div><p class="muted">${nmtEstimate.passed ? `За таблицею УЦОЯО (${nmtEstimate.scaledRaw} із ${nmtEstimate.maxRaw} тест. балів).` : `Потрібно щонайменше ${nmtEstimate.minRaw} із ${nmtEstimate.maxRaw} балів для подолання порогу.`} Середній темп: <b>${avgSec} с</b> на завдання.</p></div>`
+      : '';
+    feedback.innerHTML = resultRing(score, maxScore, 'Пробний варіант', 'тестових балів') + nmtBadgeMarkup + shortenedNote + ctx.masteryDeltaMarkup([...topicScores.keys()], ctx.session.started) + '<p>Загальний результат: ' + score + '/' + maxScore + '. Самостійно: ' + selfScore + '/' + maxScore + (assistedCount ? `; із допомогою — ${assistedCount} завд.` : '') + `${skippedCount ? `. Без відповіді: ${countUk(skippedCount, FORMS.task)}` : ''}. Це орієнтовна оцінка за таблицею УЦОЯО.</p>` + examCompleteness + '<h3>Результат за темами</h3><ul>' + byTopic + '</ul>' +
+      `<div class="exam-result-actions"><button class="secondary-button" data-page="home">На головну</button><button class="primary-button" id="exam-practice-weak">Відпрацювати слабкі теми →</button>${review.length ? '<span class="muted">Нижче — розбір відповідей, які варто повторити.</span>' : (skipped.length ? `<span class="muted">Помилок серед відповідей немає, але без відповіді залишилось ${countUk(skipped.length, FORMS.task)}.</span>` : '<span class="muted">Чудова робота: у цьому варіанті помилок немає.</span>')}</div>` +
       (review.length ? '<h3>Помилки та пояснення</h3>' + review.map(row => ctx.errorReviewMarkup(row.item, row.response, row.result.score, row.result.max, previous)).join('') : (skipped.length ? '' : '<p>Усі відповіді правильні.</p>')) + (skipped.length ? `<h3>Без відповіді (${skipped.length})</h3><ol class="exam-skipped">${skipped.map(item => `<li>${escapeHTML(String(item.prompt || '').slice(0, 160))}</li>`).join('')}</ol>` : '');
     $('#submit-answer').hidden = true; $('#next-question').hidden = false;
+    $('#exam-practice-weak')?.addEventListener('click', () => {
+      const weakestTopic = [...topicScores.entries()].sort((a, b) => (a[1].score / Math.max(1, a[1].max)) - (b[1].score / Math.max(1, b[1].max)))[0]?.[0] || '';
+      ctx.startWeakPractice?.(weakestTopic, examSubjectId);
+    });
     $('#next-question').textContent = 'Пройти ще раз ↻';
     $('#question-progress').style.setProperty('--progress', '1');
     ctx.updateSessionPanel();
@@ -266,6 +326,10 @@ export function createExamFlow(ctx) {
     const subject = record.subjectId || record.subject;
     if (subject) {
       await ctx.ensureSubjectContent(subject);
+      if (subject === 'math') {
+        await ctx.ensureGeneratedMathContent?.();
+        await ctx.ensureSubjectOfficialContent?.('math');
+      }
       await ctx.content.ensureVektor1Mocks?.(subject);
       await ctx.content.ensureGeminiPack2Mocks?.(subject);
     }

@@ -7,6 +7,8 @@ import {TEXTURES} from './visual_textures.js';
 import {withFutureParticipantCode, attemptsToCsv, makeParticipantId, DEFAULT_RECOMMENDER} from './model.js';
 import {validPilotCode, pilotVariant} from './pilot.js';
 import {createAccountUi} from './app_account.js';
+import {createEmailAuthUi} from './email_auth.js';
+import {bindCustomMediaControls} from './media_prefs.js';
 
 export function createSettingsEvents(ctx) {
   function bindEventsC() {
@@ -33,7 +35,8 @@ export function createSettingsEvents(ctx) {
     $('#pet-character')?.addEventListener('change', event => { ctx.state.profile.petCharacter = event.target.value; ctx.saveState(); ctx.applyPreferences(); document.dispatchEvent(new CustomEvent('vektor:pet-character', {detail: {id: event.target.value}})); showToast('Персонажа помічника змінено.'); });
     const petSettingChange = () => { ctx.state.profile.petEnabled = Boolean($('#pet-enabled')?.checked); ctx.state.profile.petScale = Number($('#pet-scale')?.value) || 3; ctx.state.profile.petOpacity = (Number($('#pet-opacity')?.value) || 100) / 100; ctx.state.profile.petStyle = $('#pet-style')?.value === 'pixel' ? 'pixel' : 'hd'; ctx.state.profile.petRememberPosition = Boolean($('#pet-remember-position')?.checked); ctx.saveState(); ctx.applyPreferences(); };
     ['#pet-enabled','#pet-scale','#pet-opacity','#pet-style','#pet-remember-position'].forEach(sel => $(sel)?.addEventListener('change', petSettingChange));
-    $('#pet-reset-settings')?.addEventListener('click', () => { ctx.state.profile.petEnabled = true; ctx.state.profile.petScale = 3; ctx.state.profile.petOpacity = 1; ctx.state.profile.petStyle = 'hd'; ctx.state.profile.petRememberPosition = true; ctx.saveState(); ctx.applyPreferences(); showToast('Налаштування помічника скинуто.'); });
+    document.addEventListener('vektor:pet-disable', () => { ctx.state.profile.petEnabled = false; ctx.saveState(); ctx.applyPreferences(); showToast('Помічника сховано. Увімкнути назад можна в Налаштуваннях → Помічник.'); });
+    $('#pet-reset-settings')?.addEventListener('click', () => { ctx.state.profile.petEnabled = true; ctx.state.profile.petCharacter = 'atomik'; ctx.state.profile.petScale = 3; ctx.state.profile.petOpacity = 1; ctx.state.profile.petStyle = 'hd'; ctx.state.profile.petRememberPosition = true; ctx.saveState(); ctx.applyPreferences(); document.dispatchEvent(new CustomEvent('vektor:pet-character', {detail: {id: 'atomik'}})); showToast('Налаштування помічника скинуто.'); });
     $('#pet-reset-position')?.addEventListener('click', () => { document.dispatchEvent(new CustomEvent('vektor:pet-reset-position')); const pet=document.querySelector('[data-pet-widget]'); if (pet) pet.dataset.petPosition='right'; showToast('Помічника повернуто в куток.'); });
     const customThemeSnapshot = name => ({name: name.trim().slice(0,24), theme: ctx.state.theme, themeMode: 'manual', accent: ctx.state.accent, customAccent: ctx.state.profile.customAccent || '', texture: ctx.state.profile.texture || 'none', textureIntensity: Number(ctx.state.profile.textureIntensity) || 0.04});
     $('#save-custom-theme')?.addEventListener('click', () => {
@@ -74,7 +77,13 @@ export function createSettingsEvents(ctx) {
     };
     $$('[data-typography]').forEach(field => { field.addEventListener('input', () => saveTypography(field)); field.addEventListener('change', () => saveTypography(field)); });
     $('#reset-typography').addEventListener('click', () => { ctx.state.profile.typography = {...defaultState().profile.typography}; ctx.saveState(); ctx.applyPreferences(); showToast('Рекомендовані налаштування читання відновлено.'); });
+    $('#ui-style-mode')?.addEventListener('change', e => { ctx.state.profile.uiStyle = ['classic', 'editorial', 'cushion', 'swiss', 'glass'].includes(e.target.value) ? e.target.value : 'classic'; ctx.saveState(); ctx.applyPreferences(); });
+    bindCustomMediaControls({showToast, onChange: () => renderProfile(ctx.state)});
+    document.querySelector('.settings-gear-link')?.addEventListener('click', () => {
+      setTimeout(() => document.getElementById('settings-tab-look')?.click(), 60);
+    });
     $('#profile-name').addEventListener('input', e => { ctx.state.profile.name = e.target.value.trim().slice(0,40); ctx.saveState(); renderProfile(ctx.state); });
+    $('#profile-class-code')?.addEventListener('input', e => { ctx.state.profile.classCode = e.target.value.trim().slice(0,32); ctx.saveState(); });
     $('#profile-avatar').addEventListener('change', e => { ctx.state.profile.avatarColor = e.target.value; ctx.saveState(); renderProfile(ctx.state); });
     for (const id of ['math','ukrainian','history','english']) $(`#profile-goal-${id}`).addEventListener('change', e => {
       const value = e.target.value ? Number(e.target.value) : null;
@@ -115,6 +124,8 @@ export function createSettingsEvents(ctx) {
     $('#daily-goal').addEventListener('change', e => { ctx.state.dailyGoal = Number(e.target.value); ctx.saveState(); ctx.updateDashboard(); showToast('Ціль на день оновлено'); });
 
     createAccountUi(ctx).bind();
+    ctx.emailAuth = createEmailAuthUi(ctx);
+    ctx.emailAuth.bind();
   }
 
   function bindEventsD() {

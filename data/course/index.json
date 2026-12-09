@@ -137,6 +137,12 @@
     "history.twentieth.09"
   ],
   "english": [
+    "eng.foundation.01",
+    "eng.foundation.02",
+    "eng.foundation.03",
+    "eng.foundation.04",
+    "eng.foundation.05",
+    "eng.foundation.06",
     "eng.grammar_b1.01",
     "eng.grammar_b1.02",
     "eng.grammar_b1.03",
@@ -181,6 +187,8 @@
     "eng.reading.05",
     "eng.reading.06",
     "eng.reading.07",
-    "eng.reading.08"
+    "eng.reading.08",
+    "eng.travel.01",
+    "eng.travel.02"
   ]
 }

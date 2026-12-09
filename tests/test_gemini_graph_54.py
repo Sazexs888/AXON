@@ -5,8 +5,8 @@ class GeminiGraph54Test(unittest.TestCase):
  def test_all_math_rows_have_reviewed_content_skill(self):
   bank=json.loads((ROOT/'data/generated/gemini/math.json').read_text(encoding="utf-8"))['questions']
   mapping=json.loads((ROOT/'data/generated/gemini_math_skills.json').read_text(encoding="utf-8"))
-  # 1440 reviewed rows + 141 DM diagnostic ladders (Claude 2026-11-16: one skill per item by design, keys recomputed)
-  self.assertEqual(len(bank),1581); self.assertEqual(mapping['count'],1581); self.assertEqual(mapping['method'],'manual_reviewed')
+  # 1440 reviewed rows + 141 DM diagnostic ladders + 6 Stage 76.4 + 5 Stage 78 + 56 Stage 79.2 + 50 Stage 80.2 gap items + 50 Stage 81 gap items
+  self.assertEqual(len(bank),1748); self.assertEqual(mapping['count'],1748); self.assertEqual(mapping['method'],'manual_reviewed')
   by={x['id']:x for x in mapping['rows']}
   self.assertEqual(set(by),{x['id'] for x in bank})
   for q in bank: self.assertTrue(q['skills']); self.assertEqual(q['primary_skill'],q['skills'][0])

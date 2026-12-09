@@ -43,7 +43,27 @@
       "file": "ukrainian/ukr_word_formation.json",
       "count": 42,
       "bytes": 98776
+    },
+    "ukr.gaps_76": {
+      "file": "ukrainian/ukr_gaps_76.json",
+      "count": 42,
+      "bytes": 115309
+    },
+    "ukr.gaps_79": {
+      "file": "ukrainian/ukr_gaps_79.json",
+      "count": 64,
+      "bytes": 166032
+    },
+    "ukr.gaps_80": {
+      "file": "ukrainian/ukr_gaps_80.json",
+      "count": 64,
+      "bytes": 175280
+    },
+    "ukr.gaps_81": {
+      "file": "ukrainian/ukr_gaps_81.json",
+      "count": 64,
+      "bytes": 161552
     }
   },
-  "count": 1980
+  "count": 2214
 }

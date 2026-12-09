@@ -2,7 +2,7 @@
 // Moved out of app_events_study.js (task 68) so the file backup and the encrypted account vault share
 // one tested restore path. Behaviour of the file backup is unchanged.
 import {showToast} from './dom.js';
-import {makeBackup, parseBackupText, validateBackup, makeParticipantId, replayAttempts, DEFAULT_RECOMMENDER} from './model.js';
+import {makeBackup, parseBackupText, validateBackup, makeParticipantId, replayAttempts, DEFAULT_RECOMMENDER, mergeBackups} from './model.js';
 import {STORE_KEY, defaultState} from './app_state.js';
 
 export function createBackupFlow(ctx) {
@@ -19,13 +19,13 @@ export function createBackupFlow(ctx) {
    * Replace local progress with a backup (JSON text or object) after the learner confirms.
    * Any failure rolls back IndexedDB and localStorage. Returns true when progress was replaced.
    */
-  async function restoreBackup(source, confirmText = 'Замінити поточний локальний прогрес даними з резервної копії?') {
+  async function restoreBackup(source, confirmText = 'Замінити поточний локальний прогрес даними з резервної копії?', {skipConfirm = false} = {}) {
     let previousAttempts = null, previousEvents = null, previousState = ctx.state;
     const previousRawState = ctx.storageGet(STORE_KEY);
     try {
       const result = typeof source === 'string' ? parseBackupText(source) : validateBackup(source);
       if (!result.ok) throw new Error(result.reason);
-      if (!await ctx.askConfirm(confirmText, {ok: 'Замінити', danger: true})) return false;
+      if (!skipConfirm && !await ctx.askConfirm(confirmText, {ok: 'Замінити', danger: true})) return false;
       const restored = ctx.repairState({...defaultState(), ...result.state});
       restored.planner.focusTopics = restored.planner.focusTopics.filter(id => ctx.topicById(id));
       const wasPilotBackup = Boolean(restored.pilot.enabled);
@@ -72,5 +72,15 @@ export function createBackupFlow(ctx) {
     }
   }
 
-  return {collectBackup, restoreBackup};
+  async function applyBackup(source) {
+    return restoreBackup(source, '', {skipConfirm: true});
+  }
+
+  async function mergeCloudBackup(cloudPayload, {localUpdatedAt = null, cloudUpdatedAt = null} = {}) {
+    const localBackup = await collectBackup();
+    const merged = mergeBackups(localBackup.state, cloudPayload, {localUpdatedAt, cloudUpdatedAt});
+    return restoreBackup(merged, '', {skipConfirm: true});
+  }
+
+  return {collectBackup, restoreBackup, applyBackup, mergeCloudBackup};
 }

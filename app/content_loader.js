@@ -24,6 +24,7 @@ const URLS = Object.freeze({
   vektor1: '../data/generated/vektor1/manifest.json',
   officialMath: '../data/official/math/index.json',
   englishVocabulary: '../data/english/vocab_1000.json',
+  englishVocabulary5k: '../data/english/vocab_5000.json',
 });
 const LANGUAGE_INDEX = Object.freeze({
   ukrainian: '../data/official/ukrainian/index.json',
@@ -102,27 +103,42 @@ export async function loadApplicationContent({pilot = false} = {}) {
     (await Promise.all(Object.keys(LANGUAGE_INDEX).map(ensureSubjectLoaded))).some(Boolean);
 
   const ensureEnglishVocabularyLoaded = () => (pilot ? Promise.resolve(false) : once('english-vocabulary', async () => {
-    const vocabulary = expectFormat(await fetchJson(URLS.englishVocabulary, 'Англійські картки'),
-      'vektor-english-vocabulary', 'Список англійських карток', {version: 1, list: 'words'});
-    const ids = new Set();
-    const words = new Set();
-    for (const item of vocabulary.words) {
-      const word = String(item.word || '').toLocaleLowerCase();
-      const valid = item.id && !ids.has(item.id) && word && !words.has(word) && item.pos && Array.isArray(item.ua) && item.ua.length &&
-        item.example_en && item.example_ua && item.topic && ['A2', 'B1', 'B2'].includes(item.level) && item.source && item.status === 'draft';
-      if (!valid) throw new Error(`Некоректна англійська картка: ${item.id || '(без ID)'}.`);
-      if (!content.sources.some(source => source.id === item.source)) throw new Error(`Невідоме джерело картки ${item.id}.`);
-      ids.add(item.id);
-      words.add(word);
+    let vocabulary = null;
+    try {
+      vocabulary = await fetchJson(URLS.englishVocabulary5k, 'Словник 5000 слів');
+    } catch {
+      vocabulary = null;
     }
-    const cards = vocabulary.words.map(item => ({
-      id: item.id, subject: 'english', topic: 'eng.vocabulary', vocabTopic: item.topic,
-      deckId: `eng.vocabulary:${item.topic}`, front: item.word, back: item.ua.join('; '),
-      example_sentence: item.example_en, example_ua: item.example_ua, vocabWord: true,
-      source: item.source, status: 'draft', reviewed_at: null,
-    }));
+    if (!vocabulary || !Array.isArray(vocabulary.words) || !vocabulary.words.length) {
+      vocabulary = expectFormat(await fetchJson(URLS.englishVocabulary, 'Англійські картки'),
+        'vektor-english-vocabulary', 'Список англійських карток', {version: 1, list: 'words'});
+      const ids = new Set();
+      const words = new Set();
+      for (const item of vocabulary.words) {
+        const word = String(item.word || '').toLocaleLowerCase();
+        const valid = item.id && !ids.has(item.id) && word && !words.has(word) && item.pos && Array.isArray(item.ua) && item.ua.length &&
+          item.example_en && item.example_ua && item.topic && ['A2', 'B1', 'B2'].includes(item.level) && item.source && item.status === 'draft';
+        if (!valid) throw new Error(`Некоректна англійська картка: ${item.id || '(без ID)'}.`);
+        if (!content.sources.some(source => source.id === item.source)) throw new Error(`Невідоме джерело картки ${item.id}.`);
+        ids.add(item.id);
+        words.add(word);
+      }
+    }
+    const ids = new Set();
+    const cards = [];
+    for (const item of vocabulary.words) {
+      if (!item?.id || !item?.word || !Array.isArray(item.ua) || !item.ua.length || ids.has(item.id)) continue;
+      ids.add(item.id);
+      cards.push({
+        id: item.id, subject: 'english', topic: 'eng.vocabulary', vocabTopic: item.topic || 'society',
+        vocabLevel: item.level || 'B1', freqRank: item.freq_rank || null,
+        deckId: `eng.vocabulary:${item.topic || 'society'}`, front: item.word, back: item.ua.join('; '),
+        example_sentence: item.example_en || '', example_ua: item.example_ua || '', vocabWord: true,
+        source: item.source || 'ngsl-1.2', status: 'draft', reviewed_at: null,
+      });
+    }
     content.cards = [...(content.cards || []).filter(card => !ids.has(card.id)), ...cards];
-    content.englishVocabulary = {count: vocabulary.words.length, targetCount: vocabulary.target_count || 1000, loaded: true};
+    content.englishVocabulary = {count: cards.length, targetCount: vocabulary.target_count || cards.length, loaded: true};
   }));
 
   // ---------- external drafts (Gemini) ----------

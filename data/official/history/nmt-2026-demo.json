@@ -739,7 +739,9 @@
         "method": "adapted_from_page_image",
         "source_choice_count": 4,
         "complete_choices": true
-      }
+      },
+      "illustration_alt": "Схематична картосхема українських земель",
+      "illustration_svg": "<svg role=\"img\" aria-label=\"Схематична картосхема українських земель\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\"><rect width=\"360\" height=\"180\" rx=\"12\" fill=\"#f8fafc\"/><text x=\"180\" y=\"24\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">Картосхема (орієнтири регіонів України)</text><path d=\"M40 90 Q140 50 200 100 T320 90\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"3\"/><text x=\"180\" y=\"116\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0284c7\">р. Дніпро</text><circle cx=\"90\" cy=\"70\" r=\"5\" fill=\"#dc2626\"/><text x=\"90\" y=\"58\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">Захід</text><circle cx=\"175\" cy=\"78\" r=\"5\" fill=\"#dc2626\"/><text x=\"175\" y=\"64\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">Київ</text><circle cx=\"285\" cy=\"86\" r=\"5\" fill=\"#dc2626\"/><text x=\"285\" y=\"72\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#0f172a\">Схід</text><text x=\"180\" y=\"158\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Опис меж картосхеми наведено в тексті вище</text></svg>"
     },
     {
       "format_year": 2026,
@@ -942,7 +944,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1023,7 +1025,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1104,7 +1106,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1185,7 +1187,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1266,7 +1268,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1347,7 +1349,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1436,7 +1438,7 @@
     {
       "format_year": 2026,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],

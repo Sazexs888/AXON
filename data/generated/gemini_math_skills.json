@@ -4,7 +4,7 @@
   "status": "draft",
   "method": "manual_reviewed",
   "review_note": "Content-sensitive review in batches of 50; source_tags retained for audit. DM ladder items (141) added 2026-11-16: one skill per item by design, keys recomputed by Claude.",
-  "count": 1581,
+  "count": 1748,
   "rows": [
     {
       "id": "M1.match.001",
@@ -4643,8 +4643,7 @@
     {
       "id": "M2.single.060",
       "skills": [
-        "math.skill.absolute_value",
-        "math.skill.irrational_equation"
+        "math.skill.absolute_value"
       ],
       "primary_skill": "math.skill.absolute_value",
       "review_batch": 8,
@@ -8455,8 +8454,7 @@
     {
       "id": "M3.single.121",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8468,8 +8466,7 @@
     {
       "id": "M3.single.122",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8493,8 +8490,7 @@
     {
       "id": "M3.single.124",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8506,8 +8502,7 @@
     {
       "id": "M3.single.125",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8531,8 +8526,7 @@
     {
       "id": "M3.single.127",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8556,8 +8550,7 @@
     {
       "id": "M3.single.129",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8569,8 +8562,7 @@
     {
       "id": "M3.single.130",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 14,
@@ -8582,8 +8574,7 @@
     {
       "id": "M3.single.131",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8619,8 +8610,7 @@
     {
       "id": "M3.single.134",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8632,8 +8622,7 @@
     {
       "id": "M3.single.135",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8669,8 +8658,7 @@
     {
       "id": "M3.single.138",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8694,8 +8682,7 @@
     {
       "id": "M3.single.140",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8719,8 +8706,7 @@
     {
       "id": "M3.single.142",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8732,8 +8718,7 @@
     {
       "id": "M3.single.143",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -8794,8 +8779,7 @@
     {
       "id": "M3.single.148",
       "skills": [
-        "math.skill.exponential_equations",
-        "math.skill.logarithmic_equations"
+        "math.skill.exponential_equations"
       ],
       "primary_skill": "math.skill.exponential_equations",
       "review_batch": 15,
@@ -9491,9 +9475,9 @@
     {
       "id": "M4.short.030",
       "skills": [
-        "math.skill.irrational_equation"
+        "math.skill.trig_equations"
       ],
-      "primary_skill": "math.skill.irrational_equation",
+      "primary_skill": "math.skill.trig_equations",
       "review_batch": 16,
       "source_tags": [
         "відбір_коренів"
@@ -9536,9 +9520,9 @@
     {
       "id": "M4.short.034",
       "skills": [
-        "math.skill.irrational_equation"
+        "math.skill.trig_equations"
       ],
-      "primary_skill": "math.skill.irrational_equation",
+      "primary_skill": "math.skill.trig_equations",
       "review_batch": 16,
       "source_tags": [
         "розкладання_на_множники",
@@ -10837,8 +10821,7 @@
     {
       "id": "M4.single.089",
       "skills": [
-        "math.skill.trig_equation",
-        "math.skill.irrational_equation"
+        "math.skill.trig_equation"
       ],
       "primary_skill": "math.skill.trig_equation",
       "review_batch": 18,
@@ -10851,7 +10834,7 @@
       "id": "M4.single.090",
       "skills": [
         "math.skill.domain_restriction",
-        "math.skill.irrational_equation"
+        "math.skill.trig_equations"
       ],
       "primary_skill": "math.skill.domain_restriction",
       "review_batch": 18,
@@ -19037,6 +19020,2026 @@
       "review_batch": "DM-claude-2026-11-16",
       "source_tags": [
         "math.skill.vector_length"
+      ]
+    },
+    {
+      "id": "G76.math.108.01",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.08"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 99,
+      "source_tags": [
+        "округлення",
+        "прикидка",
+        "math.p.1.08"
+      ]
+    },
+    {
+      "id": "G76.math.405.01",
+      "skills": [
+        "math.skill.independent_probability",
+        "math.p.4.05"
+      ],
+      "primary_skill": "math.skill.independent_probability",
+      "review_batch": 99,
+      "source_tags": [
+        "незалежні_події",
+        "ймовірність_добутку",
+        "math.p.4.05"
+      ]
+    },
+    {
+      "id": "G76.math.405.02",
+      "skills": [
+        "math.skill.independent_probability",
+        "math.p.4.05"
+      ],
+      "primary_skill": "math.skill.independent_probability",
+      "review_batch": 99,
+      "source_tags": [
+        "незалежні_події",
+        "протилежна_подія",
+        "math.p.4.05"
+      ]
+    },
+    {
+      "id": "G76.math.609.01",
+      "skills": [
+        "math.skill.volume_of_revolution",
+        "math.p.6.09"
+      ],
+      "primary_skill": "math.skill.volume_of_revolution",
+      "review_batch": 99,
+      "source_tags": [
+        "конус",
+        "бічна_поверхня",
+        "math.p.6.09"
+      ]
+    },
+    {
+      "id": "G76.math.609.02",
+      "skills": [
+        "math.skill.volume_of_revolution",
+        "math.p.6.09"
+      ],
+      "primary_skill": "math.skill.volume_of_revolution",
+      "review_batch": 99,
+      "source_tags": [
+        "конус",
+        "обєм_конуса",
+        "math.p.6.09"
+      ]
+    },
+    {
+      "id": "G76.math.609.03",
+      "skills": [
+        "math.skill.cone_unfolding_angle",
+        "math.p.6.09"
+      ],
+      "primary_skill": "math.skill.cone_unfolding_angle",
+      "review_batch": 99,
+      "source_tags": [
+        "конус",
+        "розгортка_конуса",
+        "math.p.6.09"
+      ]
+    },
+    {
+      "id": "G78.math.402.01",
+      "skills": [
+        "math.skill.permutations_arrangements",
+        "math.p.4.02"
+      ],
+      "primary_skill": "math.skill.permutations_arrangements",
+      "review_batch": 100,
+      "source_tags": [
+        "перестановки",
+        "math.p.4.02"
+      ]
+    },
+    {
+      "id": "G78.math.402.02",
+      "skills": [
+        "math.skill.permutations_arrangements",
+        "math.p.4.02"
+      ],
+      "primary_skill": "math.skill.permutations_arrangements",
+      "review_batch": 100,
+      "source_tags": [
+        "розміщення",
+        "math.p.4.02"
+      ]
+    },
+    {
+      "id": "G78.math.402.03",
+      "skills": [
+        "math.skill.permutations_arrangements",
+        "math.p.4.02"
+      ],
+      "primary_skill": "math.skill.permutations_arrangements",
+      "review_batch": 100,
+      "source_tags": [
+        "перестановки",
+        "цифри",
+        "math.p.4.02"
+      ]
+    },
+    {
+      "id": "G78.math.402.04",
+      "skills": [
+        "math.skill.permutations_arrangements",
+        "math.p.4.02"
+      ],
+      "primary_skill": "math.skill.permutations_arrangements",
+      "review_batch": 100,
+      "source_tags": [
+        "розміщення",
+        "шифр",
+        "math.p.4.02"
+      ]
+    },
+    {
+      "id": "G78.math.402.05",
+      "skills": [
+        "math.skill.permutations_arrangements",
+        "math.p.4.02"
+      ],
+      "primary_skill": "math.skill.permutations_arrangements",
+      "review_batch": 100,
+      "source_tags": [
+        "розміщення",
+        "math.p.4.02"
+      ]
+    },
+    {
+      "id": "G79.math.103.01",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "НСД",
+        "подільність"
+      ]
+    },
+    {
+      "id": "G79.math.103.02",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "НСК",
+        "подільність"
+      ]
+    },
+    {
+      "id": "G79.math.103.03",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "прості_числа"
+      ]
+    },
+    {
+      "id": "G79.math.103.04",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "прості_числа"
+      ]
+    },
+    {
+      "id": "G79.math.103.05",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "НСД",
+        "взаємно_прості"
+      ]
+    },
+    {
+      "id": "G79.math.103.06",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "НСК"
+      ]
+    },
+    {
+      "id": "G79.math.103.07",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "прості_множники"
+      ]
+    },
+    {
+      "id": "G79.math.103.08",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "НСД",
+        "НСК"
+      ]
+    },
+    {
+      "id": "G79.math.104.01",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "цілі_числа",
+        "дії_з_цілими"
+      ]
+    },
+    {
+      "id": "G79.math.104.02",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "модуль",
+        "цілі_числа"
+      ]
+    },
+    {
+      "id": "G79.math.104.03",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "цілі_числа",
+        "множення_ділення"
+      ]
+    },
+    {
+      "id": "G79.math.104.04",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "цілі_числа"
+      ]
+    },
+    {
+      "id": "G79.math.104.05",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "протилежні_числа"
+      ]
+    },
+    {
+      "id": "G79.math.104.06",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "модуль",
+        "цілі_числа"
+      ]
+    },
+    {
+      "id": "G79.math.104.07",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "цілі_числа",
+        "степінь"
+      ]
+    },
+    {
+      "id": "G79.math.104.08",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "цілі_числа"
+      ]
+    },
+    {
+      "id": "G79.math.109.01",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "ірраціональні_числа"
+      ]
+    },
+    {
+      "id": "G79.math.109.02",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "раціональні_числа"
+      ]
+    },
+    {
+      "id": "G79.math.109.03",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "дійсні_числа",
+        "корені"
+      ]
+    },
+    {
+      "id": "G79.math.109.04",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "ірраціональні_числа"
+      ]
+    },
+    {
+      "id": "G79.math.109.05",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "дійсні_числа"
+      ]
+    },
+    {
+      "id": "G79.math.109.06",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "ірраціональні_числа",
+        "порівняння"
+      ]
+    },
+    {
+      "id": "G79.math.109.07",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "ірраціональні_числа"
+      ]
+    },
+    {
+      "id": "G79.math.109.08",
+      "skills": [
+        "math.skill.number_representation"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 79,
+      "source_tags": [
+        "дійсні_числа",
+        "модуль"
+      ]
+    },
+    {
+      "id": "G79.math.308.01",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "обернена_пропорційність",
+        "гіпербола"
+      ]
+    },
+    {
+      "id": "G79.math.308.02",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "гіпербола"
+      ]
+    },
+    {
+      "id": "G79.math.308.03",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "обернена_пропорційність"
+      ]
+    },
+    {
+      "id": "G79.math.308.04",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "степенева_функція"
+      ]
+    },
+    {
+      "id": "G79.math.308.05",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "степенева_функція"
+      ]
+    },
+    {
+      "id": "G79.math.308.06",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "степенева_функція"
+      ]
+    },
+    {
+      "id": "G79.math.308.07",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "степенева_функція"
+      ]
+    },
+    {
+      "id": "G79.math.308.08",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "обернена_пропорційність"
+      ]
+    },
+    {
+      "id": "G79.math.309.01",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.02",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.03",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.04",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.05",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.06",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.07",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.309.08",
+      "skills": [
+        "math.skill.function_graph"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 79,
+      "source_tags": [
+        "показникова_функція"
+      ]
+    },
+    {
+      "id": "G79.math.505.01",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_синусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.02",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_косинусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.03",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_косинусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.04",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_синусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.05",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_косинусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.06",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_синусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.07",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_косинусів"
+      ]
+    },
+    {
+      "id": "G79.math.505.08",
+      "skills": [
+        "math.skill.trig_ratio"
+      ],
+      "primary_skill": "math.skill.trig_ratio",
+      "review_batch": 79,
+      "source_tags": [
+        "теорема_синусів"
+      ]
+    },
+    {
+      "id": "G79.math.514.01",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "симетрія",
+        "перетворення"
+      ]
+    },
+    {
+      "id": "G79.math.514.02",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "центральна_симетрія"
+      ]
+    },
+    {
+      "id": "G79.math.514.03",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "паралельне_перенесення"
+      ]
+    },
+    {
+      "id": "G79.math.514.04",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "симетрія"
+      ]
+    },
+    {
+      "id": "G79.math.514.05",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "поворот"
+      ]
+    },
+    {
+      "id": "G79.math.514.06",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "симетрія",
+        "центральна_симетрія"
+      ]
+    },
+    {
+      "id": "G79.math.514.07",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "осьова_симетрія"
+      ]
+    },
+    {
+      "id": "G79.math.514.08",
+      "skills": [
+        "math.skill.coordinate_geometry"
+      ],
+      "primary_skill": "math.skill.coordinate_geometry",
+      "review_batch": 79,
+      "source_tags": [
+        "перетворення",
+        "симетрія"
+      ]
+    },
+    {
+      "id": "G80.math.602.01",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_прямої_і_площини"
+      ]
+    },
+    {
+      "id": "G80.math.602.02",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.602.03",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.602.04",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельні_прямі_в_просторі"
+      ]
+    },
+    {
+      "id": "G80.math.602.05",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.602.06",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_прямої_і_площини"
+      ]
+    },
+    {
+      "id": "G80.math.602.07",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_прямих"
+      ]
+    },
+    {
+      "id": "G80.math.602.08",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.02"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "паралельність_прямих"
+      ]
+    },
+    {
+      "id": "G80.math.603.01",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність",
+        "теорема_про_три_перпендикуляри"
+      ]
+    },
+    {
+      "id": "G80.math.603.02",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "теорема_про_три_перпендикуляри"
+      ]
+    },
+    {
+      "id": "G80.math.603.03",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.603.04",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність_прямої_і_площини"
+      ]
+    },
+    {
+      "id": "G80.math.603.05",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.603.06",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність"
+      ]
+    },
+    {
+      "id": "G80.math.603.07",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.603.08",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.03"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "перпендикулярність_площин"
+      ]
+    },
+    {
+      "id": "G80.math.604.01",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "кут_між_прямою_і_площиною"
+      ]
+    },
+    {
+      "id": "G80.math.604.02",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "двогранний_кут"
+      ]
+    },
+    {
+      "id": "G80.math.604.03",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "кут_між_прямою_і_площиною"
+      ]
+    },
+    {
+      "id": "G80.math.604.04",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "двогранний_кут"
+      ]
+    },
+    {
+      "id": "G80.math.604.05",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "кут_між_прямою_і_площиною"
+      ]
+    },
+    {
+      "id": "G80.math.604.06",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "двогранний_кут"
+      ]
+    },
+    {
+      "id": "G80.math.604.07",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "кут_між_прямою_і_площиною"
+      ]
+    },
+    {
+      "id": "G80.math.604.08",
+      "skills": [
+        "math.skill.solid_angles",
+        "math.p.6.04"
+      ],
+      "primary_skill": "math.skill.solid_angles",
+      "review_batch": 80,
+      "source_tags": [
+        "двогранний_кут"
+      ]
+    },
+    {
+      "id": "G80.math.107.01",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.107.02",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.107.03",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.107.04",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.107.05",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.107.06",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.107.07",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.07"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 80,
+      "source_tags": [
+        "десяткові_дроби"
+      ]
+    },
+    {
+      "id": "G80.math.305.01",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "перетворення_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.305.02",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "перетворення_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.305.03",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "симетрія_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.305.04",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "симетрія_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.305.05",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "перетворення_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.305.06",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "перетворення_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.305.07",
+      "skills": [
+        "math.skill.function_graph",
+        "math.p.3.05"
+      ],
+      "primary_skill": "math.skill.function_graph",
+      "review_batch": 80,
+      "source_tags": [
+        "парність",
+        "симетрія_графіків"
+      ]
+    },
+    {
+      "id": "G80.math.506.01",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "подібність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.506.02",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "подібність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.506.03",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "рівність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.506.04",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "подібність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.506.05",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "подібність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.506.06",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "подібність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.506.07",
+      "skills": [
+        "math.skill.triangle_geometry",
+        "math.p.5.06"
+      ],
+      "primary_skill": "math.skill.triangle_geometry",
+      "review_batch": 80,
+      "source_tags": [
+        "подібність_трикутників"
+      ]
+    },
+    {
+      "id": "G80.math.102.01",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.02"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 80,
+      "source_tags": [
+        "ознаки_подільності"
+      ]
+    },
+    {
+      "id": "G80.math.102.02",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.02"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 80,
+      "source_tags": [
+        "ознаки_подільності"
+      ]
+    },
+    {
+      "id": "G80.math.102.03",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.02"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 80,
+      "source_tags": [
+        "ознаки_подільності"
+      ]
+    },
+    {
+      "id": "G80.math.102.04",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.02"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 80,
+      "source_tags": [
+        "ознаки_подільності",
+        "остача"
+      ]
+    },
+    {
+      "id": "G80.math.102.05",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.02"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 80,
+      "source_tags": [
+        "ознаки_подільності"
+      ]
+    },
+    {
+      "id": "G81.math.105.01",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.02",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.03",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.04",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.05",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.06",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.07",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.08",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "скорочення_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.09",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.10",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.11",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.12",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.13",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.14",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.105.15",
+      "skills": [
+        "math.skill.fraction_operations",
+        "math.p.1.05"
+      ],
+      "primary_skill": "math.skill.fraction_operations",
+      "review_batch": 81,
+      "source_tags": [
+        "звичайні_дроби",
+        "основна_властивість_дробу"
+      ]
+    },
+    {
+      "id": "G81.math.201.01",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.02",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.03",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.04",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.05",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.06",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.07",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "корінь_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.08",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.09",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.10",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.11",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.12",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.13",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.201.14",
+      "skills": [
+        "math.skill.linear_transposition",
+        "math.p.2.01"
+      ],
+      "primary_skill": "math.skill.linear_transposition",
+      "review_batch": 81,
+      "source_tags": [
+        "рівносильні_рівняння"
+      ]
+    },
+    {
+      "id": "G81.math.501.01",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.02",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.03",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.04",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.05",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.06",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.07",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.08",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.09",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.10",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.11",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.12",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.13",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.501.14",
+      "skills": [
+        "math.skill.geometry_model",
+        "math.p.5.01"
+      ],
+      "primary_skill": "math.skill.geometry_model",
+      "review_batch": 81,
+      "source_tags": [
+        "кути",
+        "суміжні_вертикальні_кути"
+      ]
+    },
+    {
+      "id": "G81.math.101.01",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.01"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "натуральні_числа",
+        "ділення_з_остачею"
+      ]
+    },
+    {
+      "id": "G81.math.101.02",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.01"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "натуральні_числа",
+        "ділення_з_остачею"
+      ]
+    },
+    {
+      "id": "G81.math.101.03",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.01"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "натуральні_числа",
+        "ділення_з_остачею"
+      ]
+    },
+    {
+      "id": "G81.math.101.04",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.01"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "натуральні_числа",
+        "ділення_з_остачею"
+      ]
+    },
+    {
+      "id": "G81.math.101.05",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.01"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "натуральні_числа",
+        "ділення_з_остачею"
+      ]
+    },
+    {
+      "id": "G81.math.109.01",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.09"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "ірраціональні_числа"
+      ]
+    },
+    {
+      "id": "G81.math.109.02",
+      "skills": [
+        "math.skill.number_representation",
+        "math.p.1.09"
+      ],
+      "primary_skill": "math.skill.number_representation",
+      "review_batch": 81,
+      "source_tags": [
+        "раціональні_числа"
       ]
     }
   ]

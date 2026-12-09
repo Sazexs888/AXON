@@ -135,7 +135,7 @@
           "4": "$29^\\circ=90^\\circ-61^\\circ$: кути паралелограма, прилеглі до однієї сторони, доповнюють один одного до $180^\\circ$, а не до $90^\\circ$."
         }
       },
-      "illustration_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Паралелограм ABCD з діагоналлю AC\"><rect width=\"360\" height=\"200\" fill=\"white\"/><path d=\"M45 150L110 55L315 55L250 150Z M45 150L315 55\" fill=\"none\" stroke=\"#26334a\" stroke-width=\"2\"/><text x=\"32\" y=\"165\">A</text><text x=\"100\" y=\"48\">B</text><text x=\"319\" y=\"49\">C</text><text x=\"252\" y=\"168\">D</text><text x=\"80\" y=\"143\">18°</text><text x=\"272\" y=\"83\">43°</text></svg>",
+      "illustration_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" role=\"img\" aria-label=\"Паралелограм ABCD з діагоналлю AC\"><rect width=\"360\" height=\"200\" fill=\"white\"/><path d=\"M45 150L110 55L315 55L250 150Z M45 150L315 55\" fill=\"none\" stroke=\"#26334a\" stroke-width=\"2\"/><text x=\"32\" y=\"165\">A</text><text x=\"100\" y=\"48\">B</text><text x=\"319\" y=\"49\">C</text><text x=\"252\" y=\"168\">D</text><text x=\"96\" y=\"145\" font-size=\"13\">18°</text><text x=\"272\" y=\"83\">43°</text></svg>",
       "illustration_alt": "Паралелограм ABCD із діагоналлю AC; кути CAD і ACD дорівнюють 18° та 43°."
     },
     {
@@ -1119,7 +1119,7 @@
           "2": "Для AK треба застосувати теорему Піфагора: його горизонтальна і вертикальна проєкції є катетами, а не сторонами квадрата."
         }
       },
-      "illustration_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Квадрат ABCD; K на BC, KC дорівнює 4 см; M — середина AK; NM дорівнює 6 см\"><rect width=\"360\" height=\"230\" fill=\"#fff\"/><path d=\"M90 25H250V185H90Z M90 105H250 M90 185L210 25\" fill=\"none\" stroke=\"#26334a\" stroke-width=\"2.5\"/><g fill=\"#172033\" font-family=\"Arial,sans-serif\" font-size=\"15\"><text x=\"72\" y=\"22\">B</text><text x=\"207\" y=\"18\">K</text><text x=\"254\" y=\"22\">C</text><text x=\"72\" y=\"205\">A</text><text x=\"254\" y=\"205\">D</text><text x=\"71\" y=\"110\">N</text><text x=\"167\" y=\"121\">M</text><text x=\"255\" y=\"110\">P</text><text x=\"216\" y=\"47\" font-size=\"13\">KC = 4 см</text><text x=\"105\" y=\"97\" font-size=\"13\">NM = 6 см</text></g></svg>",
+      "illustration_svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 230\" role=\"img\" aria-label=\"Квадрат ABCD; K на BC, KC дорівнює 4 см; M — середина AK; NM дорівнює 6 см\"><rect width=\"360\" height=\"230\" fill=\"#fff\"/><path d=\"M90 25H250V185H90Z M90 105H250 M90 185L210 25\" fill=\"none\" stroke=\"#26334a\" stroke-width=\"2.5\"/><g fill=\"#172033\" font-family=\"Arial,sans-serif\" font-size=\"15\"><text x=\"72\" y=\"22\">B</text><text x=\"207\" y=\"18\">K</text><text x=\"254\" y=\"22\">C</text><text x=\"72\" y=\"205\">A</text><text x=\"254\" y=\"205\">D</text><text x=\"71\" y=\"110\">N</text><text x=\"167\" y=\"121\">M</text><text x=\"255\" y=\"110\">P</text><text x=\"258\" y=\"40\" font-size=\"13\">KC = 4 см</text><text x=\"96\" y=\"95\" font-size=\"12\">NM = 6 см</text></g></svg>",
       "illustration_alt": "Квадрат ABCD; K лежить на BC, M — середина AK. Пряма NMP паралельна BC; на рисунку підписано KC=4 см і NM=6 см."
     },
     {

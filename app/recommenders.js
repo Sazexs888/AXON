@@ -6,6 +6,7 @@
 import {FORMS, countUk} from './core/plural.js';
 
 export const ALLOWED_RESEARCH_MODES = Object.freeze(['learn', 'mistakes', 'random20', 'topicQuiz', 'placement', 'lesson', 'diagnostic']);
+export const ALLOWED_UI_MODES = Object.freeze([...ALLOWED_RESEARCH_MODES, 'course']);
 export const RECOMMENDER_WINDOW_MS = 30 * 86400000;
 export const GRAPH_DECAY = 0.68;
 export const REVIEW_INTERVAL_DAYS = Object.freeze([3, 7, 14]);
@@ -100,17 +101,32 @@ export function masteryReviewStatus(attempts, topicId, mastery, nowMs) {
 
 const NOT_MASTERED = Object.freeze({mastered: false, due: true, dueAt: 0, intervalDays: 0});
 
-function masteryReviewStatusFromRows(rows, mastery, nowMs) {
-  if (Number(mastery?.n || 0) < MASTERY_STREAK || Number(mastery?.p || 0) < MASTERY_P) return {...NOT_MASTERED};
+export function isTopicMasteredFromRows(rows, mastery) {
+  if (Number(mastery?.n || 0) < 4 || Number(mastery?.p || 0) < MASTERY_P) return false;
   const correctCount = rows.filter(row => row.correct === true).length;
-  if (rows.length >= 5 && correctCount / rows.length < 0.6) return {...NOT_MASTERED};
+  if (rows.length >= 5 && correctCount / rows.length < 0.6) return false;
+  const recent5 = rows.slice(-5);
+  const recent5Correct = recent5.filter(row => row.correct === true).length;
+  if (recent5Correct < 4) return false;
+  const last2 = rows.slice(-2);
+  return last2.length >= 2 && last2.every(row => row.correct === true);
+}
+
+export function isTopicMastered(attempts, topicId, mastery) {
+  const rows = chronological((Array.isArray(attempts) ? attempts : []).filter(a => a.topic === topicId && isResearchAttempt(a)));
+  return isTopicMasteredFromRows(rows, mastery);
+}
+
+function masteryReviewStatusFromRows(rows, mastery, nowMs) {
+  if (!isTopicMasteredFromRows(rows, mastery)) return {...NOT_MASTERED};
   let runStart = rows.length;
   while (runStart > 0 && rows[runStart - 1].correct === true) runStart--;
   const run = rows.slice(runStart);
-  if (run.length < MASTERY_STREAK) return {...NOT_MASTERED};
+  if (run.length < 2) return {...NOT_MASTERED};
+  const anchorIdx = Math.min(run.length - 1, 3);
   let stage = 0;
-  let dueAt = Number(run[MASTERY_STREAK - 1].timestamp || 0) + REVIEW_INTERVAL_DAYS[0] * DAY_MS;
-  for (const row of run.slice(MASTERY_STREAK)) {
+  let dueAt = Number(run[anchorIdx].timestamp || 0) + REVIEW_INTERVAL_DAYS[0] * DAY_MS;
+  for (const row of run.slice(anchorIdx + 1)) {
     const at = Number(row.timestamp || 0);
     if (at < dueAt) continue; // an early extra answer is not a review
     stage = Math.min(stage + 1, REVIEW_INTERVAL_DAYS.length - 1);

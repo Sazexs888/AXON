@@ -3,7 +3,7 @@
 const topicCache = new WeakMap();
 
 function topicIndex(content) {
-  const signature = content.subjects.map(subject => `${subject.id}:${subject.topics.length}`).join('|');
+  const signature = content.subjects.map(subject => `${subject.id}:${subject.topics.length}:${subject.topics.filter(t => Boolean(t.lesson)).length}`).join('|');
   let cached = topicCache.get(content);
   if (!cached || cached.signature !== signature) {
     const list = content.subjects.flatMap(subject => subject.topics.map(topic => ({...topic, subjectId: subject.id, subjectTitle: subject.title, subjectIcon: subject.icon, color: subject.color})));

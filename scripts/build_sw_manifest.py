@@ -14,15 +14,40 @@ END = '// END GENERATED PRECACHE'
 
 
 def precache_paths() -> list[str]:
-    # Licences and notes are kept in the repository but are not needed offline.
-    runtime = lambda path: path.is_file() and path.suffix.lower() not in {'.md', '.txt'} and path.name != 'LICENSE'
+    # Keep initial precache under 4 MB: shell + core math/vocab data; course lessons,
+    # extra subjects, non-default fonts, teacher tools, and math_items.json cache on demand.
+    katex_core = {
+        'KaTeX_Main-Regular.woff2',
+        'KaTeX_Main-Bold.woff2',
+        'KaTeX_Math-Italic.woff2',
+        'KaTeX_AMS-Regular.woff2',
+        'KaTeX_Size1-Regular.woff2',
+        'KaTeX_Size2-Regular.woff2',
+    }
+    def runtime(path: Path) -> bool:
+        if not path.is_file() or path.suffix.lower() in {'.md', '.txt'} or path.name == 'LICENSE':
+            return False
+        rel = path.relative_to(ROOT / 'app').as_posix()
+        if rel == 'teacher.html' or rel.startswith('teacher/'):
+            return False
+        if rel.startswith('vendor/fonts/') and path.suffix.lower() == '.woff2':
+            return path.parent.name in {'inter', 'literata'}
+        if rel.startswith('assistant/pets/') and path.suffix.lower() == '.json' and path.name != 'atomik.json':
+            return False
+        if rel.startswith('vendor/katex/fonts/') and path.name not in katex_core:
+            return False
+        return True
     app_files = sorted(path for path in (ROOT / 'app').rglob('*') if runtime(path))
     paths = ['./'] + [f'./{path.relative_to(ROOT / "app").as_posix()}' for path in app_files]
-    data_files = [ROOT / 'data/seed_content.json', ROOT / 'data/english/vocab_1000.json', ROOT / 'data/generated/math_items.json']
-    data_files.extend(sorted((ROOT / 'data/course').rglob('*')))
+    data_files = [
+        ROOT / 'data/seed_content.json',
+        ROOT / 'data/generated/math_items.json',
+        ROOT / 'data/english/vocab_1000.json',
+        ROOT / 'data/course/index.json',
+    ]
     data_files.extend(sorted((ROOT / 'data/reference').glob('*.json')))
-    for subject in ('math', 'ukrainian', 'history', 'english'):
-        data_files.extend(sorted((ROOT / 'data/official' / subject).glob('*.json')))
+    data_files.extend(sorted((ROOT / 'data/course').glob('*/syllabus.json')))
+    data_files.extend(sorted((ROOT / 'data/official/math').glob('*.json')))
     paths.extend(f'../data/{path.relative_to(ROOT / "data").as_posix()}' for path in data_files if path.is_file())
     return list(dict.fromkeys(paths))
 

@@ -2,8 +2,12 @@
 // (live getters/setters defined in app.js), so behaviour is unchanged.
 import {replayAttempts, pluralUk, hasPurpose, randomSample, confidenceLabel, activitySummary, selectCardSession, DEFAULT_RECOMMENDER} from '../model.js';
 import {masteryPercent, escapeHTML, percent, $, escapeAttr, $$, emptyStateMarkup, showToast, resultRing} from '../dom.js';
-import {dashboardRecommendations} from '../recommenders.js';
+import {dashboardRecommendations, isTopicMastered} from '../recommenders.js';
 import {EXAM_DRAFT_KEY} from '../session_draft.js';
+
+// Re-writing identical hero text creates a new paint and a late LCP; only touch the DOM on change.
+function setTextIfChanged(el, value) { if (el.textContent !== value) el.textContent = value; }
+function setHTMLIfChanged(el, html) { const t = document.createElement('template'); t.innerHTML = html; if (el.innerHTML !== t.innerHTML) el.innerHTML = html; }
 
 export function createDashboard(ctx) {
   function masteryDeltaMarkup(topicIds, startedAt) {
@@ -31,14 +35,16 @@ export function createDashboard(ctx) {
       row.before += run.initialStates.get(skill.id) ?? ctx.bkt.p_init;
       row.after += run.states.get(skill.id) ?? ctx.bkt.p_init;
       row.skills++;
-      row.observed += run.evidence.get(skill.id) || 0;
       rows.set(skill.topic, row);
     }
-    const eligible = [...rows].filter(([, row]) => row.observed >= 3);
-    if (!eligible.length) return '<section class="mastery-delta"><h3>Зміна оцінки тем</h3><p>Замало даних: під час цієї діагностики потрібно щонайменше 3 відповіді на тему.</p></section>';
+    for (const [topicId, row] of rows) {
+      row.observed = run.topicQuestions?.get(topicId)?.size || 0;
+    }
+    const eligible = [...rows].filter(([, row]) => row.observed >= 2);
+    if (!eligible.length) return '<section class="mastery-delta"><h3>Зміна оцінки тем</h3><p>Замало даних: під час цієї діагностики потрібно щонайменше 2 запитання на тему.</p></section>';
     return `<section class="mastery-delta"><h3>Зміна оцінки тем</h3><p>Власні оцінки діагностичної моделі до та після відповідей, не доказ причинного ефекту навчання.</p><ul>${eligible.map(([id,row]) => {
       const before = row.before / row.skills, after = row.after / row.skills, delta = Math.round((after - before) * 100);
-      return `<li><b>${escapeHTML(ctx.topicById(id)?.title || id)}</b>: ${percent(before)}% → ${percent(after)}% (${delta > 0 ? '+' : ''}${delta} в. п.; ${row.observed} ${pluralUk(row.observed, ['відповідь', 'відповіді', 'відповідей'])})</li>`;
+      return `<li><b>${escapeHTML(ctx.topicById(id)?.title || id)}</b>: ${percent(before)}% → ${percent(after)}% (${delta > 0 ? '+' : ''}${delta} в. п.; ${row.observed} ${pluralUk(row.observed, ['запитання', 'запитання', 'запитань'])})</li>`;
     }).join('')}</ul></section>`;
   }
 
@@ -135,7 +141,7 @@ export function createDashboard(ctx) {
     $('#question-prompt').textContent = correct === total ? 'Базову перевірку пройдено' : 'Маршрут завершено — тему можна ще потренувати';
     $('#answer-list').innerHTML = '';
     const feedback = $('#answer-feedback'); feedback.hidden = false; feedback.className = 'answer-feedback';
-    feedback.innerHTML = `${resultRing(correct, total, 'Коротка перевірка')}${masteryDeltaMarkup([route?.topicId], route?.startedAt || ctx.session.started)}<p>${correct === total ? 'Гарна робота. Базовий маршрут завершено.' : 'Це не діагноз. Переглянь пояснення й повтори тему у зручному темпі.'}</p>${correct === total && officialAvailable && mastery.n >= 3 && mastery.p >= 0.8 ? `<button class="primary-button" data-official-topic="${escapeHTML(topic.id)}">Спробувати завдання рівня НМТ →</button>` : ''}${topic?.lesson ? `<button class="lesson-link" data-open-lesson="${escapeHTML(topic.id)}">Повернутися до уроку</button>` : ''}<button class="lesson-link" data-weak-topic="${escapeHTML(topic?.id || '')}">Ще 5 завдань</button>`;
+    feedback.innerHTML = `${resultRing(correct, total, 'Коротка перевірка')}${masteryDeltaMarkup([route?.topicId], route?.startedAt || ctx.session.started)}<p>${correct === total ? 'Гарна робота. Базовий маршрут завершено.' : 'Це не діагноз. Переглянь пояснення й повтори тему у зручному темпі.'}</p>${correct === total && officialAvailable && isTopicMastered(ctx.state.attempts, topic.id, mastery) ? `<button class="primary-button" data-official-topic="${escapeHTML(topic.id)}">Спробувати завдання рівня НМТ →</button>` : ''}${topic?.lesson ? `<button class="lesson-link" data-open-lesson="${escapeHTML(topic.id)}">Повернутися до уроку</button>` : ''}<button class="lesson-link" data-weak-topic="${escapeHTML(topic?.id || '')}">Ще 5 завдань</button>`;
     $('#submit-answer').hidden = true; $('#next-question').hidden = false; $('#next-question').textContent = 'Повернутися на сьогодні';
     ctx.updateSessionPanel(); renderLearningRoute();
   }
@@ -159,6 +165,14 @@ export function createDashboard(ctx) {
     const now = Date.now();
     if (ctx.recommendationCache.key !== key || now - ctx.recommendationCache.at > 30000) ctx.recommendationCache = {key, at: now, value: dashboardRecommendations(ctx.state.recommenderVariant ?? DEFAULT_RECOMMENDER, topics, attempts, ctx.bkt, now, limit)};
     return ctx.recommendationCache.value;
+  }
+
+  function nextStep() {
+    const resumeTopic = ctx.state.zeroRoute && ctx.topicById(ctx.state.zeroRoute.topicId);
+    if (resumeTopic) {
+      return {...resumeTopic, id: resumeTopic.id, title: resumeTopic.title, subjectTitle: resumeTopic.subjectTitle, reason: 'активний маршрут із нуля', observations: ctx.getMastery(resumeTopic).n, confidence: confidenceLabel(ctx.getMastery(resumeTopic).n)};
+    }
+    return nextFocusTopics(1)[0] || null;
   }
 
   function nextFocusTopics(limit = 1) {
@@ -208,34 +222,34 @@ export function createDashboard(ctx) {
       nextAction.removeAttribute('data-zero-resume');
       nextAction.dataset.page = 'subjects';
       if (resumeTopic) {
-        nextTitle.textContent = `Продовжити: ${resumeTopic.title}`;
-        nextCopy.textContent = `Збережений маршрут: крок «${ctx.state.zeroRoute.stage === 'lesson' ? 'урок' : ctx.state.zeroRoute.stage === 'base' ? 'базові завдання' : 'коротка перевірка'}».`;
+        setTextIfChanged(nextTitle, `Продовжити: ${resumeTopic.title}`);
+        setTextIfChanged(nextCopy, `Збережений маршрут: крок «${ctx.state.zeroRoute.stage === 'lesson' ? 'урок' : ctx.state.zeroRoute.stage === 'base' ? 'базові завдання' : 'коротка перевірка'}».`);
         nextAction.removeAttribute('data-page');
         nextAction.setAttribute('data-zero-resume', '');
-        nextAction.innerHTML = 'Продовжити маршрут <span aria-hidden="true">↗</span>';
+        setHTMLIfChanged(nextAction, 'Продовжити маршрут <span aria-hidden="true">↗</span>');
       } else if (nextTopic) {
-        nextTitle.textContent = `Наступний крок: ${nextTopic.title}`;
-        nextCopy.textContent = `${nextTopic.subjectTitle} · ${nextTopic.reason}. Це навчальна підказка за попередніми відповідями, не діагноз.`;
+        setTextIfChanged(nextTitle, `Наступний крок: ${nextTopic.title}`);
+        setTextIfChanged(nextCopy, `${nextTopic.subjectTitle} · ${nextTopic.reason}. Це навчальна підказка за попередніми відповідями, не діагноз.`);
         nextAction.removeAttribute('data-page');
         nextAction.dataset.routeTopic = nextTopic.id;
-        nextAction.innerHTML = 'Вивчити тему з нуля <span aria-hidden="true">↗</span>';
+        setHTMLIfChanged(nextAction, 'Вивчити тему з нуля <span aria-hidden="true">↗</span>');
       } else {
         // No answers yet: the honest first step is the entry check, not a guessed topic.
         const chosen = Array.isArray(ctx.state.selectedSubjects) && ctx.state.selectedSubjects.length ? ctx.state.selectedSubjects : ['math'];
         if (chosen.includes('math')) {
-          nextTitle.textContent = 'Почни з вхідної перевірки';
-          nextCopy.textContent = '15 коротких завдань з математики (≈10 хв) покажуть, з якої теми почати. Це не оцінка — лише старт маршруту.';
+          setTextIfChanged(nextTitle, 'Почни з вхідної перевірки');
+          setTextIfChanged(nextCopy, '14 коротких завдань з математики (≈10 хв) покажуть, з якої теми почати. Це не оцінка — лише старт маршруту.');
           delete nextAction.dataset.subject;
           nextAction.dataset.page = 'placement';
-          nextAction.innerHTML = 'Перевірити знання <span aria-hidden="true">↗</span>';
+          setHTMLIfChanged(nextAction, 'Перевірити знання <span aria-hidden="true">↗</span>');
         } else {
           // The entry check is math-only: for other subjects start from the subject's own hub.
           const first = ctx.getSubject(chosen[0]);
-          nextTitle.textContent = `Почни з предмета «${first?.title || 'обраний предмет'}»`;
-          nextCopy.textContent = 'Обери урок з нуля, тематичну добірку або пробний варіант — прогрес почне накопичуватися з перших відповідей.';
+          setTextIfChanged(nextTitle, `Почни з предмета «${first?.title || 'обраний предмет'}»`);
+          setTextIfChanged(nextCopy, 'Обери урок з нуля, тематичну добірку або пробний варіант — прогрес почне накопичуватися з перших відповідей.');
           nextAction.removeAttribute('data-page');
           nextAction.dataset.subject = chosen[0];
-          nextAction.innerHTML = 'Відкрити предмет <span aria-hidden="true">↗</span>';
+          setHTMLIfChanged(nextAction, 'Відкрити предмет <span aria-hidden="true">↗</span>');
         }
       }
     }
@@ -245,7 +259,11 @@ export function createDashboard(ctx) {
     if (placementSummary) {
       placementSummary.hidden = !placementResult;
       if (placementResult) {
-        const suggested = (placementResult.suggested || []).map(ctx.topicById).filter(Boolean);
+        const unified = nextStep();
+        const orderedSuggested = unified && placementResult.suggested?.includes(unified.id)
+          ? [unified.id, ...placementResult.suggested.filter(id => id !== unified.id)]
+          : (placementResult.suggested || []);
+        const suggested = orderedSuggested.map(ctx.topicById).filter(Boolean);
         const date = new Date(Number(placementResult.at) || Date.now()).toLocaleDateString('uk-UA');
         placementSummary.innerHTML = `<div class="eyebrow">ОСТАННЯ ВХІДНА ДІАГНОСТИКА · ${date}</div><h3>${suggested.length ? 'Рекомендований наступний крок' : 'Результат збережено'}</h3>${suggested.length ? `<div class="recommendation-list">${suggested.slice(0,3).map((topic, index)=>`<div class="recommendation-row"><span class="recommendation-badge" aria-hidden="true">${index + 1}</span><span class="recommendation-copy"><b>${escapeHTML(topic.title)}</b><small>${escapeHTML(topic.subjectTitle)}</small></span><span class="recommendation-actions"><button class="recommendation-cta" data-weak-topic="${escapeAttr(topic.id)}">5 завдань →</button><button class="lesson-link" data-open-lesson="${escapeAttr(topic.id)}">Урок</button></span></div>`).join('')}</div>${suggested.length > 3 ? `<p class="muted">Також були помилки: ${suggested.slice(3).map(topic => escapeHTML(topic.title)).join(', ')}.</p>` : ''}` : '<p class="muted">У перевірених навичках не знайдено тем для термінового повторення. Частина програми може бути ще не перевірена.</p>'}<button class="text-button" data-page="placement">Пройти діагностику знову →</button>`;
       }
@@ -255,14 +273,14 @@ export function createDashboard(ctx) {
     ctx.renderSubjectCards();
     const topics = ctx.allTopics();
     const checked = topics.filter(t => ctx.getMastery(t).n >= 3).length;
-    const learned = topics.filter(t => { const m = ctx.getMastery(t); return m.n >= 3 && m.p >= 0.7; }).length;
+    const learned = topics.filter(t => isTopicMastered(ctx.state.attempts, t.id, ctx.getMastery(t))).length;
     const activity = activitySummary(ctx.state.attempts, new Date(), ctx.state.studyEvents);
     const weekMinutes = Math.floor(activity.weekSeconds.reduce((sum, seconds) => sum + seconds, 0) / 60);
     const todayMinutes = Math.floor(activity.todaySeconds / 60);
     const todayKey = ctx.localDayKey();
     const todayAnswers = ctx.state.attempts.filter(a => {
       const timestamp = Number(a.timestamp);
-      return Number.isFinite(timestamp) && ctx.localDayKey(new Date(timestamp)) === todayKey;
+      return Number.isFinite(timestamp) && !['placement', 'diagnostic'].includes(a.mode) && ctx.localDayKey(new Date(timestamp)) === todayKey;
     }).length;
     const todaySummary = $('#today-summary');
     if (todaySummary) todaySummary.textContent = todayAnswers
@@ -300,7 +318,7 @@ export function createDashboard(ctx) {
     ctx.renderActivityAndAchievements();
     const today = ctx.localDayKey();
     const cardSessionSize = selectCardSession(ctx.allFlashcards(), ctx.state.cardSchedule, ctx.state.newCardsSeen[today] || [], ctx.state.cardNewLimit).cards.length;
-    const recommendedToday = nextFocusTopics(1)[0];
+    const recommendedToday = nextStep();
     const topicTodayStats = topicId => ctx.state.attempts.filter(attempt => {
       const timestamp = Number(attempt.timestamp);
       return Number.isFinite(timestamp) && ctx.localDayKey(new Date(timestamp)) === todayKey

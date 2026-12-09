@@ -12,7 +12,7 @@ function renderQuestionResponse(item) {
     const svg = parsed.documentElement;
     if (svg.localName !== 'svg' || parsed.querySelector('parsererror')) return '';
     const tags = new Set(['svg','g','path','rect','line','polyline','circle','ellipse','text','title','desc','polygon']);
-    const attrs = new Set(['xmlns','viewBox','width','height','x','y','cx','cy','r','rx','ry','x1','x2','y1','y2','d','points','fill','stroke','stroke-width','stroke-dasharray','transform','text-anchor','font-size','font-family','aria-label','role']);
+    const attrs = new Set(['xmlns','viewBox','preserveAspectRatio','width','height','x','y','cx','cy','r','rx','ry','x1','x2','y1','y2','d','points','fill','stroke','stroke-width','stroke-dasharray','stroke-linecap','stroke-linejoin','transform','text-anchor','font-size','font-family','aria-label','role']);
     for (const node of [svg, ...svg.querySelectorAll('*')]) {
       if (!tags.has(node.localName)) { node.remove(); continue; }
       for (const attribute of [...node.attributes]) if (!attrs.has(attribute.name) || /^on/i.test(attribute.name) || /url\s*\(/i.test(attribute.value)) node.removeAttribute(attribute.name);
@@ -31,8 +31,11 @@ function renderQuestionResponse(item) {
     const svg = safeInlineSvg(illustrationMarkup);
     const alt = item.illustration_alt || stimulus?.illustration_alt || 'Схематичний рисунок';
     stimulusBox.innerHTML = (stimulus ? '<summary>' + escapeHTML(stimulus.title || 'Матеріал до завдання') + '</summary><div>' + escapeHTML(stimulus.body) + '</div>' : '<summary>Рисунок до завдання</summary>') +
-      (svg ? '<figure class="question-figure">' + svg + '<figcaption>' + escapeHTML(alt) + ' <button type="button" class="diagram-zoom-button" data-zoom-question>Збільшити рисунок</button></figcaption></figure>' : '');
-    stimulusBox.querySelector('[data-zoom-question]')?.addEventListener('click', event => openQuestionImage(svg, alt, event.currentTarget));
+      (svg ? '<figure class="question-figure"><div class="question-figure-canvas" data-zoom-question role="button" tabindex="0" title="Натисни, щоб збільшити рисунок">' + svg + '</div><figcaption>' + escapeHTML(alt) + ' <button type="button" class="diagram-zoom-button" data-zoom-question>🔍 Збільшити</button></figcaption></figure>' : '');
+    stimulusBox.querySelectorAll('[data-zoom-question]').forEach(el => {
+      el.addEventListener('click', event => openQuestionImage(svg, alt, event.currentTarget));
+      if (el.getAttribute('role') === 'button') el.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openQuestionImage(svg, alt, el); } });
+    });
     stimulusBox.open = Boolean(illustrationMarkup) || Boolean(inlineText);
   } else { stimulusBox.hidden = true; stimulusBox.innerHTML = ''; }
   if (type === 'short_answer') {

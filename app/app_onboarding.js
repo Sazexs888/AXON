@@ -9,28 +9,52 @@ export function createOnboarding(ctx) {
     showToast(message);
   }
 
+  function syncOnboardingButtons() {
+    const last = ctx.onboardingStep === ctx.ONBOARDING_STEPS.length - 1;
+    if (!last) return;
+    const hasMath = $$('[data-onboarding-subject]:checked').some(input => input.dataset.onboardingSubject === 'math');
+    const toPlace = $('#onboarding-to-placement');
+    const toSubj = $('#onboarding-to-subjects');
+    if (toPlace) toPlace.hidden = !hasMath;
+    if (toSubj) {
+      toSubj.hidden = false;
+      toSubj.textContent = hasMath ? 'Обрати предмет' : 'Почати навчання →';
+      toSubj.classList.toggle('primary-button', !hasMath);
+      toSubj.classList.toggle('secondary-button', hasMath);
+    }
+  }
+
   function renderOnboardingStep(step = ctx.onboardingStep) {
     ctx.onboardingStep = Math.max(0, Math.min(ctx.ONBOARDING_STEPS.length - 1, step));
     const row = ctx.ONBOARDING_STEPS[ctx.onboardingStep];
-    $('#first-run-step').textContent = `Крок ${ctx.onboardingStep + 1} з ${ctx.ONBOARDING_STEPS.length}`;
+    // Only touch text that changed: rewriting the pre-painted step 1 made it a new, late LCP candidate.
+    const setText = (el, value) => { if (el && el.textContent !== value) el.textContent = value; };
+    setText($('#first-run-step'), `Крок ${ctx.onboardingStep + 1} з ${ctx.ONBOARDING_STEPS.length}`);
     const brand = $('#first-run-brand'); if (brand) brand.hidden = ctx.onboardingStep !== 0;
-    $('#first-run-title').textContent = row.title;
-    $('#first-run-copy').textContent = row.copy;
+    setText($('#first-run-title'), row.title);
+    setText($('#first-run-copy'), row.copy);
     const last = ctx.onboardingStep === ctx.ONBOARDING_STEPS.length - 1;
     $('#onboarding-preferences').hidden = !last;
     if (last) {
       $('#onboarding-exam-date').value = ctx.state.planner.examDate || '';
       $('#onboarding-target-score').value = ctx.state.planner.targetScore || '';
-      $$('[data-onboarding-subject]').forEach(input => { input.checked = (ctx.state.selectedSubjects || []).includes(input.dataset.onboardingSubject); });
+      $$('[data-onboarding-subject]').forEach(input => {
+        input.checked = (ctx.state.selectedSubjects || []).includes(input.dataset.onboardingSubject);
+        if (!input.dataset.syncBound) {
+          input.dataset.syncBound = '1';
+          input.addEventListener('change', syncOnboardingButtons);
+        }
+      });
     }
     $('#onboarding-next').hidden = last;
     // A way back to re-read the previous step (there was only «Далі» or «Пропустити»).
     if ($('#onboarding-back')) $('#onboarding-back').hidden = ctx.onboardingStep === 0;
     $('#onboarding-to-placement').hidden = !last;
     $('#onboarding-to-subjects').hidden = !last;
+    syncOnboardingButtons();
     showOnboardingError('');
     // Enter continues the tour instead of skipping it: focus the primary action.
-    requestAnimationFrame(() => (last ? $('#onboarding-to-placement') : $('#onboarding-next'))?.focus({preventScroll: true}));
+    requestAnimationFrame(() => (last ? ($('#onboarding-to-placement').hidden ? $('#onboarding-to-subjects') : $('#onboarding-to-placement')) : $('#onboarding-next'))?.focus({preventScroll: true}));
   }
 
   function showOnboardingError(message, field = null) {
@@ -72,6 +96,9 @@ export function createOnboarding(ctx) {
     $('#first-run-dialog').close();
     document.body.classList.remove('onboarding-open');
     if (page === 'subjects' && ctx.state.selectedSubjects.length === 1) { void ctx.openSubjectHub(ctx.state.selectedSubjects[0]); return; }
+    // Skipping the welcome from a deep link (e.g. #/exam-library shared by a teacher) keeps that screen.
+    const linked = /^#\/?([^/?]+)/.exec(location.hash)?.[1];
+    if (skip && linked && linked !== 'home') return;
     if (page) ctx.navigate(page);
   }
 

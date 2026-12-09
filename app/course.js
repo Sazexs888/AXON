@@ -34,7 +34,13 @@ export function courseAssetUrl(asset, base = import.meta.url) {
   return match ? new URL(`../data/course/${match[1]}`, base).href : '';
 }
 
-export function createCourse({root, getState, saveState, onProgress = () => {}, onSubjectChange = () => {}}) {
+export function canCompleteLesson(lesson, p) {
+  const total = Array.isArray(lesson?.mini_test) ? lesson.mini_test.length : 0;
+  if (!total) return true;
+  return p?.quizCorrect != null && Number(p.quizCorrect) >= Math.ceil(total * 0.8);
+}
+
+export function createCourse({root, getState, saveState, recordAnswer = null, onProgress = () => {}, onSubjectChange = () => {}}) {
   let subjectId = 'math';
   let syllabus = null;
   let availableIds = new Set();
@@ -114,11 +120,13 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
 
   async function getLesson(id) {
     if (lessonCache.has(id)) return lessonCache.get(id);
-    const response = await fetch(urlFor(`../data/course/${subjectId}/${id}.json`), {cache: 'no-cache'});
-    if (!response.ok) return null;
-    const lesson = normalizeLesson(await response.json());
-    lessonCache.set(id, lesson);
-    return lesson;
+    try {
+      const response = await fetch(urlFor(`../data/course/${subjectId}/${id}.json`), {cache: 'no-cache'});
+      if (!response.ok) return null;
+      const lesson = normalizeLesson(await response.json());
+      lessonCache.set(id, lesson);
+      return lesson;
+    } catch { return null; }
   }
 
   function render() {
@@ -151,30 +159,48 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
     const duePanel = due.length ? `<section class="course-due-panel panel"><div><div class="eyebrow">ЧАС ПОВТОРИТИ</div><h2>${due.length} ${pluralUk(due.length, ['урок чекає', 'уроки чекають', 'уроків чекають'])} на повторення</h2></div><ul>${due.map(id => `<li><span>${esc(lessonCache.get(id).title)}</span><button class="course-open-button" data-course-open="${esc(id)}">Відкрити урок →</button></li>`).join('')}</ul></section>` : '';
     const entry = getState().courseProgress?.[`course-entry.${subjectId}`];
     const entrySummary = entry?.completedAt ? `<p class="course-entry-result">Вхідна перевірка: ${entry.quizCorrect} із ${entry.quizTotal || 10}. Рекомендований урок: ${esc(lessonCache.get(entry.note)?.title || 'переглянь план курсу')}.</p>` : '<p class="muted">Перевірка допоможе обрати стартовий урок. Це не оцінка й не блокує доступ до інших тем.</p>';
-    root.innerHTML = `<div class="course-layout"><div class="page-intro"><div class="eyebrow">КУРС</div><h1 id="course-page-title">Освоїти з нуля</h1><p class="muted">Послідовні уроки з поясненнями, прикладами й короткими перевірками. Матеріали ще проходять перевірку вчителем — якщо помітиш неточність, напиши нам.</p><label class="course-subject-select">Предмет<select data-course-subject>${SUBJECTS.map(id => `<option value="${id}" ${id === subjectId ? 'selected' : ''}>${TITLES[id]}</option>`).join('')}</select></label></div>${total ? `<section class="course-entry panel"><div><div class="eyebrow">З ЧОГО ПОЧАТИ</div><h2>Коротка вхідна перевірка</h2>${entrySummary}</div><button class="secondary-button" data-course-action="entry-start">${entry?.completedAt ? 'Пройти ще раз' : 'Перевірити знання →'}</button></section>` : `<section class="course-entry panel"><div><div class="eyebrow">З ЧОГО ПОЧАТИ</div><h2>Коротка вхідна перевірка</h2><p class="muted">З’явиться, коли будуть готові уроки й запитання для цього предмета.</p></div><button class="secondary-button" disabled>Ще готується</button></section>`}<section class="course-progress-card panel"><div><span class="eyebrow">ТВІЙ РУХ</span><strong>${complete} із ${total}</strong><span>доступних уроків пройдено</span></div><div><strong>${pending}</strong><span>${pluralUk(pending, ['урок можна продовжити', 'уроки можна продовжити', 'уроків можна продовжити'])}</span></div></section>${duePanel}<p class="course-draft-note">Зараз у курсі ${total} ${pluralUk(total, ['готовий урок', 'готові уроки', 'готових уроків'])} з ${OF_SUBJECT[subjectId]}.</p>${cards}<p class="course-disclaimer">Курс допомагає організувати підготовку, але не обіцяє конкретного результату. Він зберігає поступ на цьому пристрої.</p></div>`;
+    root.innerHTML = `<div class="course-layout"><div class="page-intro"><div class="eyebrow">КУРС</div><h1 id="course-page-title">Освоїти з нуля</h1><p class="muted">Послідовні уроки з поясненнями, прикладами й короткими перевірками. Матеріали ще проходять перевірку вчителем — якщо помітиш неточність, напиши нам.</p><label class="course-subject-select">Предмет<select data-course-subject>${SUBJECTS.map(id => `<option value="${id}" ${id === subjectId ? 'selected' : ''}>${TITLES[id]}</option>`).join('')}</select></label></div>${total ? `<section class="course-entry panel"><div><div class="eyebrow">З ЧОГО ПОЧАТИ</div><h2>Коротка вхідна перевірка</h2>${entrySummary}</div><button class="secondary-button" data-course-action="entry-start">${entry?.completedAt ? 'Пройти ще раз' : 'Перевірити знання →'}</button></section>` : `<section class="course-entry panel"><div><div class="eyebrow">З ЧОГО ПОЧАТИ</div><h2>Коротка вхідна перевірка</h2><p class="muted">З’явиться, коли будуть готові уроки й запитання для цього предмета.</p></div><button class="secondary-button" disabled>Ще готується</button></section>`}<section class="course-progress-card panel"><div><span class="eyebrow">ТВІЙ РУХ</span><strong>${complete} із ${total}</strong><span>доступних уроків пройдено</span></div><div>${pending ? `<strong>${pending}</strong><span>${pluralUk(pending, ['урок можна продовжити', 'уроки можна продовжити', 'уроків можна продовжити'])}</span>` : `<strong>${Math.max(0, total - complete)}</strong><span>${pluralUk(Math.max(0, total - complete), ['урок попереду', 'уроки попереду', 'уроків попереду'])}</span>`}</div></section>${duePanel}<p class="course-draft-note">Зараз у курсі ${total} ${pluralUk(total, ['готовий урок', 'готові уроки', 'готових уроків'])} з ${OF_SUBJECT[subjectId]}.</p>${cards}<p class="course-disclaimer">Курс допомагає організувати підготовку, але не обіцяє конкретного результату. Він зберігає поступ на цьому пристрої.</p></div>`;
   }
 
   function renderReader(lesson, p) {
     const theory = (lesson.theory || []).map(section => `<section class="course-theory-section">${section.heading ? `<h2>${esc(section.heading)}</h2>` : ''}${String(section.text || '').split(/\n\n+/).map(paragraph => `<p>${esc(paragraph)}</p>`).join('')}</section>`).join('');
-    const stimulus = lesson.stimulus ? `<section class="course-stimulus"><h2>${esc(lesson.stimulus.title || 'Текст для читання')}</h2><p>${esc(lesson.stimulus.text || '')}</p><small>${esc(lesson.stimulus.attribution || '')}</small></section>` : '';
+    const stimulus = lesson.stimulus ? `<section id="course-sec-stimulus" class="course-stimulus"><h2>${esc(lesson.stimulus.title || 'Текст для читання')}</h2><p>${esc(lesson.stimulus.text || '')}</p><small>${esc(lesson.stimulus.attribution || '')}</small></section>` : '';
     const dates = (lesson.key_dates || []).map(row => {
       if (typeof row === 'string') { const [when, ...rest] = row.split(' — '); return rest.length ? `<li><b>${esc(when)}</b> — ${esc(rest.join(' — '))}</li>` : `<li>${esc(row)}</li>`; }
       return row && (row.date || row.year) ? `<li><b>${esc(row.date || row.year)}</b> — ${esc(row.event || row.text || '')}</li>` : '';
     }).join('');
-    const examples = (lesson.worked_examples || []).map(example => `<article class="course-example"><h3>${esc(example.title)}</h3>${example.steps?.length ? `<ol>${example.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}${example.answer ? `<p><b>Відповідь:</b> ${esc(example.answer)}</p>` : ''}${example.check ? `<p><b>Перевірка:</b> ${esc(example.check)}</p>` : ''}</article>`).join('');
+    const examples = (lesson.worked_examples || []).map(example => {
+      const heading = example.title || example.prompt || 'Приклад';
+      const ans = example.answer || example.solution || '';
+      const note = example.check || example.explanation || '';
+      return `<article class="course-example"><h3>${esc(heading)}</h3>${example.steps?.length ? `<ol>${example.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol>` : ''}${ans ? `<p><b>Відповідь:</b> ${esc(ans)}</p>` : ''}${note ? `<p><b>Пояснення:</b> ${esc(note)}</p>` : ''}</article>`;
+    }).join('');
     const traps = (lesson.common_traps || []).map(row => `<li><b>${esc(row.trap)}</b>${row.fix ? ` ${esc(row.fix)}` : ''}</li>`).join('');
     const questions = (lesson.mini_test || []).map((item, index) => `<fieldset class="course-question"><legend>${index + 1}. ${esc(item.prompt)}</legend>${(item.choices || []).map((choice, i) => `<label><input type="radio" name="course-q-${index}" value="${i}"><span>${esc(choice)}</span></label>`).join('')}</fieldset>`).join('');
     const summary = (lesson.summary || []).map(item => `<li>${esc(typeof item === 'string' ? item : item.text || item.point || '')}</li>`).join('');
     const cards = (lesson.cards || []).map((card, index) => `<details class="course-flashcard"><summary>${esc(card.front)}</summary><div><p>${esc(card.back)}</p><div class="course-card-ratings"><button class="text-button" data-course-card-rating="unknown" data-card-index="${index}">Потрібно повторити</button><button class="text-button" data-course-card-rating="known" data-card-index="${index}">Знаю → повторити пізніше</button></div></div></details>`).join('');
+    const tocItems = [
+      theory ? ['course-sec-theory', 'Теорія'] : null,
+      dates ? ['course-sec-dates', 'Ключові дати'] : null,
+      stimulus ? ['course-sec-stimulus', 'Текст'] : null,
+      examples ? ['course-sec-examples', 'Приклади'] : null,
+      traps ? ['course-sec-traps', 'Пастки'] : null,
+      questions ? ['course-sec-quiz', 'Перевірка'] : null,
+      summary ? ['course-sec-summary', 'Коротко'] : null,
+      cards ? ['course-sec-cards', 'Картки'] : null,
+    ].filter(Boolean);
+    const tocMarkup = tocItems.length > 1
+      ? `<nav class="course-toc" aria-label="Зміст уроку">${tocItems.map(([id, label]) => `<button type="button" class="course-toc-link" data-course-jump="${id}">${label}</button>`).join('')}${questions ? '<button type="button" class="secondary-button course-jump-quiz" data-course-jump="course-sec-quiz">До перевірки ↓</button>' : ''}</nav>`
+      : '';
     let visualMarkup = '';
     try { if (lesson.visualization?.kind) visualMarkup = renderCourseFigure(lesson.visualization, lesson.title); } catch { visualMarkup = ''; }
     const assetUrl = visualMarkup ? '' : courseAssetUrl(lesson.visualization?.asset);
     if (assetUrl) visualMarkup = `<img class="course-visual-img" src="${esc(assetUrl)}" alt="${esc(lesson.visualization.alt || lesson.title)}" loading="lazy" decoding="async">`;
     const visual = visualMarkup ? `<figure class="course-visual"><div class="course-svg">${visualMarkup}</div><figcaption>${esc(lesson.visualization.caption || '')}</figcaption></figure>` : '';
-    root.innerHTML = `<article class="course-reader" data-course-reader="${esc(lesson.id)}"><div class="course-reader-top"><button class="text-button" data-course-action="back">← До плану курсу</button><button class="course-bookmark ${p.bookmarked ? 'is-saved' : ''}" data-course-action="bookmark" aria-pressed="${p.bookmarked}">${p.bookmarked ? 'Закладку збережено' : 'Зберегти закладку'}</button></div><div class="course-reader-heading"><div class="eyebrow">${esc(TITLES[lesson.subject_id])} · ${esc(lesson.estimated_minutes || 30)} ХВ</div><h1 id="course-page-title">${esc(lesson.title)}</h1><p class="course-goal">${esc(lesson.goal)}</p>${lesson.why_this_matters && lesson.why_this_matters !== lesson.goal ? `<p>${esc(lesson.why_this_matters)}</p>` : ''}</div>${visual}<div class="course-reader-tools"><button class="secondary-button" data-course-action="highlight">Зберегти виділений фрагмент</button><span class="muted">Виділи потрібні слова в тексті уроку</span></div>${p.highlight ? `<aside class="course-saved-highlight"><b>Моє виділення</b><p>${esc(p.highlight)}</p><button class="text-button" data-course-action="clear-highlight">Прибрати</button></aside>` : ''}<div class="course-reading-column">${theory}${dates ? `<section class="course-key-dates"><h2>Ключові дати</h2><ul>${dates}</ul></section>` : ''}${stimulus}${examples ? `<section><h2>Розібрані приклади</h2>${examples}</section>` : ''}${traps ? `<section><h2>Типові пастки</h2><ul>${traps}</ul></section>` : ''}<section class="course-mini-test"><h2>Коротка перевірка</h2><p>Відповіді перевіряться після натискання кнопки.</p>${questions}<button class="secondary-button" data-course-action="check-quiz">Перевірити відповіді</button><div class="course-quiz-result" aria-live="polite"></div></section>${summary ? `<section><h2>Коротко</h2><ul class="course-summary">${summary}</ul></section>` : ''}${cards ? `<section class="course-cards"><h2>Картки для повторення</h2><p>Відкрий відповідь і познач, чи пам’ятаєш її.</p>${cards}</section>` : ''}<label class="course-note-label">Моя нотатка<textarea data-course-note maxlength="4000" placeholder="Запиши власне пояснення або питання до вчителя">${esc(p.note)}</textarea><small>Нотатка зберігається лише на цьому пристрої.</small></label><button class="primary-button course-complete" data-course-action="complete">${p.completedAt ? 'Урок уже позначено пройденим' : 'Позначити урок пройденим'}</button><p class="course-completion-note">Позначка — твоя власна відмітка, а не оцінка вчителя.</p>${p.completedAt && nextLessonId(lesson.id) ? `<button class="secondary-button course-next-lesson" data-course-open="${esc(nextLessonId(lesson.id))}">Наступний урок: ${esc(lessonCache.get(nextLessonId(lesson.id))?.title || '')} →</button>` : ''}</div></article>`;
+    root.innerHTML = `<article class="course-reader" data-course-reader="${esc(lesson.id)}"><div class="course-read-progress" aria-hidden="true"><i class="course-read-progress-fill"></i></div><div class="course-reader-top"><button class="text-button" data-course-action="back">← До плану курсу</button><button class="course-bookmark ${p.bookmarked ? 'is-saved' : ''}" data-course-action="bookmark" aria-pressed="${p.bookmarked}">${p.bookmarked ? 'Закладку збережено' : 'Зберегти закладку'}</button></div><div class="course-reader-heading"><div class="eyebrow">${esc(TITLES[lesson.subject_id])} · ${esc(lesson.estimated_minutes || 30)} ХВ</div><h1 id="course-page-title">${esc(lesson.title)}</h1><p class="course-goal">${esc(lesson.goal)}</p>${lesson.why_this_matters && lesson.why_this_matters !== lesson.goal ? `<p>${esc(lesson.why_this_matters)}</p>` : ''}</div>${visual}<div class="course-reader-tools"><button class="secondary-button" data-course-action="highlight">Зберегти виділений фрагмент</button><span class="muted">Виділи потрібні слова в тексті уроку</span></div>${tocMarkup}${p.highlight ? `<aside class="course-saved-highlight"><b>Моє виділення</b><p>${esc(p.highlight)}</p><button class="text-button" data-course-action="clear-highlight">Прибрати</button></aside>` : ''}<div class="course-reading-column"><div id="course-sec-theory">${theory}</div>${dates ? `<section id="course-sec-dates" class="course-key-dates"><h2>Ключові дати</h2><ul>${dates}</ul></section>` : ''}${stimulus}${examples ? `<section id="course-sec-examples"><h2>Розібрані приклади</h2>${examples}</section>` : ''}${traps ? `<section id="course-sec-traps"><h2>Типові пастки</h2><ul>${traps}</ul></section>` : ''}<section id="course-sec-quiz" class="course-mini-test"><h2>Коротка перевірка</h2><p>Відповіді перевіряться після натискання кнопки.</p>${questions}<button class="secondary-button" data-course-action="check-quiz">Перевірити відповіді</button><div class="course-quiz-result" aria-live="polite"></div></section>${summary ? `<section id="course-sec-summary"><h2>Коротко</h2><ul class="course-summary">${summary}</ul></section>` : ''}${cards ? `<section id="course-sec-cards" class="course-cards"><h2>Картки для повторення</h2><p>Відкрий відповідь і познач, чи пам’ятаєш її.</p>${cards}</section>` : ''}<label class="course-note-label">Моя нотатка<textarea data-course-note maxlength="4000" placeholder="Запиши власне пояснення або питання до вчителя">${esc(p.note)}</textarea><small>Нотатка зберігається лише на цьому пристрої.</small></label><button class="primary-button course-complete" data-course-action="complete"${canCompleteLesson(lesson, p) ? '' : ' disabled'}>${p.completedAt ? 'Урок уже позначено пройденим' : 'Позначити урок пройденим'}</button><p class="course-completion-note">${canCompleteLesson(lesson, p) ? 'Позначка — твоя власна відмітка, а не оцінка вчителя.' : 'Спочатку пройди коротку перевірку щонайменше на 80%.'}</p>${p.completedAt && nextLessonId(lesson.id) ? `<button class="secondary-button course-next-lesson" data-course-open="${esc(nextLessonId(lesson.id))}">Наступний урок: ${esc(lessonCache.get(nextLessonId(lesson.id))?.title || '')} →</button>` : ''}</div></article>`;
     renderMathIn(root);
-    const container = root.querySelector('.course-reader');
-    if (p.scrollTop > 0) requestAnimationFrame(() => window.scrollTo({top: p.scrollTop, behavior: 'instant'}));
+    if (p.scrollTop > 0) requestAnimationFrame(() => { window.scrollTo({top: p.scrollTop, behavior: 'instant'}); updateReadProgress(); });
+    else updateReadProgress();
   }
 
   /** The next ready lesson in syllabus order: finishing a lesson used to end in a dead end. */
@@ -192,7 +218,18 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
     renderMathIn(root);
   }
 
+  function updateReadProgress() {
+    const reader = root?.querySelector('.course-reader');
+    const fill = reader?.querySelector('.course-read-progress-fill');
+    if (!reader || !fill || root.closest('.page:not(.active)')) return;
+    const maxScroll = Math.max(1, reader.scrollHeight - window.innerHeight * 0.6);
+    const scrolled = Math.max(0, -reader.getBoundingClientRect().top);
+    const ratio = Math.max(0, Math.min(1, scrolled / maxScroll));
+    fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  }
+
   function scheduleScrollSave() {
+    requestAnimationFrame(updateReadProgress);
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => {
       // The listener is global: only the lesson actually on screen may record its position.
@@ -218,11 +255,16 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
 
   function bind() {
     window.addEventListener('scroll', scheduleScrollSave, {passive: true});
+    root?.addEventListener('input', event => {
+      if (event.target.matches('[data-course-note]') && activeLesson) { progress(activeLesson.id).note = event.target.value.slice(0, 4000); saveState(); }
+    });
     root?.addEventListener('change', event => {
       if (event.target.matches('[data-course-subject]')) { subjectId = event.target.value; onSubjectChange(subjectId); void start(subjectId); }
       if (event.target.matches('[data-course-note]') && activeLesson) { progress(activeLesson.id).note = event.target.value.slice(0, 4000); saveState(); }
     });
     root?.addEventListener('click', async event => {
+      const jump = event.target.closest('[data-course-jump]');
+      if (jump) { document.getElementById(jump.dataset.courseJump)?.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
       const button = event.target.closest('[data-course-action],[data-course-open]');
       if (!button) return;
       if (button.dataset.courseOpen) { await openLesson(button.dataset.courseOpen); return; }
@@ -244,7 +286,9 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
         }
         case 'back': closeLesson(); break;
         case 'bookmark': p.bookmarked = !p.bookmarked; saveState(); render(); break;
-        case 'complete': p.completedAt ||= Date.now(); p.scrollTop = 0; saveState(); render(); break;
+        case 'complete':
+          if (!canCompleteLesson(activeLesson, p)) break;
+          p.completedAt ||= Date.now(); p.scrollTop = 0; saveState(); render(); break;
         case 'highlight': {
           const selected = window.getSelection()?.toString().trim().slice(0, 500) || '';
           if (selected) { p.highlight = selected; saveState(); render(); }
@@ -264,11 +308,31 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
           const correct = questions.reduce((sum, q, i) => sum + Number(Number(picks[i].value) === q.answer), 0);
           p.quizCorrect = correct;
           const passed = correct >= Math.ceil(questions.length * 0.8);
+          if (typeof recordAnswer === 'function') {
+            questions.forEach((q, i) => {
+              const pickedIdx = Number(picks[i].value);
+              const qItem = {
+                id: q.id || `${activeLesson.id}-q${i + 1}`,
+                subjectId,
+                topic: activeLesson.topic_id || activeLesson.id,
+                skills: Array.isArray(q.skills) ? q.skills : [],
+                prompt: q.prompt || '',
+                choices: q.choices || [],
+                answer: q.answer,
+                error: q.explanation?.typical_error || 'Помилка в мінітесті уроку',
+              };
+              recordAnswer(qItem, subjectId, pickedIdx === q.answer, 15, {chosen: pickedIdx, mode: 'course'});
+            });
+          }
           const intervalDays = passed ? [1, 3, 7, 14][p.reviewStage] : 1;
           const nextStage = passed ? Math.min(3, p.reviewStage + 1) : 0;
           p.reviewStage = nextStage;
           p.reviewDueAt = Date.now() + intervalDays * 86400000;
           saveState();
+          const completeBtn = root.querySelector('[data-course-action="complete"]');
+          if (completeBtn) completeBtn.disabled = !canCompleteLesson(activeLesson, p);
+          const completeNote = root.querySelector('.course-completion-note');
+          if (completeNote) completeNote.textContent = canCompleteLesson(activeLesson, p) ? 'Позначка — твоя власна відмітка, а не оцінка вчителя.' : 'Спочатку пройди коротку перевірку щонайменше на 80%.';
           // Mark the options themselves: the list below alone did not show which choice was right.
           questions.forEach((q, i) => {
             root.querySelectorAll(`[name="course-q-${i}"]`).forEach(input => {
@@ -278,7 +342,17 @@ export function createCourse({root, getState, saveState, onProgress = () => {}, 
             });
           });
           const result = root.querySelector('.course-quiz-result');
-          result.innerHTML = `<strong>${correct} із ${questions.length}</strong><ol>${questions.map((q, i) => `<li class="${Number(picks[i].value) === q.answer ? 'is-correct' : 'is-wrong'}"><b>${Number(picks[i].value) === q.answer ? 'Правильно.' : `Неправильно: обрано «${esc(q.choices?.[Number(picks[i].value)] ?? '')}».`}</b> ${esc(q.explanation?.idea || '')} ${(q.explanation?.steps || []).map(esc).join(' ')} ${esc(q.explanation?.answer || '')}</li>`).join('')}</ol>`;
+          result.innerHTML = `<strong>${correct} із ${questions.length}</strong><ol>${questions.map((q, i) => {
+            const pickedIdx = Number(picks[i].value);
+            const isOk = pickedIdx === q.answer;
+            const wrongIndices = (q.choices || []).map((_, idx) => idx).filter(idx => idx !== q.answer);
+            const wrongPos = wrongIndices.indexOf(pickedIdx);
+            const wrongNote = !isOk && Array.isArray(q.explanation?.wrong_options) && wrongPos >= 0 ? q.explanation.wrong_options[wrongPos] : '';
+            const typical = !isOk && q.explanation?.typical_error ? ` Типова помилка: ${q.explanation.typical_error}` : '';
+            const expText = typeof q.explanation === 'string' ? q.explanation : `${q.explanation?.idea || ''} ${(q.explanation?.steps || []).join(' ')} ${q.explanation?.answer || ''}`;
+            return `<li class="${isOk ? 'is-correct' : 'is-wrong'}"><b>${isOk ? 'Правильно.' : `Неправильно: обрано «${esc(q.choices?.[pickedIdx] ?? '')}».`}</b> ${esc(wrongNote ? wrongNote + ' ' : '')}${esc(expText)}${esc(typical)}</li>`;
+          }).join('')}</ol>`;
+          renderMathIn(result);
           break;
         }
       }

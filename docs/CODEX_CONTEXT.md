@@ -287,3 +287,11 @@
   - Обсяг основного тексту — рівно 20 с., резерву немає: будь-яке додавання вимагає рівного скорочення.
   - Журнал: `docs/WORK_JOURNAL_69.md`.
 - Відкрите: `tests/test_sim_reproducible.py` залежить від `math_items.json`/`seed_content.json`. Сесія 67 записала, що він падав, поки ці файли перезаписували; після відновлення файлів — див. результат `check_all` у журналі 69.
+
+
+## Поточний стан роботи — прохід А–М (`02.12.2026`, Antigravity)
+- Виконано план `docs/ANTIGRAVITY_PLAN_A_Z.md` (розділи А–М):
+  - **P0 (А–Д):** `build_pages.py` JWT role check, AI Haiku-5-5 + lock + sessionOnly, звужений CSP, злиття прогресу при хмарному вході (`askSyncChoice`), чесне «засвоєно» (4+ спроби, `p>=0.8`, 2 поспіль, `isTopicMastered`), єдина `nextStep()`, міні-тести курсу в `recordAnswer` (`mode:'course'`) із порогом `>=80%`.
+  - **P1 (Е–К):** мобільний UX `375×812` у всіх 5 стилях, CI `.github/workflows/pages.yml`, прекеш **3.76 МБ** (137 файлів) + ліниві CSS/KaTeX/pets JSON, правила контролю контенту (`scripts/content_rules.py`), шаблон `tests/fixtures/official_keys.json`, пакет перевірки для вчителя `docs/review/` + `scripts/import_review.py`.
+  - **P2 (Л–М):** `pets/*.js` переведено у JSON із лінивим завантаженням, оновлено `docs/TASK_QUEUE.md`, `docs/PRIVACY.md`, `docs/WORK_JOURNAL_ANTIGRAVITY.md`.
+- Нічого не закоммічено й не запушено (`git push` не виконувався).

@@ -1,0 +1,4287 @@
+{
+  "version": "2026-12-04-elementary",
+  "mappings": {
+    "math.p.1.01": {
+      "skill_ids": [
+        "math.skill.number_representation",
+        "arithmetic"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.01"
+      ],
+      "reference_keywords": [
+        "числ"
+      ],
+      "reference_required": false,
+      "prompt_keywords": [
+        "натуральн",
+        "ділиться",
+        "остач",
+        "парн",
+        "непарн",
+        "цифр"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.number_representation, arithmetic"
+    },
+    "math.p.1.02": {
+      "skill_ids": [
+        "math.skill.number_representation",
+        "integer_solutions"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "подільн",
+        "остач",
+        "кратн",
+        "ділиться"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.number_representation, integer_solutions"
+    },
+    "math.p.1.03": {
+      "skill_ids": [
+        "math.skill.number_representation"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "нсд",
+        "нск",
+        "найбільший спільний",
+        "найменше спільне",
+        "прості"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.number_representation"
+    },
+    "math.p.1.04": {
+      "skill_ids": [
+        "math.skill.number_representation",
+        "arithmetic"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "ціл",
+        "протилежн",
+        "модуль"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.number_representation, arithmetic"
+    },
+    "math.p.1.05": {
+      "skill_ids": [
+        "fractions",
+        "math.skill.fraction_operations"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "скоротіть",
+        "звичайний дріб",
+        "дробу"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: fractions, math.skill.fraction_operations"
+    },
+    "math.p.1.06": {
+      "skill_ids": [
+        "math.skill.fraction_operations",
+        "fractions"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.fraction_operations, fractions"
+    },
+    "math.p.1.07": {
+      "skill_ids": [
+        "decimals",
+        "math.skill.fraction_operations"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "десятков"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: decimals, math.skill.fraction_operations"
+    },
+    "math.p.1.08": {
+      "skill_ids": [
+        "decimals",
+        "math.skill.number_representation"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "округл",
+        "приблизн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: decimals, math.skill.number_representation"
+    },
+    "math.p.1.09": {
+      "skill_ids": [
+        "math.skill.number_representation"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "раціональн",
+        "ірраціональн",
+        "дійсн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.number_representation"
+    },
+    "math.p.1.10": {
+      "skill_ids": [
+        "math.skill.absolute_value"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.absolute_value"
+    },
+    "math.p.1.11": {
+      "skill_ids": [
+        "math.skill.proportion",
+        "proportions"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.proportion, proportions"
+    },
+    "math.p.1.12": {
+      "skill_ids": [
+        "math.skill.percent",
+        "percentages"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.percent, percentages"
+    },
+    "math.p.1.13": {
+      "skill_ids": [
+        "math.skill.exponent_product",
+        "math.skill.exponent_rules",
+        "powers"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.07"
+      ],
+      "reference_keywords": [
+        "степен"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.exponent_product, math.skill.exponent_rules, powers"
+    },
+    "math.p.1.14": {
+      "skill_ids": [
+        "math.skill.principal_square_root",
+        "math.skill.cube_root",
+        "roots"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.07"
+      ],
+      "reference_keywords": [
+        "корен"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.principal_square_root, math.skill.cube_root, roots"
+    },
+    "math.p.1.15": {
+      "skill_ids": [
+        "math.skill.factorization",
+        "factoring"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.08"
+      ],
+      "reference_keywords": [
+        "скороченого множення"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.factorization, factoring"
+    },
+    "math.p.1.16": {
+      "skill_ids": [
+        "math.skill.rational_simplification",
+        "rational_expressions"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.09"
+      ],
+      "reference_keywords": [
+        "скороченого множення"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.rational_simplification, rational_expressions"
+    },
+    "math.p.1.17": {
+      "skill_ids": [
+        "math.skill.logarithm_definition",
+        "math.skill.logarithm_properties"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.10"
+      ],
+      "reference_keywords": [
+        "логарифм"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.logarithm_definition, math.skill.logarithm_properties"
+    },
+    "math.p.1.18": {
+      "skill_ids": [
+        "math.skill.trig_identity",
+        "math.skill.trig_values"
+      ],
+      "lesson_ids": [
+        "math.numbers_expressions.10"
+      ],
+      "reference_keywords": [
+        "тригонометр"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.trig_identity, math.skill.trig_values"
+    },
+    "math.p.2.01": {
+      "skill_ids": [
+        "equations",
+        "math.skill.linear_transposition"
+      ],
+      "lesson_ids": [
+        "math.equations.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "корінь рівняння",
+        "рівносильн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: equations, math.skill.linear_transposition"
+    },
+    "math.p.2.02": {
+      "skill_ids": [
+        "math.skill.linear_transposition",
+        "math.skill.linear_division",
+        "math.skill.linear_distributive",
+        "math.skill.linear_inverse",
+        "linear_equations"
+      ],
+      "lesson_ids": [
+        "math.equations.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.linear_transposition, math.skill.linear_division, math.skill.linear_distributive, math.skill.linear_inverse, linear_equations"
+    },
+    "math.p.2.03": {
+      "skill_ids": [
+        "math.skill.quadratic_equation",
+        "quadratic_equations"
+      ],
+      "lesson_ids": [
+        "math.equations.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.quadratic_equation, quadratic_equations"
+    },
+    "math.p.2.04": {
+      "skill_ids": [
+        "math.skill.quadratic_factorization",
+        "math.skill.vieta_sum",
+        "math.skill.vieta_product",
+        "math.skill.vieta_sign",
+        "vieta"
+      ],
+      "lesson_ids": [
+        "math.equations.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.quadratic_factorization, math.skill.vieta_sum, math.skill.vieta_product, math.skill.vieta_sign, vieta"
+    },
+    "math.p.2.05": {
+      "skill_ids": [
+        "math.skill.rational_equation"
+      ],
+      "lesson_ids": [
+        "math.equations.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.rational_equation"
+    },
+    "math.p.2.06": {
+      "skill_ids": [
+        "math.skill.irrational_equation"
+      ],
+      "lesson_ids": [
+        "math.equations.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.irrational_equation"
+    },
+    "math.p.2.07": {
+      "skill_ids": [
+        "math.skill.absolute_value"
+      ],
+      "lesson_ids": [
+        "math.equations.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "|"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.absolute_value"
+    },
+    "math.p.2.08": {
+      "skill_ids": [
+        "math.skill.exponential_equations",
+        "exponential_equations"
+      ],
+      "lesson_ids": [
+        "math.equations.06"
+      ],
+      "reference_keywords": [
+        "логарифм"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.exponential_equations, exponential_equations"
+    },
+    "math.p.2.09": {
+      "skill_ids": [
+        "math.skill.logarithmic_equations",
+        "logarithmic_equations"
+      ],
+      "lesson_ids": [
+        "math.equations.06"
+      ],
+      "reference_keywords": [
+        "логарифм"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.logarithmic_equations, logarithmic_equations"
+    },
+    "math.p.2.10": {
+      "skill_ids": [
+        "math.skill.trig_periodic_roots",
+        "math.skill.trig_equations",
+        "math.skill.trig_equation"
+      ],
+      "lesson_ids": [
+        "math.equations.06"
+      ],
+      "reference_keywords": [
+        "тригонометр"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.trig_periodic_roots, math.skill.trig_equations, math.skill.trig_equation"
+    },
+    "math.p.2.11": {
+      "skill_ids": [
+        "math.skill.linear_inequality",
+        "math.skill.inequality_interval_notation"
+      ],
+      "lesson_ids": [
+        "math.equations.07"
+      ],
+      "reference_keywords": [
+        "нерівн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.linear_inequality, math.skill.inequality_interval_notation"
+    },
+    "math.p.2.12": {
+      "skill_ids": [
+        "math.skill.interval_method",
+        "math.skill.quadratic_inequality"
+      ],
+      "lesson_ids": [
+        "math.equations.07"
+      ],
+      "reference_keywords": [
+        "нерівн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.interval_method, math.skill.quadratic_inequality"
+    },
+    "math.p.2.13": {
+      "skill_ids": [
+        "math.skill.exponential_equations",
+        "math.skill.logarithmic_equations",
+        "inequalities"
+      ],
+      "lesson_ids": [
+        "math.equations.07"
+      ],
+      "reference_keywords": [
+        "нерівн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "нерівн",
+        "<",
+        ">",
+        "\\le",
+        "\\ge"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.exponential_equations, math.skill.logarithmic_equations, inequalities"
+    },
+    "math.p.2.14": {
+      "skill_ids": [
+        "math.skill.systems",
+        "math.skill.word_problem",
+        "systems_of_equations"
+      ],
+      "lesson_ids": [
+        "math.equations.08",
+        "math.equations.10"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.systems, math.skill.word_problem, systems_of_equations"
+    },
+    "math.p.3.01": {
+      "skill_ids": [
+        "math.skill.function_evaluation"
+      ],
+      "lesson_ids": [
+        "math.functions.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.function_evaluation"
+    },
+    "math.p.3.02": {
+      "skill_ids": [
+        "math.skill.domain_range",
+        "domain_range"
+      ],
+      "lesson_ids": [
+        "math.functions.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.domain_range, domain_range"
+    },
+    "math.p.3.03": {
+      "skill_ids": [
+        "math.skill.function_properties"
+      ],
+      "lesson_ids": [
+        "math.functions.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.function_properties"
+    },
+    "math.p.3.04": {
+      "skill_ids": [
+        "math.skill.function_properties",
+        "parity"
+      ],
+      "lesson_ids": [
+        "math.functions.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "парн",
+        "непарн",
+        "зроста",
+        "спада"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.function_properties, parity"
+    },
+    "math.p.3.05": {
+      "skill_ids": [
+        "math.skill.function_graph",
+        "graphs"
+      ],
+      "lesson_ids": [
+        "math.functions.03",
+        "math.functions.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.function_graph, graphs"
+    },
+    "math.p.3.06": {
+      "skill_ids": [
+        "math.skill.slope",
+        "math.skill.function_graph"
+      ],
+      "lesson_ids": [
+        "math.functions.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "лінійн",
+        "кутовий коефіцієнт",
+        "прямої"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.slope, math.skill.function_graph"
+    },
+    "math.p.3.07": {
+      "skill_ids": [
+        "parabola",
+        "math.skill.function_graph"
+      ],
+      "lesson_ids": [
+        "math.functions.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "парабол",
+        "квадратичн",
+        "x^2"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: parabola, math.skill.function_graph"
+    },
+    "math.p.3.08": {
+      "skill_ids": [
+        "math.skill.function_graph",
+        "functions"
+      ],
+      "lesson_ids": [
+        "math.functions.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "степенев",
+        "гіпербол",
+        "оберненої пропорційності"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.function_graph, functions"
+    },
+    "math.p.3.09": {
+      "skill_ids": [
+        "math.skill.function_graph",
+        "functions"
+      ],
+      "lesson_ids": [
+        "math.functions.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "показников",
+        "a^x",
+        "2^x"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.function_graph, functions"
+    },
+    "math.p.3.10": {
+      "skill_ids": [
+        "math.skill.logarithm_definition",
+        "math.skill.function_graph"
+      ],
+      "lesson_ids": [
+        "math.functions.05"
+      ],
+      "reference_keywords": [
+        "логарифм"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "логарифмічн",
+        "log_"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.logarithm_definition, math.skill.function_graph"
+    },
+    "math.p.3.11": {
+      "skill_ids": [
+        "math.skill.trig_values",
+        "math.skill.trig_special_angles",
+        "math.skill.trig_radian"
+      ],
+      "lesson_ids": [
+        "math.functions.06"
+      ],
+      "reference_keywords": [
+        "тригонометр"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.trig_values, math.skill.trig_special_angles, math.skill.trig_radian"
+    },
+    "math.p.3.12": {
+      "skill_ids": [
+        "math.skill.progression_term",
+        "math.skill.progression_identification",
+        "math.skill.progression_sum"
+      ],
+      "lesson_ids": [
+        "math.functions.09"
+      ],
+      "reference_keywords": [
+        "прогрес"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.progression_term, math.skill.progression_identification, math.skill.progression_sum"
+    },
+    "math.p.3.13": {
+      "skill_ids": [
+        "math.skill.geometric_progression"
+      ],
+      "lesson_ids": [
+        "math.functions.09"
+      ],
+      "reference_keywords": [
+        "прогрес"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.geometric_progression"
+    },
+    "math.p.3.14": {
+      "skill_ids": [
+        "math.skill.derivative_power_rule",
+        "math.skill.derivative_trigonometric"
+      ],
+      "lesson_ids": [
+        "math.functions.10"
+      ],
+      "reference_keywords": [
+        "похідн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.derivative_power_rule, math.skill.derivative_trigonometric"
+    },
+    "math.p.3.15": {
+      "skill_ids": [
+        "math.skill.derivative_at_point",
+        "math.skill.tangent_line"
+      ],
+      "lesson_ids": [
+        "math.functions.10"
+      ],
+      "reference_keywords": [
+        "похідн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.derivative_at_point, math.skill.tangent_line"
+    },
+    "math.p.3.16": {
+      "skill_ids": [
+        "math.skill.derivative_application"
+      ],
+      "lesson_ids": [
+        "math.functions.11"
+      ],
+      "reference_keywords": [
+        "похідн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.derivative_application"
+    },
+    "math.p.3.17": {
+      "skill_ids": [
+        "math.skill.definite_integral",
+        "math.skill.antiderivative"
+      ],
+      "lesson_ids": [
+        "math.functions.12"
+      ],
+      "reference_keywords": [
+        "первісн",
+        "інтеграл"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.definite_integral, math.skill.antiderivative"
+    },
+    "math.p.4.01": {
+      "skill_ids": [
+        "math.skill.combinatorics_sum_product",
+        "math.skill.combinatorics"
+      ],
+      "lesson_ids": [
+        "math.combinatorics_probability_statistics.01"
+      ],
+      "reference_keywords": [
+        "комбінатор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.combinatorics_sum_product, math.skill.combinatorics"
+    },
+    "math.p.4.02": {
+      "skill_ids": [
+        "math.skill.permutations_arrangements"
+      ],
+      "lesson_ids": [
+        "math.combinatorics_probability_statistics.02"
+      ],
+      "reference_keywords": [
+        "комбінатор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [
+        "порядок не має значення",
+        "порядок не важливий"
+      ],
+      "rationale": "Навички: math.skill.permutations_arrangements"
+    },
+    "math.p.4.03": {
+      "skill_ids": [
+        "math.skill.combinations"
+      ],
+      "lesson_ids": [
+        "math.combinatorics_probability_statistics.02"
+      ],
+      "reference_keywords": [
+        "комбінатор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.combinations"
+    },
+    "math.p.4.04": {
+      "skill_ids": [
+        "math.skill.probability_basics"
+      ],
+      "lesson_ids": [
+        "math.combinatorics_probability_statistics.03"
+      ],
+      "reference_keywords": [
+        "ймовірн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.probability_basics"
+    },
+    "math.p.4.05": {
+      "skill_ids": [
+        "math.skill.independent_events"
+      ],
+      "lesson_ids": [
+        "math.combinatorics_probability_statistics.04"
+      ],
+      "reference_keywords": [
+        "ймовірн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.independent_events"
+    },
+    "math.p.4.06": {
+      "skill_ids": [
+        "math.skill.mean",
+        "math.skill.statistics"
+      ],
+      "lesson_ids": [
+        "math.combinatorics_probability_statistics.05"
+      ],
+      "reference_keywords": [
+        "ймовірн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.mean, math.skill.statistics"
+    },
+    "math.p.5.01": {
+      "skill_ids": [
+        "angles",
+        "perpendicular",
+        "math.skill.triangle_angles"
+      ],
+      "lesson_ids": [
+        "math.planimetry.01"
+      ],
+      "reference_keywords": [
+        "трикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "суміжн",
+        "вертикальн",
+        "паралельн",
+        "перпендикул"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: angles, perpendicular, math.skill.triangle_angles"
+    },
+    "math.p.5.02": {
+      "skill_ids": [
+        "math.skill.triangle_angles"
+      ],
+      "lesson_ids": [
+        "math.planimetry.02"
+      ],
+      "reference_keywords": [
+        "трикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.triangle_angles"
+    },
+    "math.p.5.03": {
+      "skill_ids": [
+        "math.skill.triangle_geometry"
+      ],
+      "lesson_ids": [
+        "math.planimetry.02"
+      ],
+      "reference_keywords": [
+        "трикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.triangle_geometry"
+    },
+    "math.p.5.04": {
+      "skill_ids": [
+        "math.skill.trig_ratio",
+        "pythagoras"
+      ],
+      "lesson_ids": [
+        "math.planimetry.04"
+      ],
+      "reference_keywords": [
+        "трикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.trig_ratio, pythagoras"
+    },
+    "math.p.5.05": {
+      "skill_ids": [
+        "law_of_cosines",
+        "math.skill.trig_ratio"
+      ],
+      "lesson_ids": [
+        "math.planimetry.04"
+      ],
+      "reference_keywords": [
+        "трикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "синусів",
+        "косинусів"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: law_of_cosines, math.skill.trig_ratio"
+    },
+    "math.p.5.06": {
+      "skill_ids": [
+        "similarity",
+        "math.skill.triangle_geometry"
+      ],
+      "lesson_ids": [
+        "math.planimetry.03"
+      ],
+      "reference_keywords": [
+        "трикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "подібн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: similarity, math.skill.triangle_geometry"
+    },
+    "math.p.5.07": {
+      "skill_ids": [
+        "math.skill.quadrilateral_geometry",
+        "math.skill.rectangle_measure"
+      ],
+      "lesson_ids": [
+        "math.planimetry.05"
+      ],
+      "reference_keywords": [
+        "чотирикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.quadrilateral_geometry, math.skill.rectangle_measure"
+    },
+    "math.p.5.08": {
+      "skill_ids": [
+        "trapezoid",
+        "math.skill.quadrilateral_geometry"
+      ],
+      "lesson_ids": [
+        "math.planimetry.05"
+      ],
+      "reference_keywords": [
+        "чотирикут"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "трапец",
+        "многокутник"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: trapezoid, math.skill.quadrilateral_geometry"
+    },
+    "math.p.5.09": {
+      "skill_ids": [
+        "math.skill.circle_geometry",
+        "circle",
+        "circles"
+      ],
+      "lesson_ids": [
+        "math.planimetry.06"
+      ],
+      "reference_keywords": [
+        "коло"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.circle_geometry, circle, circles"
+    },
+    "math.p.5.10": {
+      "skill_ids": [
+        "math.skill.area",
+        "math.skill.geometry_model",
+        "area"
+      ],
+      "lesson_ids": [
+        "math.planimetry.07"
+      ],
+      "reference_keywords": [
+        "чотирикут",
+        "коло"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.area, math.skill.geometry_model, area"
+    },
+    "math.p.5.11": {
+      "skill_ids": [
+        "math.skill.coordinate_geometry",
+        "coordinates"
+      ],
+      "lesson_ids": [
+        "math.planimetry.08"
+      ],
+      "reference_keywords": [
+        "вектор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.coordinate_geometry, coordinates"
+    },
+    "math.p.5.12": {
+      "skill_ids": [
+        "math.skill.vector_coordinates",
+        "math.skill.vector_length"
+      ],
+      "lesson_ids": [
+        "math.planimetry.08"
+      ],
+      "reference_keywords": [
+        "вектор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.vector_coordinates, math.skill.vector_length"
+    },
+    "math.p.5.13": {
+      "skill_ids": [
+        "math.skill.vector_dot_product"
+      ],
+      "lesson_ids": [
+        "math.planimetry.08"
+      ],
+      "reference_keywords": [
+        "вектор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.vector_dot_product"
+    },
+    "math.p.5.14": {
+      "skill_ids": [
+        "math.skill.coordinate_geometry"
+      ],
+      "lesson_ids": [
+        "math.planimetry.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "симетр",
+        "перенесен",
+        "поворот"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.coordinate_geometry"
+    },
+    "math.p.6.01": {
+      "skill_ids": [
+        "math.skill.solid_angles",
+        "stereometry"
+      ],
+      "lesson_ids": [
+        "math.stereometry.01"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "мимобіж",
+        "перетина",
+        "площин"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.solid_angles, stereometry"
+    },
+    "math.p.6.02": {
+      "skill_ids": [
+        "math.skill.solid_angles",
+        "stereometry"
+      ],
+      "lesson_ids": [
+        "math.stereometry.02"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "паралельн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.solid_angles, stereometry"
+    },
+    "math.p.6.03": {
+      "skill_ids": [
+        "math.skill.solid_angles",
+        "stereometry"
+      ],
+      "lesson_ids": [
+        "math.stereometry.02"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "перпендикуляр"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.solid_angles, stereometry"
+    },
+    "math.p.6.04": {
+      "skill_ids": [
+        "math.skill.solid_angles"
+      ],
+      "lesson_ids": [
+        "math.stereometry.02"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.solid_angles"
+    },
+    "math.p.6.05": {
+      "skill_ids": [
+        "prism",
+        "math.skill.solid_volume",
+        "math.skill.solid_units"
+      ],
+      "lesson_ids": [
+        "math.stereometry.03"
+      ],
+      "reference_keywords": [
+        "призм"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "призм"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: prism, math.skill.solid_volume, math.skill.solid_units"
+    },
+    "math.p.6.06": {
+      "skill_ids": [
+        "math.skill.box_volume",
+        "math.skill.cube_volume"
+      ],
+      "lesson_ids": [
+        "math.stereometry.03"
+      ],
+      "reference_keywords": [
+        "паралелепіпед",
+        "куб"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.box_volume, math.skill.cube_volume"
+    },
+    "math.p.6.07": {
+      "skill_ids": [
+        "pyramid",
+        "pyramids",
+        "math.skill.solid_volume",
+        "math.skill.solid_units"
+      ],
+      "lesson_ids": [
+        "math.stereometry.04"
+      ],
+      "reference_keywords": [
+        "пірамід",
+        "тетраедр"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "пірамід",
+        "тетраедр"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: pyramid, pyramids, math.skill.solid_volume, math.skill.solid_units"
+    },
+    "math.p.6.08": {
+      "skill_ids": [
+        "cylinder",
+        "math.skill.volume_of_revolution",
+        "math.skill.solid_volume"
+      ],
+      "lesson_ids": [
+        "math.stereometry.04"
+      ],
+      "reference_keywords": [
+        "циліндр",
+        "обертається"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "циліндр",
+        "обертається"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: cylinder, math.skill.volume_of_revolution, math.skill.solid_volume"
+    },
+    "math.p.6.09": {
+      "skill_ids": [
+        "cone",
+        "math.skill.cone_unfolding_angle",
+        "math.skill.volume_of_revolution"
+      ],
+      "lesson_ids": [
+        "math.stereometry.04"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "конус"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: cone, math.skill.cone_unfolding_angle, math.skill.volume_of_revolution"
+    },
+    "math.p.6.10": {
+      "skill_ids": [
+        "math.skill.volume_of_revolution",
+        "math.skill.solid_volume",
+        "math.skill.surface_area"
+      ],
+      "lesson_ids": [
+        "math.stereometry.04"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "кул",
+        "сфер"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.volume_of_revolution, math.skill.solid_volume, math.skill.surface_area"
+    },
+    "math.p.6.11": {
+      "skill_ids": [
+        "math.skill.spatial_coordinates",
+        "math.skill.spatial_vectors"
+      ],
+      "lesson_ids": [
+        "math.stereometry.05"
+      ],
+      "reference_keywords": [
+        "просторов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: math.skill.spatial_coordinates, math.skill.spatial_vectors"
+    },
+    "ukr.p.1.01": {
+      "skill_ids": [
+        "ukr.skill.sound_analysis"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.01"
+      ],
+      "reference_keywords": [
+        "фонет"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.sound_analysis"
+    },
+    "ukr.p.1.02": {
+      "skill_ids": [
+        "ukr.skill.sound_classification"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.02"
+      ],
+      "reference_keywords": [
+        "фонет"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.sound_classification"
+    },
+    "ukr.p.1.03": {
+      "skill_ids": [
+        "ukr.skill.orthoepy",
+        "stress",
+        "orthoepy"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.03"
+      ],
+      "reference_keywords": [
+        "наголос"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.orthoepy, stress, orthoepy"
+    },
+    "ukr.p.1.04": {
+      "skill_ids": [
+        "ukr.skill.euphony"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.euphony"
+    },
+    "ukr.p.1.05": {
+      "skill_ids": [
+        "ukr.skill.phonetic_change"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.05"
+      ],
+      "reference_keywords": [
+        "чергуван"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.phonetic_change"
+    },
+    "ukr.p.1.06": {
+      "skill_ids": [
+        "ukr.skill.consonant_simplification"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.04"
+      ],
+      "reference_keywords": [
+        "спрощен"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.consonant_simplification"
+    },
+    "ukr.p.1.07": {
+      "skill_ids": [
+        "ukr.skill.alternation",
+        "alternation"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.05"
+      ],
+      "reference_keywords": [
+        "чергуван"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.alternation, alternation"
+    },
+    "ukr.p.1.08": {
+      "skill_ids": [
+        "ukr.skill.consonant_alternation"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.05"
+      ],
+      "reference_keywords": [
+        "чергуван"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.consonant_alternation"
+    },
+    "ukr.p.1.09": {
+      "skill_ids": [
+        "ukr.skill.apostrophe",
+        "apostrophe"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.06"
+      ],
+      "reference_keywords": [
+        "апостроф"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.apostrophe, apostrophe"
+    },
+    "ukr.p.1.10": {
+      "skill_ids": [
+        "ukr.skill.soft_sign",
+        "soft_sign"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.07"
+      ],
+      "reference_keywords": [
+        "м’який"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.soft_sign, soft_sign"
+    },
+    "ukr.p.1.11": {
+      "skill_ids": [
+        "ukr.skill.double_consonants",
+        "doubling"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.08"
+      ],
+      "reference_keywords": [
+        "подвоєн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [
+        "іншомов"
+      ],
+      "rationale": "Навички: ukr.skill.double_consonants, doubling"
+    },
+    "ukr.p.1.12": {
+      "skill_ids": [
+        "foreign_words",
+        "pravopys_2019"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.09"
+      ],
+      "reference_keywords": [
+        "іншомов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: foreign_words, pravopys_2019"
+    },
+    "ukr.p.1.13": {
+      "skill_ids": [
+        "ukr.skill.capitalization"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.09"
+      ],
+      "reference_keywords": [
+        "велика"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.capitalization"
+    },
+    "ukr.p.1.14": {
+      "skill_ids": [
+        "ukr.skill.orthography",
+        "orthography"
+      ],
+      "lesson_ids": [
+        "ukrainian.phonetics.09"
+      ],
+      "reference_keywords": [
+        "правопис"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "складн",
+        "дефіс",
+        "разом",
+        "пів"
+      ],
+      "exclude_keywords": [
+        "не/недо",
+        "з не "
+      ],
+      "rationale": "Навички: ukr.skill.orthography, orthography"
+    },
+    "ukr.p.2.01": {
+      "skill_ids": [
+        "ukr.skill.lexical_meaning"
+      ],
+      "lesson_ids": [
+        "ukrainian.lexicology.01",
+        "ukrainian.lexicology.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.lexical_meaning"
+    },
+    "ukr.p.2.02": {
+      "skill_ids": [
+        "ukr.skill.synonyms"
+      ],
+      "lesson_ids": [
+        "ukrainian.lexicology.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.synonyms"
+    },
+    "ukr.p.2.03": {
+      "skill_ids": [
+        "ukr.skill.paronyms"
+      ],
+      "lesson_ids": [
+        "ukrainian.lexicology.04"
+      ],
+      "reference_keywords": [
+        "паронім"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.paronyms"
+    },
+    "ukr.p.2.04": {
+      "skill_ids": [
+        "ukr.skill.lexical_norm"
+      ],
+      "lesson_ids": [
+        "ukrainian.lexicology.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.lexical_norm"
+    },
+    "ukr.p.2.05": {
+      "skill_ids": [
+        "ukr.skill.lexicon_groups"
+      ],
+      "lesson_ids": [
+        "ukrainian.lexicology.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.lexicon_groups"
+    },
+    "ukr.p.2.06": {
+      "skill_ids": [
+        "ukr.skill.phraseology"
+      ],
+      "lesson_ids": [
+        "ukrainian.lexicology.05"
+      ],
+      "reference_keywords": [
+        "фразеолог"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.phraseology"
+    },
+    "ukr.p.3.01": {
+      "skill_ids": [
+        "ukr.skill.morphemes"
+      ],
+      "lesson_ids": [
+        "ukrainian.word_formation.01",
+        "ukrainian.word_formation.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.morphemes"
+    },
+    "ukr.p.3.02": {
+      "skill_ids": [
+        "ukr.skill.cognates"
+      ],
+      "lesson_ids": [
+        "ukrainian.word_formation.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.cognates"
+    },
+    "ukr.p.3.03": {
+      "skill_ids": [
+        "ukr.skill.word_formation"
+      ],
+      "lesson_ids": [
+        "ukrainian.word_formation.03"
+      ],
+      "reference_keywords": [
+        "словотвір"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.word_formation"
+    },
+    "ukr.p.3.04": {
+      "skill_ids": [
+        "ukr.skill.prefix_spelling",
+        "prefixes"
+      ],
+      "lesson_ids": [
+        "ukrainian.word_formation.04"
+      ],
+      "reference_keywords": [
+        "префікс"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.prefix_spelling, prefixes"
+    },
+    "ukr.p.3.05": {
+      "skill_ids": [
+        "ukr.skill.suffixes"
+      ],
+      "lesson_ids": [
+        "ukrainian.word_formation.04"
+      ],
+      "reference_keywords": [
+        "правопис"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.suffixes"
+    },
+    "ukr.p.4.01": {
+      "skill_ids": [
+        "ukr.skill.noun"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.01"
+      ],
+      "reference_keywords": [
+        "іменник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.noun"
+    },
+    "ukr.p.4.02": {
+      "skill_ids": [
+        "ukr.skill.declension"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.02"
+      ],
+      "reference_keywords": [
+        "відмін"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.declension"
+    },
+    "ukr.p.4.03": {
+      "skill_ids": [
+        "ukr.skill.genitive_singular"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.02"
+      ],
+      "reference_keywords": [
+        "родовий"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.genitive_singular"
+    },
+    "ukr.p.4.04": {
+      "skill_ids": [
+        "ukr.skill.vocative_patronymic"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.vocative_patronymic"
+    },
+    "ukr.p.4.05": {
+      "skill_ids": [
+        "ukr.skill.adjective"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.03"
+      ],
+      "reference_keywords": [
+        "прикметник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.adjective"
+    },
+    "ukr.p.4.06": {
+      "skill_ids": [
+        "ukr.skill.adjective_comparison"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.03"
+      ],
+      "reference_keywords": [
+        "ступен"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.adjective_comparison"
+    },
+    "ukr.p.4.07": {
+      "skill_ids": [
+        "ukr.skill.numeral"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.04"
+      ],
+      "reference_keywords": [
+        "числівник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.numeral"
+    },
+    "ukr.p.4.08": {
+      "skill_ids": [
+        "ukr.skill.numeral_agreement"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.04"
+      ],
+      "reference_keywords": [
+        "числівник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.numeral_agreement"
+    },
+    "ukr.p.4.09": {
+      "skill_ids": [
+        "ukr.skill.pronoun"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.05"
+      ],
+      "reference_keywords": [
+        "займенник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.pronoun"
+    },
+    "ukr.p.4.10": {
+      "skill_ids": [
+        "ukr.skill.verb"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.06"
+      ],
+      "reference_keywords": [
+        "дієслов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.verb"
+    },
+    "ukr.p.4.11": {
+      "skill_ids": [
+        "ukr.skill.participle"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.07"
+      ],
+      "reference_keywords": [
+        "дієприкметник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.participle"
+    },
+    "ukr.p.4.12": {
+      "skill_ids": [
+        "ukr.skill.gerund"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.07"
+      ],
+      "reference_keywords": [
+        "дієприслівник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.gerund"
+    },
+    "ukr.p.4.13": {
+      "skill_ids": [
+        "ukr.skill.adverb"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.08"
+      ],
+      "reference_keywords": [
+        "прислівник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.adverb"
+    },
+    "ukr.p.4.14": {
+      "skill_ids": [
+        "ukr.skill.function_words"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.09"
+      ],
+      "reference_keywords": [
+        "службов"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.function_words"
+    },
+    "ukr.p.4.15": {
+      "skill_ids": [
+        "negation",
+        "ukr.skill.orthography",
+        "particles"
+      ],
+      "lesson_ids": [
+        "ukrainian.morphology.09"
+      ],
+      "reference_keywords": [
+        "не "
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "«не»",
+        " не ",
+        "частк"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: negation, ukr.skill.orthography, particles"
+    },
+    "ukr.p.5.01": {
+      "skill_ids": [
+        "ukr.skill.word_combination"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.01"
+      ],
+      "reference_keywords": [
+        "синтаксис"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.word_combination"
+    },
+    "ukr.p.5.02": {
+      "skill_ids": [
+        "ukr.skill.sentence_structure"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.02"
+      ],
+      "reference_keywords": [
+        "синтаксис"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "підмет",
+        "присуд"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.sentence_structure"
+    },
+    "ukr.p.5.03": {
+      "skill_ids": [
+        "ukr.skill.sentence_structure"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.02"
+      ],
+      "reference_keywords": [
+        "синтаксис"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "тире",
+        "означення",
+        "приклад"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.sentence_structure"
+    },
+    "ukr.p.5.04": {
+      "skill_ids": [
+        "ukr.skill.one_member_sentence"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.one_member_sentence"
+    },
+    "ukr.p.5.05": {
+      "skill_ids": [
+        "ukr.skill.homogeneous_members"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.04"
+      ],
+      "reference_keywords": [
+        "однорідн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.homogeneous_members"
+    },
+    "ukr.p.5.06": {
+      "skill_ids": [
+        "ukr.skill.address_parenthetical"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.05"
+      ],
+      "reference_keywords": [
+        "вставн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.address_parenthetical"
+    },
+    "ukr.p.5.07": {
+      "skill_ids": [
+        "ukr.skill.detached_modifiers"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.06"
+      ],
+      "reference_keywords": [
+        "відокремлен"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.detached_modifiers"
+    },
+    "ukr.p.5.08": {
+      "skill_ids": [
+        "ukr.skill.detached_adverbials"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.06"
+      ],
+      "reference_keywords": [
+        "відокремлен"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.detached_adverbials"
+    },
+    "ukr.p.5.09": {
+      "skill_ids": [
+        "ukr.skill.compound_sentence"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.07"
+      ],
+      "reference_keywords": [
+        "складносуряд"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.compound_sentence"
+    },
+    "ukr.p.5.10": {
+      "skill_ids": [
+        "ukr.skill.complex_sentence"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.08"
+      ],
+      "reference_keywords": [
+        "складнопідряд"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.complex_sentence"
+    },
+    "ukr.p.5.11": {
+      "skill_ids": [
+        "ukr.skill.asyndetic_sentence"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.09"
+      ],
+      "reference_keywords": [
+        "безсполучник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.asyndetic_sentence"
+    },
+    "ukr.p.5.12": {
+      "skill_ids": [
+        "ukr.skill.punctuation",
+        "ukr.skill.comma",
+        "ukr.skill.dash"
+      ],
+      "lesson_ids": [
+        "ukrainian.syntax.10"
+      ],
+      "reference_keywords": [
+        "пунктуац"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "сурядн",
+        "підрядн",
+        "безсполучник",
+        "зв’язк",
+        "різними видами"
+      ],
+      "exclude_keywords": [
+        "діалог",
+        "прям"
+      ],
+      "rationale": "Навички: ukr.skill.punctuation, ukr.skill.comma, ukr.skill.dash"
+    },
+    "ukr.p.5.13": {
+      "skill_ids": [
+        "ukr.skill.direct_speech"
+      ],
+      "lesson_ids": [
+        "ukrainian.speech.03"
+      ],
+      "reference_keywords": [
+        "пряма мова"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.direct_speech"
+    },
+    "ukr.p.6.01": {
+      "skill_ids": [
+        "ukr.skill.stylistics"
+      ],
+      "lesson_ids": [
+        "ukrainian.style.01",
+        "ukrainian.style.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "стил",
+        "публіцист",
+        "офіційно-ділов",
+        "науков",
+        "розмовн"
+      ],
+      "exclude_keywords": [
+        "троп",
+        "метонім",
+        "епітет",
+        "метафор"
+      ],
+      "rationale": "Навички: ukr.skill.stylistics"
+    },
+    "ukr.p.6.02": {
+      "skill_ids": [
+        "ukr.skill.speech_types"
+      ],
+      "lesson_ids": [
+        "ukrainian.speech.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.speech_types"
+    },
+    "ukr.p.6.03": {
+      "skill_ids": [
+        "ukr.skill.text_cohesion"
+      ],
+      "lesson_ids": [
+        "ukrainian.speech.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.text_cohesion"
+    },
+    "ukr.p.6.04": {
+      "skill_ids": [
+        "ukr.skill.grammar_editing"
+      ],
+      "lesson_ids": [
+        "ukrainian.style.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: ukr.skill.grammar_editing"
+    },
+    "ukr.p.7.01": {
+      "skill_ids": [],
+      "lesson_ids": [],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Поза НМТ-2026 (література)"
+    },
+    "ukr.p.7.02": {
+      "skill_ids": [],
+      "lesson_ids": [],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Поза НМТ-2026 (література)"
+    },
+    "hist.p.01.events": {
+      "skill_ids": [
+        "chronology",
+        "dates_events",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.ancient.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "періодизац",
+        "столітт",
+        "тисячолітт",
+        "археолог"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 1: події та хронологія"
+    },
+    "hist.p.01.people": {
+      "skill_ids": [
+        "chronology",
+        "dates_events",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.ancient.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "періодизац",
+        "столітт",
+        "тисячолітт",
+        "археолог"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 1: постаті та культура"
+    },
+    "hist.p.02.events": {
+      "skill_ids": [
+        "ancient_history",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.ancient.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "трипіл",
+        "скіф",
+        "сармат",
+        "античн",
+        "слов’ян",
+        "киммер"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 2: події та хронологія"
+    },
+    "hist.p.02.people": {
+      "skill_ids": [
+        "ancient_history",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.ancient.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "трипіл",
+        "скіф",
+        "сармат",
+        "античн",
+        "слов’ян",
+        "киммер"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 2: постаті та культура"
+    },
+    "hist.p.03.events": {
+      "skill_ids": [
+        "kyivan_rus",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.rus.01",
+        "history.rus.02",
+        "history.rus.03",
+        "history.rus.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "київ",
+        "русь",
+        "олег",
+        "ігор",
+        "ольга",
+        "святослав",
+        "володимир",
+        "ярослав",
+        "руська правда"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 3: події та хронологія"
+    },
+    "hist.p.03.people": {
+      "skill_ids": [
+        "kyivan_rus",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.rus.01",
+        "history.rus.02",
+        "history.rus.03",
+        "history.rus.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "київ",
+        "русь",
+        "олег",
+        "ігор",
+        "ольга",
+        "святослав",
+        "володимир",
+        "ярослав",
+        "руська правда"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 3: постаті та культура"
+    },
+    "hist.p.04.events": {
+      "skill_ids": [
+        "galicia_volhynia",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.rus.05",
+        "history.rus.06",
+        "history.rus.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "галицько",
+        "романовичі",
+        "данило",
+        "монгол",
+        "батий",
+        "золота орда"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 4: події та хронологія"
+    },
+    "hist.p.04.people": {
+      "skill_ids": [
+        "galicia_volhynia",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.rus.05",
+        "history.rus.06",
+        "history.rus.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "галицько",
+        "романовичі",
+        "данило",
+        "монгол",
+        "батий",
+        "золота орда"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 4: постаті та культура"
+    },
+    "hist.p.05.events": {
+      "skill_ids": [
+        "lithuanian_period",
+        "lithuanian_polish_era",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.01",
+        "history.early_modern.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "литов",
+        "кревськ",
+        "городель",
+        "кримськ",
+        "гіре",
+        "острозьк"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 5: події та хронологія"
+    },
+    "hist.p.05.people": {
+      "skill_ids": [
+        "lithuanian_period",
+        "lithuanian_polish_era",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.01",
+        "history.early_modern.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "литов",
+        "кревськ",
+        "городель",
+        "кримськ",
+        "гіре",
+        "острозьк"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 5: постаті та культура"
+    },
+    "hist.p.06.events": {
+      "skill_ids": [
+        "cossacks",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.03",
+        "history.early_modern.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "люблінськ",
+        "берестейськ",
+        "річ посполит",
+        "запорозьк",
+        "січ",
+        "вишневецьк",
+        "реєстров"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 6: події та хронологія"
+    },
+    "hist.p.06.people": {
+      "skill_ids": [
+        "cossacks",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.03",
+        "history.early_modern.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "люблінськ",
+        "берестейськ",
+        "річ посполит",
+        "запорозьк",
+        "січ",
+        "вишневецьк",
+        "реєстров"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 6: постаті та культура"
+    },
+    "hist.p.07.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.05",
+        "history.early_modern.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "сагайдачн",
+        "хотин",
+        "могила",
+        "косинськ",
+        "наливайк",
+        "павлюк",
+        "ордин"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 7: події та хронологія"
+    },
+    "hist.p.07.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.05",
+        "history.early_modern.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "сагайдачн",
+        "хотин",
+        "могила",
+        "косинськ",
+        "наливайк",
+        "павлюк",
+        "ордин"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 7: постаті та культура"
+    },
+    "hist.p.08.events": {
+      "skill_ids": [
+        "khmelnytsky",
+        "khmelnytsky_war",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "хмельницьк",
+        "жовті води",
+        "зборів",
+        "берестеч",
+        "переяслав",
+        "1648"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 8: події та хронологія"
+    },
+    "hist.p.08.people": {
+      "skill_ids": [
+        "khmelnytsky",
+        "khmelnytsky_war",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "хмельницьк",
+        "жовті води",
+        "зборів",
+        "берестеч",
+        "переяслав",
+        "1648"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 8: постаті та культура"
+    },
+    "hist.p.09.events": {
+      "skill_ids": [
+        "ruin",
+        "ruina",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "руїна",
+        "виговськ",
+        "конотоп",
+        "андрусі",
+        "дорошенко",
+        "вічний мир"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 9: події та хронологія"
+    },
+    "hist.p.09.people": {
+      "skill_ids": [
+        "ruin",
+        "ruina",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "руїна",
+        "виговськ",
+        "конотоп",
+        "андрусі",
+        "дорошенко",
+        "вічний мир"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 9: постаті та культура"
+    },
+    "hist.p.10.events": {
+      "skill_ids": [
+        "mazepa",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "мазепа",
+        "орлик",
+        "конституц",
+        "полтав",
+        "скоропад",
+        "апостол"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 10: події та хронологія"
+    },
+    "hist.p.10.people": {
+      "skill_ids": [
+        "mazepa",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "мазепа",
+        "орлик",
+        "конституц",
+        "полтав",
+        "скоропад",
+        "апостол"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 10: постаті та культура"
+    },
+    "hist.p.11.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.early_modern.08",
+        "history.early_modern.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "розумовськ",
+        "коліївщ",
+        "гайдамак",
+        "опришк",
+        "зруйнування січі",
+        "1775",
+        "поділи польщ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 11: події та хронологія"
+    },
+    "hist.p.11.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.early_modern.08",
+        "history.early_modern.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "розумовськ",
+        "коліївщ",
+        "гайдамак",
+        "опришк",
+        "зруйнування січі",
+        "1775",
+        "поділи польщ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 11: постаті та культура"
+    },
+    "hist.p.12.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.imperial.01",
+        "history.imperial.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "російськ",
+        "декабрист",
+        "кирило-мефод",
+        "кріпацтв",
+        "1812",
+        "микола"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 12: події та хронологія"
+    },
+    "hist.p.12.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.imperial.01",
+        "history.imperial.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "російськ",
+        "декабрист",
+        "кирило-мефод",
+        "кріпацтв",
+        "1812",
+        "микола"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 12: постаті та культура"
+    },
+    "hist.p.13.events": {
+      "skill_ids": [
+        "first_half_19c",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.imperial.01",
+        "history.imperial.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "руська трійця",
+        "русалка дністрова",
+        "весна народів",
+        "1848",
+        "габсбург"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 13: події та хронологія"
+    },
+    "hist.p.13.people": {
+      "skill_ids": [
+        "first_half_19c",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.imperial.01",
+        "history.imperial.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "руська трійця",
+        "русалка дністрова",
+        "весна народів",
+        "1848",
+        "габсбург"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 13: постаті та культура"
+    },
+    "hist.p.14.events": {
+      "skill_ids": [
+        "national_revival",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.imperial.03",
+        "history.imperial.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "котляревськ",
+        "шевченко",
+        "остроград",
+        "харківськ",
+        "київськ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 14: події та хронологія"
+    },
+    "hist.p.14.people": {
+      "skill_ids": [
+        "national_revival",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.imperial.03",
+        "history.imperial.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "котляревськ",
+        "шевченко",
+        "остроград",
+        "харківськ",
+        "київськ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 14: постаті та культура"
+    },
+    "hist.p.15.events": {
+      "skill_ids": [
+        "19c_second_half",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.imperial.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "громад",
+        "драгоманов",
+        "валуєвськ",
+        "емськ",
+        "1861",
+        "руп"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 15: події та хронологія"
+    },
+    "hist.p.15.people": {
+      "skill_ids": [
+        "19c_second_half",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.imperial.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "громад",
+        "драгоманов",
+        "валуєвськ",
+        "емськ",
+        "1861",
+        "руп"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 15: постаті та культура"
+    },
+    "hist.p.16.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.imperial.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "москвофіл",
+        "народовц",
+        "радикальн",
+        "франко",
+        "просвіт",
+        "нтш",
+        "галичин",
+        "буковин"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 16: події та хронологія"
+    },
+    "hist.p.16.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.imperial.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "москвофіл",
+        "народовц",
+        "радикальн",
+        "франко",
+        "просвіт",
+        "нтш",
+        "галичин",
+        "буковин"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 16: постаті та культура"
+    },
+    "hist.p.17.events": {
+      "skill_ids": [
+        "culture",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.imperial.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "театр корифеїв",
+        "лісенок",
+        "лисенко",
+        "українка",
+        "коцюбинськ",
+        "модерн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 17: події та хронологія"
+    },
+    "hist.p.17.people": {
+      "skill_ids": [
+        "culture",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.imperial.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "театр корифеїв",
+        "лісенок",
+        "лисенко",
+        "українка",
+        "коцюбинськ",
+        "модерн"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 17: постаті та культура"
+    },
+    "hist.p.18.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "міхновськ",
+        "столипін",
+        "дума",
+        "1905",
+        "шевченківські"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 18: події та хронологія"
+    },
+    "hist.p.18.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "міхновськ",
+        "столипін",
+        "дума",
+        "1905",
+        "шевченківські"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 18: постаті та культура"
+    },
+    "hist.p.19.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "шептицький",
+        "січ",
+        "сокіл",
+        "пласт",
+        "виборча реформа"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 19: події та хронологія"
+    },
+    "hist.p.19.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "шептицький",
+        "січ",
+        "сокіл",
+        "пласт",
+        "виборча реформа"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 19: постаті та культура"
+    },
+    "hist.p.20.events": {
+      "skill_ids": [
+        "ww1",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "перша світова",
+        "січові стрільці",
+        "гус",
+        "брусилов",
+        "1914"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 20: події та хронологія"
+    },
+    "hist.p.20.people": {
+      "skill_ids": [
+        "ww1",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "перша світова",
+        "січові стрільці",
+        "гус",
+        "брусилов",
+        "1914"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 20: постаті та культура"
+    },
+    "hist.p.21.events": {
+      "skill_ids": [
+        "central_rada",
+        "revolution_1917",
+        "universals",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "центральна рада",
+        "грушевськ",
+        "універсал",
+        "крути",
+        "берестейський",
+        "скоропадськ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 21: події та хронологія"
+    },
+    "hist.p.21.people": {
+      "skill_ids": [
+        "central_rada",
+        "revolution_1917",
+        "universals",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "центральна рада",
+        "грушевськ",
+        "універсал",
+        "крути",
+        "берестейський",
+        "скоропадськ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 21: постаті та культура"
+    },
+    "hist.p.22.events": {
+      "skill_ids": [
+        "zunr",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "директорія",
+        "петлюра",
+        "зунр",
+        "акт злуки",
+        "1919",
+        "варшавськ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 22: події та хронологія"
+    },
+    "hist.p.22.people": {
+      "skill_ids": [
+        "zunr",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.03"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "директорія",
+        "петлюра",
+        "зунр",
+        "акт злуки",
+        "1919",
+        "варшавськ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 22: постаті та культура"
+    },
+    "hist.p.23.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "неп",
+        "українізац",
+        "коренізац",
+        "срср",
+        "хвильовий",
+        "вапліте"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 23: події та хронологія"
+    },
+    "hist.p.23.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "неп",
+        "українізац",
+        "коренізац",
+        "срср",
+        "хвильовий",
+        "вапліте"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 23: постаті та культура"
+    },
+    "hist.p.24.events": {
+      "skill_ids": [
+        "executed_renaissance",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "голодомор",
+        "1932",
+        "індустріалізац",
+        "колективізац",
+        "великий терор",
+        "розстріляне"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 24: події та хронологія"
+    },
+    "hist.p.24.people": {
+      "skill_ids": [
+        "executed_renaissance",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "голодомор",
+        "1932",
+        "індустріалізац",
+        "колективізац",
+        "великий терор",
+        "розстріляне"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 24: постаті та культура"
+    },
+    "hist.p.25.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "ундо",
+        "оун",
+        "пацифікац",
+        "карпатська україна",
+        "волошин",
+        "рига"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 25: події та хронологія"
+    },
+    "hist.p.25.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "ундо",
+        "оун",
+        "пацифікац",
+        "карпатська україна",
+        "волошин",
+        "рига"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 25: постаті та культура"
+    },
+    "hist.p.26.events": {
+      "skill_ids": [
+        "ww2",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "друга світова",
+        "упа",
+        "шухевич",
+        "бандера",
+        "бабин яр",
+        "1941",
+        "1944"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 26: події та хронологія"
+    },
+    "hist.p.26.people": {
+      "skill_ids": [
+        "ww2",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "друга світова",
+        "упа",
+        "шухевич",
+        "бандера",
+        "бабин яр",
+        "1941",
+        "1944"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 26: постаті та культура"
+    },
+    "hist.p.27.events": {
+      "skill_ids": [
+        "postwar",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "відбудова",
+        "вісла",
+        "жданов",
+        "радянізац",
+        "крим",
+        "1946"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 27: події та хронологія"
+    },
+    "hist.p.27.people": {
+      "skill_ids": [
+        "postwar",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "відбудова",
+        "вісла",
+        "жданов",
+        "радянізац",
+        "крим",
+        "1946"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 27: постаті та культура"
+    },
+    "hist.p.28.events": {
+      "skill_ids": [
+        "thaw",
+        "shistdesiatnyky",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "відлига",
+        "хрущов",
+        "шістдесятник",
+        "симоненко",
+        "1954",
+        "совнаргосп"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 28: події та хронологія"
+    },
+    "hist.p.28.people": {
+      "skill_ids": [
+        "thaw",
+        "shistdesiatnyky",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "відлига",
+        "хрущов",
+        "шістдесятник",
+        "симоненко",
+        "1954",
+        "совнаргосп"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 28: постаті та культура"
+    },
+    "hist.p.29.events": {
+      "skill_ids": [
+        "dissidents",
+        "stagnation",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "застій",
+        "дисидент",
+        "географі",
+        "гельсінкськ",
+        "чорновіл",
+        "стус",
+        "шелест",
+        "щербицьк"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 29: події та хронологія"
+    },
+    "hist.p.29.people": {
+      "skill_ids": [
+        "dissidents",
+        "stagnation",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.08"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "застій",
+        "дисидент",
+        "географі",
+        "гельсінкськ",
+        "чорновіл",
+        "стус",
+        "шелест",
+        "щербицьк"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 29: постаті та культура"
+    },
+    "hist.p.30.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.twentieth.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "перебудова",
+        "чорнобиль",
+        "рух",
+        "суверенітет",
+        "24 серпня",
+        "1991"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 30: події та хронологія"
+    },
+    "hist.p.30.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.twentieth.09"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "перебудова",
+        "чорнобиль",
+        "рух",
+        "суверенітет",
+        "24 серпня",
+        "1991"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 30: постаті та культура"
+    },
+    "hist.p.31.events": {
+      "skill_ids": [
+        "independent_ukraine",
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.independent.01",
+        "history.independent.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "конституція 1996",
+        "гривня",
+        "кравчук",
+        "кучма",
+        "помаранчева",
+        "2004"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 31: події та хронологія"
+    },
+    "hist.p.31.people": {
+      "skill_ids": [
+        "independent_ukraine",
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.independent.01",
+        "history.independent.02"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "конституція 1996",
+        "гривня",
+        "кравчук",
+        "кучма",
+        "помаранчева",
+        "2004"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 31: постаті та культура"
+    },
+    "hist.p.32.events": {
+      "skill_ids": [
+        "hist.skill.chronology",
+        "hist.skill.statehood",
+        "hist.skill.periods",
+        "hist.skill.causes"
+      ],
+      "lesson_ids": [
+        "history.independent.03",
+        "history.independent.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "гідності",
+        "2014",
+        "ато",
+        "оос",
+        "2022",
+        "томос",
+        "єс",
+        "нато"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 32: події та хронологія"
+    },
+    "hist.p.32.people": {
+      "skill_ids": [
+        "hist.skill.people",
+        "hist.skill.culture",
+        "hist.skill.sources"
+      ],
+      "lesson_ids": [
+        "history.independent.03",
+        "history.independent.04"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "гідності",
+        "2014",
+        "ато",
+        "оос",
+        "2022",
+        "томос",
+        "єс",
+        "нато"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Тема 32: постаті та культура"
+    },
+    "eng.p.1.01": {
+      "skill_ids": [
+        "reading_matching",
+        "main_idea"
+      ],
+      "lesson_ids": [
+        "eng.reading.01",
+        "eng.reading.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: reading_matching, main_idea"
+    },
+    "eng.p.1.02": {
+      "skill_ids": [
+        "specific_detail",
+        "b1_reading"
+      ],
+      "lesson_ids": [
+        "eng.reading.02",
+        "eng.reading.07"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: specific_detail, b1_reading"
+    },
+    "eng.p.1.03": {
+      "skill_ids": [
+        "eng.skill.reading",
+        "reading"
+      ],
+      "lesson_ids": [
+        "eng.reading.05"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "gap",
+        "missing",
+        "blank",
+        "fit",
+        "complete the text",
+        "пропущ"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.reading, reading"
+    },
+    "eng.p.1.04": {
+      "skill_ids": [
+        "eng.skill.reading"
+      ],
+      "lesson_ids": [
+        "eng.lexicon.01",
+        "eng.lexicon.05",
+        "eng.travel.01"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "family",
+        "home",
+        "travel",
+        "health",
+        "hobby",
+        "shop"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.reading"
+    },
+    "eng.p.1.05": {
+      "skill_ids": [
+        "eng.skill.reading"
+      ],
+      "lesson_ids": [
+        "eng.lexicon.10",
+        "eng.lexicon.12",
+        "eng.lexicon.13"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "environment",
+        "media",
+        "science",
+        "city",
+        "weather",
+        "culture"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.reading"
+    },
+    "eng.p.1.06": {
+      "skill_ids": [
+        "eng.skill.reading"
+      ],
+      "lesson_ids": [
+        "eng.lexicon.15"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [
+        "school",
+        "education",
+        "job",
+        "career",
+        "university",
+        "work"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.reading"
+    },
+    "eng.p.2.01": {
+      "skill_ids": [
+        "eng.skill.cloze",
+        "eng.skill.context_vocabulary",
+        "grammar"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.07"
+      ],
+      "reference_keywords": [
+        "злічуван"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [
+        "plural",
+        "singular",
+        "uncountable",
+        "countable",
+        "luggage",
+        "furniture",
+        "information",
+        "news",
+        "advice"
+      ],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.cloze, eng.skill.context_vocabulary, grammar"
+    },
+    "eng.p.2.02": {
+      "skill_ids": [
+        "eng.skill.articles",
+        "articles"
+      ],
+      "lesson_ids": [
+        "eng.foundation.05",
+        "eng.grammar_b1.06"
+      ],
+      "reference_keywords": [
+        "артикль"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.articles, articles"
+    },
+    "eng.p.2.03": {
+      "skill_ids": [
+        "eng.skill.relative_clauses",
+        "eng.skill.pronouns"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.08"
+      ],
+      "reference_keywords": [
+        "займенник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.relative_clauses, eng.skill.pronouns"
+    },
+    "eng.p.2.04": {
+      "skill_ids": [
+        "eng.skill.quantifiers"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.07"
+      ],
+      "reference_keywords": [
+        "квантифікатор"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.quantifiers"
+    },
+    "eng.p.2.05": {
+      "skill_ids": [
+        "eng.skill.comparison",
+        "adjectives"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.09"
+      ],
+      "reference_keywords": [
+        "прикметник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.comparison, adjectives"
+    },
+    "eng.p.2.06": {
+      "skill_ids": [
+        "eng.skill.so_such_too_enough"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.09"
+      ],
+      "reference_keywords": [
+        "too / enough"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.so_such_too_enough"
+    },
+    "eng.p.2.07": {
+      "skill_ids": [
+        "eng.skill.numerals"
+      ],
+      "lesson_ids": [],
+      "reference_keywords": [],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.numerals"
+    },
+    "eng.p.2.08": {
+      "skill_ids": [
+        "present_perfect",
+        "tenses",
+        "verbs"
+      ],
+      "lesson_ids": [
+        "eng.foundation.02",
+        "eng.grammar_b1.02",
+        "eng.grammar_b1.04"
+      ],
+      "reference_keywords": [
+        "час"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: present_perfect, tenses, verbs"
+    },
+    "eng.p.2.09": {
+      "skill_ids": [
+        "past_simple",
+        "past_continuous",
+        "past_perfect"
+      ],
+      "lesson_ids": [
+        "eng.foundation.03",
+        "eng.grammar_b1.03"
+      ],
+      "reference_keywords": [
+        "час"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: past_simple, past_continuous, past_perfect"
+    },
+    "eng.p.2.10": {
+      "skill_ids": [
+        "future_forms"
+      ],
+      "lesson_ids": [
+        "eng.foundation.04",
+        "eng.grammar_b1.05"
+      ],
+      "reference_keywords": [
+        "час"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: future_forms"
+    },
+    "eng.p.2.11": {
+      "skill_ids": [
+        "eng.skill.passive",
+        "passive_voice"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.12"
+      ],
+      "reference_keywords": [
+        "пасив"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.passive, passive_voice"
+    },
+    "eng.p.2.12": {
+      "skill_ids": [
+        "modals"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.10"
+      ],
+      "reference_keywords": [
+        "модальн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: modals"
+    },
+    "eng.p.2.13": {
+      "skill_ids": [
+        "gerund",
+        "infinitive"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.13"
+      ],
+      "reference_keywords": [
+        "герундій"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: gerund, infinitive"
+    },
+    "eng.p.2.14": {
+      "skill_ids": [
+        "participles"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.13"
+      ],
+      "reference_keywords": [
+        "дієприкметник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: participles"
+    },
+    "eng.p.2.15": {
+      "skill_ids": [
+        "eng.skill.conditionals",
+        "conditionals"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.11",
+        "eng.grammar_b2.02"
+      ],
+      "reference_keywords": [
+        "умовн"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.conditionals, conditionals"
+    },
+    "eng.p.2.16": {
+      "skill_ids": [
+        "sequence_of_tenses",
+        "reported_speech"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b2.03"
+      ],
+      "reference_keywords": [
+        "непряма"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: sequence_of_tenses, reported_speech"
+    },
+    "eng.p.2.17": {
+      "skill_ids": [
+        "word_order",
+        "agreement"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.01"
+      ],
+      "reference_keywords": [
+        "узгодження"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: word_order, agreement"
+    },
+    "eng.p.2.18": {
+      "skill_ids": [
+        "prepositions",
+        "dependent_prepositions"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.14"
+      ],
+      "reference_keywords": [
+        "прийменник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: prepositions, dependent_prepositions"
+    },
+    "eng.p.2.19": {
+      "skill_ids": [
+        "linking_words",
+        "conjunctions"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.15",
+        "eng.grammar_b2.04"
+      ],
+      "reference_keywords": [
+        "сполучник"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: linking_words, conjunctions"
+    },
+    "eng.p.2.20": {
+      "skill_ids": [
+        "eng.skill.word_formation",
+        "word_formation"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b1.16"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.word_formation, word_formation"
+    },
+    "eng.p.2.21": {
+      "skill_ids": [
+        "phrasal_verbs",
+        "collocations"
+      ],
+      "lesson_ids": [
+        "eng.grammar_b2.05"
+      ],
+      "reference_keywords": [
+        "колокац"
+      ],
+      "reference_required": true,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: phrasal_verbs, collocations"
+    },
+    "eng.p.2.22": {
+      "skill_ids": [
+        "eng.skill.context_vocabulary",
+        "eng.skill.cloze",
+        "vocabulary_in_context",
+        "synonyms",
+        "confusable_words"
+      ],
+      "lesson_ids": [
+        "eng.reading.08",
+        "eng.grammar_b2.06"
+      ],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Навички: eng.skill.context_vocabulary, eng.skill.cloze, vocabulary_in_context, synonyms, confusable_words"
+    },
+    "eng.p.3.01": {
+      "skill_ids": [],
+      "lesson_ids": [],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Поза НМТ-2026 (аудіювання)"
+    },
+    "eng.p.3.02": {
+      "skill_ids": [],
+      "lesson_ids": [],
+      "reference_keywords": [],
+      "reference_required": false,
+      "prompt_keywords": [],
+      "exclude_keywords": [],
+      "rationale": "Поза НМТ-2026 (письмо)"
+    }
+  }
+}

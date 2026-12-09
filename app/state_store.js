@@ -3,6 +3,7 @@ import {makeParticipantId, normalizeHypotheses, normalizeRecommenderVariant, DEF
 import {pilotVariant, validPilotCode} from './pilot.js';
 import {defaultState, STORE_KEY, LEGACY_STORE_KEY} from './app_state.js';
 import {normalizeTheme} from './appearance.js';
+import {normalizeVocabMastery} from './vocab_mastery.js';
 
 export function createStateStore({topicById = () => null, notify = () => {}, storage = null} = {}) {
   let localDataCorrupt = false;
@@ -28,11 +29,13 @@ export function createStateStore({topicById = () => null, notify = () => {}, sto
     if (!loaded.profile || typeof loaded.profile !== 'object' || Array.isArray(loaded.profile)) loaded.profile = defaults.profile;
     loaded.profile = {...defaults.profile, ...loaded.profile};
     loaded.profile.name = typeof loaded.profile.name === 'string' ? loaded.profile.name.trim().slice(0,40) : '';
+    loaded.profile.classCode = typeof loaded.profile.classCode === 'string' ? loaded.profile.classCode.trim().slice(0,32) : '';
+    loaded.profile.uiStyle = ['classic', 'editorial', 'cushion', 'swiss', 'glass'].includes(loaded.profile.uiStyle) ? loaded.profile.uiStyle : 'classic';
     loaded.profile.avatarColor = accents.includes(loaded.profile.avatarColor) ? loaded.profile.avatarColor : 'violet';
     loaded.profile.visualMotion = loaded.profile.visualMotion === 'aurora' ? 'aurora' : 'calm';
     const type = loaded.profile.typography && typeof loaded.profile.typography === 'object' ? loaded.profile.typography : {};
-    const uiFamilies = ['system','Inter','Manrope','Rubik'];
-    const readingFamilies = ['system','Literata','Source Serif 4','Noto Serif'];
+    const uiFamilies = ['system','Inter','Manrope','Rubik','Literata','Verdana','Trebuchet MS'];
+    const readingFamilies = ['system','Literata','Source Serif 4','Noto Serif','Inter','Manrope','Verdana'];
     loaded.profile.typography = {
       uiFamily: uiFamilies.includes(type.uiFamily) ? type.uiFamily : 'system',
       uiScale: Math.max(90,Math.min(140,Math.round(Number(type.uiScale)||100))),
@@ -94,6 +97,7 @@ export function createStateStore({topicById = () => null, notify = () => {}, sto
       if (!row || typeof row !== 'object' || Array.isArray(row)) { delete loaded.cardSchedule[id]; continue; }
       loaded.cardSchedule[id] = {box: Math.max(1, Math.min(5, Number(row.box) || 1)), dueAt: Math.max(0, Number(row.dueAt) || 0), reviews: Math.max(0, Number(row.reviews) || 0), lastRating: ['unknown','hard','known'].includes(row.lastRating) ? row.lastRating : undefined};
     }
+    loaded.vocabMastery = normalizeVocabMastery(loaded.vocabMastery);
     if (!loaded.cardGameBest || typeof loaded.cardGameBest !== 'object' || !Number.isFinite(Number(loaded.cardGameBest.pairs))) loaded.cardGameBest = {};
     if (!loaded.dailyChallenge || typeof loaded.dailyChallenge !== 'object' || !/^\d{4}-\d{2}-\d{2}$/.test(loaded.dailyChallenge.date || '') || !Number.isInteger(loaded.dailyChallenge.index) || loaded.dailyChallenge.index < 0 || loaded.dailyChallenge.index > 5 || !Number.isInteger(loaded.dailyChallenge.score) || loaded.dailyChallenge.score < 0 || loaded.dailyChallenge.score > 5) loaded.dailyChallenge = {};
     if (!Number.isFinite(Number(loaded.cardNewLimit))) loaded.cardNewLimit = 10;

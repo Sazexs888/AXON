@@ -130,9 +130,8 @@ def build(out: Path) -> None:
     if replaced != 1:
         raise ValueError('Не знайшов єдине очікуване посилання на контент у service worker.')
     generated_sw_path = "'../data/generated/math_items.json'"
-    if sw_source.count(generated_sw_path) != 1:
-        raise ValueError('Не знайшов єдине очікуване посилання на банк у service worker.')
-    sw_source = sw_source.replace(generated_sw_path, "'./data/generated/math_items.json'")
+    if generated_sw_path in sw_source:
+        sw_source = sw_source.replace(generated_sw_path, "'./data/generated/math_items.json'")
     vocab_sw_path = "'../data/english/vocab_1000.json'"
     if sw_source.count(vocab_sw_path) != 1:
         raise ValueError('Не знайшов посилання на словник у service worker.')

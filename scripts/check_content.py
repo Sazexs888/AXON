@@ -5,6 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from backend.app.content import CONTENT_PATH, all_topics, load_content, validate_content  # noqa: E402
+from scripts.sample_content import collect as collect_visible  # noqa: E402
 
 content = load_content()
 problems = validate_content(content)
@@ -12,9 +13,10 @@ questions = sum(len(s["questions"]) for s in content["subjects"])
 drafts = sum(1 for s in content["subjects"] for q in s["questions"] if q.get("status") == "draft")
 lessons = sum(1 for t in all_topics(content) if "lesson" in t)
 error_types = content.get("error_types", [])
+visible_items = collect_visible()
 print(f"{CONTENT_PATH.relative_to(CONTENT_PATH.parents[1])}: {len(content['subjects'])} предмети, "
       f"{len(all_topics(content))} тем, {lessons} уроки, {questions} завдань ({drafts} у статусі draft), "
-      f"{len(error_types)} типів помилок")
+      f"{len(error_types)} типів помилок; видимих у всіх банках: {len(visible_items)}")
 if problems:
     print("ПРОБЛЕМИ:\n- " + "\n- ".join(problems))
     sys.exit(1)

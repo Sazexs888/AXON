@@ -1,4 +1,6 @@
 import {advanceCardQueue, countedSeconds, countUk, FORMS, hasPurpose, reviewLeitner, selectCardSession} from './model.js';
+import {canonicalVocabKey, recordVocabOutcome, summarizeVocabMastery} from './vocab_mastery.js';
+import {runTypedVocabQuiz} from './vocab_quiz.js';
 
 export function questionFlashcards(questions, cardSchedule = {}) {
   return questions.filter(q => {
@@ -67,10 +69,11 @@ const VOCAB_DECK_TITLES = {
   'fashion-clothes-appearance': 'Одяг і зовнішність', 'crime-law-safety': 'Право і безпека', 'history-time-change': 'Історія і час',
   'geography-countries': 'Географія і країни', 'home-cooking-dining-out': 'Дім, кухня, ресторани',
   'business-industry-innovation': 'Бізнес та інновації', 'phrasal-verbs-idiomatic-expressions-b1': 'Фразові дієслова й ідіоми (B1)',
-  'academic-linking-vocabulary-b1': 'Слова-зв’язки (B1)', 'daily-routine-lifestyle': 'Щоденне життя', education: 'Освіта й навчання', travel: 'Подорожі й транспорт', technology: 'Технології та інтернет', work: 'Робота, кар’єра, гроші', health: 'Їжа і здоров’я', environment: 'Довкілля і природа',
+  'academic-linking-vocabulary-b1': 'Слова-зв’язки (B1)', 'daily-routine-lifestyle': 'Щоденне життя', daily: 'Щоденне життя', education: 'Освіта й навчання', travel: 'Подорожі й транспорт', technology: 'Технології та інтернет', work: 'Робота, кар’єра, гроші', health: 'Їжа і здоров’я', environment: 'Довкілля і природа',
 };
 
 function renderCards() {
+  refreshVocabStats();
   const cards = allFlashcards();
   const deck = $('#card-deck');
   if (!deck) return;
@@ -93,11 +96,11 @@ function renderCards() {
     return ids.length ? `<optgroup label="${escapeHTML(label)}">${ids.map(options).join('')}</optgroup>` : '';
   }).join('');
   const vocab = (getContent().cards || []).filter(card => card.vocabWord);
-  const learned = vocab.filter(card => Number(getState().cardSchedule?.[card.id]?.box || 0) >= 4).length;
+  const learned = vocab.filter(card => Number(getState().cardSchedule?.[card.id]?.box || 0) >= 4 || getState().vocabMastery?.[canonicalVocabKey(card.id)]?.status === 'known').length;
   const progress = $('#vocab-progress');
   if (progress) progress.textContent = getContent().englishVocabulary?.loaded
-    ? (() => { const target = Number(getContent().englishVocabulary.targetCount) || 0; const size = vocab.length >= target ? `У словнику ${countUk(vocab.length, FORMS.word)}` : `У словнику ${vocab.length} із ${target} слів`; return `${size}; вивчено ${learned}. Матеріали — чернетки.`; })()
-    : 'Словник із 1000 слів завантажиться під час відкриття карток.';
+    ? (() => { const target = Number(getContent().englishVocabulary.targetCount) || 0; const size = vocab.length >= target ? `У словнику ${countUk(vocab.length, FORMS.word)}` : `У словнику ${vocab.length} із ${target} слів`; return `${size}; вивчено ${learned}.`; })()
+    : 'Словник із 5000 слів завантажиться під час відкриття карток.';
   if ([...deck.options].some(o => o.value === previous)) deck.value = previous;
   $('#card-new-limit').value = String(getState().cardNewLimit);
   $('#card-new-limit').setAttribute('aria-description', getState().cardNewLimit === 0 ? 'Нові картки вимкнено; доступні лише повторення.' : `Щоденний ліміт нових карток: ${getState().cardNewLimit}.`);
@@ -124,10 +127,20 @@ function gameCards(min = 4) {
 // The prompt side of a card must not contain its own answer (e.g. an example sentence).
 const promptFace = text => String(text ?? '').split('\n')[0].replace(/\s*Приклад:.*$/su, '').trim();
 const ROUND = 10;
-function stopCardGame() { if (gameTimer) clearInterval(gameTimer); gameTimer = null; }
+let pairResetTimer = null;
+let gameEpoch = 0;
+function stopCardGame() {
+  gameEpoch++;
+  if (gameTimer) clearInterval(gameTimer);
+  gameTimer = null;
+  if (pairResetTimer) clearTimeout(pairResetTimer);
+  pairResetTimer = null;
+}
 async function startPairGame() {
   stopCardGame();
+  const epoch = gameEpoch;
   const {pairMatchScore} = await loadCardGames();
+  if (epoch !== gameEpoch) return;
   const area = $('#card-game-area');
   const grouped = new Map(); gameCards(12).forEach(card => { const rows=grouped.get(card.familyId)||[]; rows.push(card); grouped.set(card.familyId,rows); });
   const families=[...grouped.values()].filter(rows=>rows.length>1).sort(()=>Math.random()-.5).slice(0,6);
@@ -137,7 +150,7 @@ async function startPairGame() {
   const open = new Set(); let matched = new Set(); let moves = 0; const started = Date.now();
   const paint = () => { area.innerHTML = `<p>Пари: ${matched.size / 2}/6 · Ходи: ${moves} <span id="pair-status" aria-live="polite"></span></p><div class="pair-board">${deck.map((c,i) => `<button class="pair-card" data-pair="${i}" aria-pressed="${open.has(c.flashId) || matched.has(c.flashId)}">${open.has(c.flashId) || matched.has(c.flashId) ? escapeHTML(promptFace(c.front)) : 'Показати картку'}</button>`).join('')}</div>`; area.querySelectorAll('[data-pair]').forEach(btn => btn.addEventListener('click', () => {
     const card = deck[Number(btn.dataset.pair)]; if (matched.has(card.flashId) || open.has(card.flashId) || open.size >= 2) return;
-    open.add(card.flashId); if (open.size === 2) { moves++; const ids = [...open]; if (pairMatchScore(deck, ids)) { ids.forEach(id => matched.add(id)); open.clear(); if (matched.size === 12) { const seconds = Math.ceil((Date.now()-started)/1000); getState().cardGameBest.pairs = Math.min(getState().cardGameBest.pairs || Infinity, seconds); if (!Number.isFinite(getState().cardGameBest.pairs)) getState().cardGameBest.pairs = seconds; saveState(); area.innerHTML = `<p role="status">Усі пари знайдено за ${seconds} с і ${moves} ходів. Найкращий час: ${getState().cardGameBest.pairs} с.</p>`; return; } } else setTimeout(() => { open.clear(); paint(); }, 700); }
+    open.add(card.flashId); if (open.size === 2) { moves++; const ids = [...open]; if (pairMatchScore(deck, ids)) { ids.forEach(id => matched.add(id)); open.clear(); if (matched.size === 12) { const seconds = Math.ceil((Date.now()-started)/1000); getState().cardGameBest.pairs = Math.min(getState().cardGameBest.pairs || Infinity, seconds); if (!Number.isFinite(getState().cardGameBest.pairs)) getState().cardGameBest.pairs = seconds; saveState(); area.innerHTML = `<p role="status">Усі пари знайдено за ${seconds} с і ${moves} ходів. Найкращий час: ${getState().cardGameBest.pairs} с.</p>`; return; } } else { pairResetTimer = setTimeout(() => { pairResetTimer = null; if (epoch !== gameEpoch) return; open.clear(); paint(); }, 700); } }
     paint();
   })); };
   paint();
@@ -153,14 +166,23 @@ async function startLightningGame() {
     const card = pool[index % pool.length];
     area.innerHTML = `<p><b>${remaining} с</b> · знаю ${known} · повторити ${unknown}</p><article class="study-card"><h3>${escapeHTML(promptFace(card.front))}</h3><p id="lightning-answer" hidden>${escapeHTML(card.back)}</p></article><div class="card-actions"><button id="lightning-reveal" class="primary-button">Показати відповідь</button><button class="primary-button" data-lightning="known" hidden>Знаю</button><button class="subtle-button" data-lightning="unknown" hidden>Не знаю · повторити</button></div>`;
     $('#lightning-reveal').addEventListener('click', () => { $('#lightning-answer').hidden = false; $('#lightning-reveal').hidden = true; area.querySelectorAll('[data-lightning]').forEach(btn => { btn.hidden = false; }); });
-    area.querySelectorAll('[data-lightning]').forEach(btn => btn.addEventListener('click', () => { const rating = btn.dataset.lightning; if (rating === 'known') known++; else { unknown++; getState().cardSchedule = reviewLeitner(getState().cardSchedule, card.flashId, 'unknown'); saveState(); } index++; if (index >= pool.length) index = 0; paint(); }));
+    area.querySelectorAll('[data-lightning]').forEach(btn => btn.addEventListener('click', () => { const rating = btn.dataset.lightning; if (card.vocabWord) { getState().vocabMastery ||= {}; recordVocabOutcome(getState().vocabMastery, card.familyId || card.id, rating === 'known' ? 'known' : 'unknown'); } if (rating === 'known') known++; else { unknown++; getState().cardSchedule = reviewLeitner(getState().cardSchedule, card.flashId, 'unknown'); } saveState(); refreshVocabStats(); index++; if (index >= pool.length) index = 0; paint(); }));
   };
   paint(); gameTimer = setInterval(() => { remaining--; if (remaining <= 0) { stopCardGame(); area.innerHTML = `<p role="status">Час! Знаю: ${known}, повторити: ${unknown}. Помилки не додані до журналу оцінювання.</p>`; } else { const counter = area.querySelector('p'); if (counter) counter.innerHTML = `<b>${remaining} с</b> · знаю ${known} · повторити ${unknown}`; } }, 1000);
 }
-async function startTypedGame() {
-  stopCardGame(); const {deterministicSample, typedAnswerMatches} = await loadCardGames(); const original = gameCards(); const pool = deterministicSample(original, Date.now(), Math.min(ROUND, original.length)); let index = 0, correct = 0, checked = false; const area = $('#card-game-area');
-  const paint = () => { checked = false; if (index >= pool.length) { area.innerHTML = `<p role="status">Раунд завершено: ${correct} із ${pool.length}. Ця вправа не змінює оцінку тем.</p><button class="primary-button" id="typed-again">Ще раунд</button>`; $('#typed-again').addEventListener('click', startTypedGame); return; } const card = pool[index]; const expected=String(card.back).split('\n')[0]; area.innerHTML = `<p>Картка ${index + 1}/${pool.length} · правильних ${correct}</p><article class="study-card"><h3>${escapeHTML(promptFace(card.front))}</h3></article><label class="response-field">Твоя відповідь<input id="typed-card-answer" autocomplete="off"></label><div class="card-actions"><button class="primary-button" id="typed-check">Перевірити</button><button class="subtle-button" id="typed-next" hidden>Далі</button></div><p id="typed-feedback" aria-live="polite"></p>`; $('#typed-card-answer').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); if (!checked) $('#typed-check').click(); else $('#typed-next').click(); } }); $('#typed-card-answer').focus(); $('#typed-check').addEventListener('click', () => { if (checked) return; checked=true; const ok=typedAnswerMatches(expected, $('#typed-card-answer').value); if(ok) correct++; $('#typed-feedback').textContent = ok ? 'Збіг. Добре пригадано!' : `Очікувана відповідь: ${expected}`; $('#typed-next').hidden=false; $('#typed-check').disabled=true; }); $('#typed-next').addEventListener('click', () => { index++; paint(); }); };
-  if (pool.length) paint(); else area.textContent = 'Карток поки немає.';
+function ensureVocabMasteryMap() {
+  getState().vocabMastery ||= {};
+  return getState().vocabMastery;
+}
+function refreshVocabStats() {
+  const statsEl = $('#vocab-quiz-stats');
+  if (!statsEl) return;
+  const summary = summarizeVocabMastery(allFlashcards(), ensureVocabMasteryMap());
+  statsEl.innerHTML = `Усі слова: <b>${summary.total}</b> · <span class="vocab-stat-known">Знаю: <b>${summary.knownCount}</b></span> · <span class="vocab-stat-unknown">Не знаю: <b>${summary.unknownCount}</b></span>`;
+}
+async function startTypedGame(opts = {}) {
+  stopCardGame();
+  return runTypedVocabQuiz({$, escapeHTML, getState, saveState, allFlashcards, gameCards, loadCardGames, vocabDeckTitles: VOCAB_DECK_TITLES, refreshVocabStats, roundSize: ROUND, opts});
 }
 async function startClozeGame() {
   stopCardGame();
@@ -186,6 +208,9 @@ async function startClozeGame() {
       if (area.querySelector('[data-cloze][disabled]')) return;
       const ok = button.dataset.cloze === cloze.answer;
       if (ok) correct++;
+      recordVocabOutcome(ensureVocabMasteryMap(), card.familyId || card.id, ok ? 'known' : 'unknown');
+      saveState();
+      refreshVocabStats();
       area.querySelectorAll('[data-cloze]').forEach(option => { option.disabled = true; if (option.dataset.cloze === cloze.answer) option.classList.add('answer-correct'); });
       $('#cloze-feedback').textContent = ok ? `Так. ${card.front} — ${card.back}` : `Правильне слово: ${card.front} — ${card.back}`;
       $('#cloze-next').hidden = false;
@@ -339,5 +364,5 @@ function speakScheduledEnglishCard() {
   }
   function clearActiveCard() { activeCard = null; }
   return {allFlashcards, renderCards, renderDailyChallenge, stopCardGame, startPairGame, startLightningGame, startTypedGame, startClozeGame, startDailyChallenge,
-    revealScheduledCard, flipScheduledCard, rateScheduledCard, speakScheduledEnglishCard, getActiveCard: () => activeCard, setSearchCard, selectSubjectDeck, clearActiveCard};
+    revealScheduledCard, flipScheduledCard, rateScheduledCard, speakScheduledEnglishCard, getActiveCard: () => activeCard, setSearchCard, selectSubjectDeck, clearActiveCard, refreshVocabStats, vocabDeckTitles: VOCAB_DECK_TITLES};
 }

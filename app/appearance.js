@@ -1,5 +1,6 @@
 import {activitySummary, pluralUk} from './model.js';
 import {GEMINI_THEMES} from './gemini_themes.js';
+import {applyCustomMedia} from './media_prefs.js';
 
 const CURATED_GEMINI_IDS = ['rankova_kava','lon','shavliya','terakota','burshtyn','zakhid_u_karpatakh','hlybokyi_okean','pivnichne_syayvo','obsydian','tsytrus','pop_art','sakura','vektor'];
 const CURATED_NATIVE = {
@@ -51,8 +52,24 @@ export function applyAppearance(state, doc=globalThis.document) {
     } else { accentStyle.removeProperty('--accent'); accentStyle.removeProperty('--accent-2'); }
   }
   const type = state.profile?.typography || {};
-  const uiFamilies = {system:'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',Inter:'Inter,system-ui,sans-serif',Manrope:'Manrope,system-ui,sans-serif',Rubik:'Rubik,system-ui,sans-serif'};
-  const readingFamilies = {system:'Georgia,"Times New Roman",serif',Literata:'Literata,Georgia,serif','Source Serif 4':'"Source Serif 4",Georgia,serif','Noto Serif':'"Noto Serif",Georgia,serif'};
+  const uiFamilies = {
+    system:'system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif',
+    Inter:'Inter,system-ui,sans-serif',
+    Manrope:'Manrope,system-ui,sans-serif',
+    Rubik:'Rubik,system-ui,sans-serif',
+    Literata:'Literata,Georgia,serif',
+    Verdana:'Verdana,Geneva,sans-serif',
+    'Trebuchet MS':'"Trebuchet MS",sans-serif',
+  };
+  const readingFamilies = {
+    system:'Georgia,"Times New Roman",serif',
+    Literata:'Literata,Georgia,serif',
+    'Source Serif 4':'"Source Serif 4",Georgia,serif',
+    'Noto Serif':'"Noto Serif",Georgia,serif',
+    Inter:'Inter,system-ui,sans-serif',
+    Manrope:'Manrope,system-ui,sans-serif',
+    Verdana:'Verdana,Geneva,sans-serif',
+  };
   doc.documentElement.style.setProperty('--ui-font', uiFamilies[type.uiFamily] || uiFamilies.system);
   doc.documentElement.style.setProperty('--ui-scale', `${Math.max(90,Math.min(140,Number(type.uiScale)||100))/100}`);
   doc.documentElement.style.setProperty('--reading-font', readingFamilies[type.readingFamily] || readingFamilies.system);
@@ -71,7 +88,23 @@ export function applyAppearance(state, doc=globalThis.document) {
     if (readingFace !== 'system') loads.push(doc.fonts.load(`16px \"${readingFace}\"`, 'Ґрунтовне читання'));
     Promise.all(loads).catch(() => {});
   }
+const UI_STYLE_FILES = {classic: 'classic_fx.css', editorial: 'editorial.css', cushion: 'cushion.css', swiss: 'swiss.css', glass: 'glass.css'};
+
+  const activeUiStyle = ['classic', 'editorial', 'cushion', 'swiss', 'glass'].includes(state?.profile?.uiStyle) ? state.profile.uiStyle : 'classic';
   doc.body.classList.toggle('reduce-motion', Boolean(state.reduceMotion));
+  doc.body.dataset.uiStyle = activeUiStyle;
+  if (doc.head) {
+    const href = new URL(`./ui/${UI_STYLE_FILES[activeUiStyle]}`, import.meta.url).href;
+    let link = doc.getElementById('axon-ui-style-css');
+    if (!link) {
+      link = doc.createElement('link');
+      link.id = 'axon-ui-style-css';
+      link.rel = 'stylesheet';
+      doc.head.append(link);
+    }
+    if (link.href !== href) link.href = href;
+  }
+  applyCustomMedia(doc);
   return palette;
 }
 
@@ -82,9 +115,14 @@ export function renderProfile(state, doc=globalThis.document) {
   const petEnabled=doc.querySelector('#pet-enabled'); if(petEnabled) petEnabled.checked=profile.petEnabled!==false; const petScale=doc.querySelector('#pet-scale'); if(petScale) petScale.value=String(profile.petScale||3); const petOpacity=doc.querySelector('#pet-opacity'); if(petOpacity) petOpacity.value=String(Math.round((Number(profile.petOpacity??1))*100)); const petStyle=doc.querySelector('#pet-style'); if(petStyle) petStyle.value=profile.petStyle==='pixel'?'pixel':'hd'; const petRemember=doc.querySelector('#pet-remember-position'); if(petRemember) petRemember.checked=profile.petRememberPosition!==false;
   const input = doc.querySelector('#profile-name');
   if (input && doc.activeElement !== input) input.value = profile.name || '';
+  const classInput = doc.querySelector('#profile-class-code');
+  if (classInput && doc.activeElement !== classInput) classInput.value = profile.classCode || '';
+  const uiStyleSelect = doc.querySelector('#ui-style-mode');
+  if (uiStyleSelect) uiStyleSelect.value = ['classic', 'editorial', 'cushion', 'swiss', 'glass'].includes(profile.uiStyle) ? profile.uiStyle : 'classic';
   const color = ['violet','mint','blue','amber','rose','cyan','coral','green'].includes(profile.avatarColor) ? profile.avatarColor : 'violet';
   const initial = (profile.name || 'Учень').trim().split(/\s+/).slice(0,2).map(part => [...part][0] || '').join('').toLocaleUpperCase('uk') || 'У';
   doc.querySelectorAll('.avatar,.top-avatar').forEach(node => { node.textContent = initial; node.dataset.avatarColor = color; });
+  applyCustomMedia(doc);
   const nameLabel = doc.querySelector('.profile-copy b');
   if (nameLabel) nameLabel.textContent = profile.name?.trim() || 'Мій профіль';
   const greeting=doc.querySelector('#home-greeting'); if(greeting) greeting.textContent=profile.name?.trim() || 'досліднику';

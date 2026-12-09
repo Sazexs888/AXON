@@ -54,10 +54,11 @@ test('reviews are spaced in real time: a burst of answers stays at 3 days, due r
   const now = Date.UTC(2026, 10, 7);
   const burst = Array.from({length: 6}, (_, i) => ({topic: 'x', correct: true, mode: 'learn', timestamp: now + i * 60000}));
   assert.equal(masteryReviewStatus(burst, 'x', {p: .99, n: 6}, now).intervalDays, 3);
-  const spaced = [0, 1, 2].map(i => ({topic: 'x', correct: true, mode: 'learn', timestamp: now + i * 60000}));
+  // Honest mastery requires 4 initial attempts before spaced reviews advance 3 -> 7 -> 14 days.
+  const spaced = [0, 1, 2, 3].map(i => ({topic: 'x', correct: true, mode: 'learn', timestamp: now + i * 10000}));
   spaced.push({topic: 'x', correct: true, mode: 'learn', timestamp: now + 3 * DAY + 120000});
   spaced.push({topic: 'x', correct: true, mode: 'learn', timestamp: now + 11 * DAY});
-  const status = masteryReviewStatus(spaced, 'x', {p: .99, n: 5}, now + 12 * DAY);
+  const status = masteryReviewStatus(spaced, 'x', {p: .99, n: 6}, now + 12 * DAY);
   assert.deepEqual(status, {mastered: true, due: false, dueAt: now + 25 * DAY, intervalDays: 14});
   const wrongAfter = [...spaced, {topic: 'x', correct: false, mode: 'learn', timestamp: now + 26 * DAY}];
   assert.equal(masteryReviewStatus(wrongAfter, 'x', {p: .9, n: 6}, now + 27 * DAY).mastered, false);

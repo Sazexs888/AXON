@@ -282,7 +282,7 @@ def run(args: argparse.Namespace) -> None:
         # mathematics; all other scenarios must expose the four subjects.
         shortcut_count = "document.querySelectorAll('#subject-shortcuts button').length >= 1" if args.scenario == "pilot" else "document.querySelectorAll('#subject-shortcuts button').length >= 4"
         wait_for(driver, shortcut_count)
-        wait_for(driver, "performance.getEntriesByType('resource').some(x => x.name.includes('seed_content.json'))")
+        wait_for(driver, "performance.getEntriesByType('resource').some(x => x.name.includes('seed_content.json') || x.name.includes('seed_core.json'))")
         wait_for(driver, "performance.getEntriesByType('resource').some(x => x.name.includes('icons.svg'))")
         wait_for(driver, "document.querySelector('.nav-svg use')?.getAttribute('href')?.includes('icons.svg#')")
         print(f"Завантажено інтерфейс: {url}")
@@ -1040,7 +1040,8 @@ def run(args: argparse.Namespace) -> None:
             if scroll_geometry['y'] < 200:
                 raise RuntimeError(f"Не вдалося прокрутити урок для перевірки збереження позиції: {scroll_geometry}")
             wait_for(driver, f"(JSON.parse(localStorage.getItem('vektor-prototype-state-v2')||'{{}}').courseProgress?.['{lesson_id}']?.scrollTop||0) >= 200")
-            driver.js("document.querySelector('[data-course-action=bookmark]').click();document.querySelector('[data-course-note]').value='QA нотатка';document.querySelector('[data-course-note]').dispatchEvent(new Event('change',{bubbles:true}));document.querySelectorAll('.course-question input[type=radio][value=\"0\"]').forEach(x=>x.click());document.querySelector('[data-course-action=check-quiz]').click();document.querySelector('.course-flashcard summary').click();document.querySelector('[data-course-card-rating=known]').click()")
+            driver.js("document.querySelector('[data-course-action=bookmark]').click();document.querySelector('[data-course-note]').value='QA нотатка';document.querySelector('[data-course-note]').dispatchEvent(new Event('change',{bubbles:true}));document.querySelector('.course-flashcard summary').click();document.querySelector('[data-course-card-rating=known]').click()")
+            driver.js_async(f"""const done=arguments[arguments.length-1];fetch('../data/course/math/{lesson_id}.json').then(r=>r.json()).then(lesson=>{{(lesson.mini_test||[]).forEach((q,i)=>{{const input=document.querySelector(`input[name="course-q-${{i}}"][value="${{q.answer}}"]`);if(input)input.click();}});document.querySelector('[data-course-action=check-quiz]').click();done(true);}});""")
             wait_for(driver, "document.querySelector('#course-content .course-quiz-result ol li')")
             driver.js("document.querySelector('[data-course-action=complete]').click()")
             saved = driver.js(f"const s=JSON.parse(localStorage.getItem('vektor-prototype-state-v2')||'{{}}');const p=s.courseProgress?.['{lesson_id}'];return {{saved:!!p?.completedAt,bookmarked:p?.bookmarked,note:p?.note,quiz:p?.quizCorrect,reviewDue:!!p?.reviewDueAt,cardDue:!!p?.courseCards?.[0]?.dueAt}}")

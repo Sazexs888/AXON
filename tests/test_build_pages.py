@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts.build_pages import build_pages  # noqa: E402
+from scripts.build_pages import build_pages, verify_pages  # noqa: E402
 
 
 class BuildPagesTest(unittest.TestCase):
@@ -27,6 +27,19 @@ class BuildPagesTest(unittest.TestCase):
             self.assertIn("serviceWorker.register('sw.js'", modules)
             manifest = json.loads((app / "manifest.webmanifest").read_text(encoding="utf-8"))
             self.assertEqual(manifest.get("scope"), "./")
+
+    def test_verify_pages_rejects_service_role_jwt_but_allows_anon_jwt(self):
+        import base64
+        (ROOT / "tmp").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT / "tmp") as folder:
+            out = Path(folder) / "pages"
+            build_pages(out)  # passes with real anon JWT in app/pilot_config.js
+            hdr = base64.urlsafe_b64encode(b'{"alg":"HS256","typ":"JWT"}').decode().rstrip("=")
+            body = base64.urlsafe_b64encode(b'{"role":"service_role","iss":"supabase"}').decode().rstrip("=")
+            fake_jwt = f"{hdr}.{body}.sig123456"
+            (out / "app" / "leaked_secret.js").write_text(f"export const K = '{fake_jwt}';\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                verify_pages(out)
 
 
 if __name__ == "__main__":

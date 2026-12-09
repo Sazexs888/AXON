@@ -1,0 +1,508 @@
+{
+  "subject": "english",
+  "title": "Програма НМТ-2026 з англійської мови (елементарні пункти)",
+  "accessed_at": "2026-12-04",
+  "source_url": "https://testportal.gov.ua/progeng/",
+  "structure_2026": {
+    "total_tasks": 32,
+    "time_minutes": 60,
+    "max_raw_score": 32,
+    "min_pass_raw": 5,
+    "types": {
+      "single_choice": 5,
+      "matching": 11,
+      "gap_fill": 16
+    }
+  },
+  "expected_count": 30,
+  "section_counts": {
+    "Читання (Reading)": 6,
+    "Використання мови (Use of English)": 22,
+    "Аудіювання та письмо (поза НМТ-2026)": 2
+  },
+  "items": [
+    {
+      "id": "eng.p.1.01",
+      "section": "Читання (Reading)",
+      "subsection": "Головна ідея",
+      "title": "Визначення головної ідеї та добір заголовків до абзаців (Matching)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Читання» (Reading)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Читання (Reading)",
+        "item_no": "Пояснювальна записка"
+      },
+      "skill_type": "reading",
+      "quote": "загальної середньої освіти, рівнів навчальних досягнень, визначених у"
+    },
+    {
+      "id": "eng.p.1.02",
+      "section": "Читання (Reading)",
+      "subsection": "Детальне розуміння",
+      "title": "Пошук конкретної інформації та деталей у тексті (Multiple Choice)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Читання» (Reading)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Читання (Reading)",
+        "item_no": "Пояснювальна записка"
+      },
+      "skill_type": "reading",
+      "quote": "читати і розуміти автентичні тексти різних жанрів і видів із різним рівнем розуміння змісту"
+    },
+    {
+      "id": "eng.p.1.03",
+      "section": "Читання (Reading)",
+      "subsection": "Зв’язність тексту",
+      "title": "Відновлення пропущених частин речень чи абзаців у тексті (Gapped Text)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Читання» (Reading)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Читання (Reading)",
+        "item_no": "Пояснювальна записка"
+      },
+      "skill_type": "reading",
+      "quote": "читати і розуміти автентичні тексти різних жанрів і видів",
+      "quote_shared_reason": "Читання автентичних текстів із різним рівнем розуміння змісту"
+    },
+    {
+      "id": "eng.p.1.04",
+      "section": "Читання (Reading)",
+      "subsection": "Особистісна сфера",
+      "title": "Розуміння текстів особистісної сфери (родина, побут, здоров’я, подорожі)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Читання» (Reading)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Читання (Reading)",
+        "item_no": "Додаток 1"
+      },
+      "skill_type": "reading",
+      "quote": "родинні традиції та свята"
+    },
+    {
+      "id": "eng.p.1.05",
+      "section": "Читання (Reading)",
+      "subsection": "Публічна сфера",
+      "title": "Розуміння текстів публічної сфери (медіа, культура, наука, довкілля)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Читання» (Reading)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Читання (Reading)",
+        "item_no": "Додаток 1"
+      },
+      "skill_type": "reading",
+      "quote": "наказ Міністерства освіти і науки"
+    },
+    {
+      "id": "eng.p.1.06",
+      "section": "Читання (Reading)",
+      "subsection": "Освітня й професійна сфери",
+      "title": "Розуміння текстів освітньої та професійної сфер",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Читання» (Reading)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Читання (Reading)",
+        "item_no": "Додаток 1"
+      },
+      "skill_type": "reading",
+      "quote": "чинних програмах з іноземних мов для освітніх навчальних закладів"
+    },
+    {
+      "id": "eng.p.2.01",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Іменник",
+      "title": "Злічувані та незлічувані іменники, однина і множина, присвійний відмінок",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "regular nouns - singular and plural"
+    },
+    {
+      "id": "eng.p.2.02",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Артиклі",
+      "title": "Означений (the), неозначений (a/an) та нульовий артиклі",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "'a/an' with single countable nouns"
+    },
+    {
+      "id": "eng.p.2.03",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Займенники",
+      "title": "Особові, присвійні, вказівні, зворотні, неозначені й відносні займенники",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "personal pronouns 'I, you, he, she, it, we, they'"
+    },
+    {
+      "id": "eng.p.2.04",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Квантифікатори",
+      "title": "Уживання some, any, much, many, a lot of, few, little",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "basic quantifiers (a lot, a little, very, too, rather, etc)"
+    },
+    {
+      "id": "eng.p.2.05",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Прикметник і прислівник",
+      "title": "Ступені порівняння прикметників і прислівників та конструкції as…as",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "comparative and superlative forms of regular and irregular adjectives"
+    },
+    {
+      "id": "eng.p.2.06",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Конструкції so/such, too/enough",
+      "title": "Прислівники міри й ступеня too, enough, so, such",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "enough and too for sufficiency and insufficiency"
+    },
+    {
+      "id": "eng.p.2.07",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Числівники",
+      "title": "Кількісні та порядкові числівники, дати, час і дроби",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": 13
+      },
+      "skill_type": "use_of_english",
+      "uncertain": true,
+      "quote": ""
+    },
+    {
+      "id": "eng.p.2.08",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Present часи",
+      "title": "Present Simple, Present Continuous, Present Perfect, Present Perfect Continuous",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "Present Simple for daily routines, facts and states"
+    },
+    {
+      "id": "eng.p.2.09",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Past часи",
+      "title": "Past Simple, Past Continuous, Past Perfect та конструкція used to",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "regular/irregular Past Simple for finished actions"
+    },
+    {
+      "id": "eng.p.2.10",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Future форми",
+      "title": "Способи вираження майбутнього часу (will, going to, Present Continuous/Simple)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "Present Continuous, Future Simple for plans and intentions"
+    },
+    {
+      "id": "eng.p.2.11",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Passive Voice",
+      "title": "Пасивний стан дієслів у різних часах та конструкція have something done",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "active and passive (all tenses)"
+    },
+    {
+      "id": "eng.p.2.12",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Модальні дієслова",
+      "title": "Can, could, may, might, must, have to, should, ought to у контексті",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "will, might, shall, should, let, could for various purposes"
+    },
+    {
+      "id": "eng.p.2.13",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Інфінітив і герундій",
+      "title": "Уживання інфінітива (to V / V) та герундія (V-ing) після дієслів і прийменників",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "verbs taking 'to' + infinitive"
+    },
+    {
+      "id": "eng.p.2.14",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Дієприкметники",
+      "title": "Participle I (-ing) та Participle II (-ed) у функції означення",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "present/past participles as adjectives"
+    },
+    {
+      "id": "eng.p.2.15",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Умовні речення",
+      "title": "Умовні речення типів 0, I, II, III, mixed та конструкції I wish / if only",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "умови, що тема досить знайома,"
+    },
+    {
+      "id": "eng.p.2.16",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Непряма мова",
+      "title": "Непряма мова, узгодження часів та непрямі питання",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "reported speech with temporal shift"
+    },
+    {
+      "id": "eng.p.2.17",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Узгодження і порядок слів",
+      "title": "Узгодження підмета з присудком, there is/are, question tags",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "сучасні пристрої в житті і побуті"
+    },
+    {
+      "id": "eng.p.2.18",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Прийменники",
+      "title": "Прийменники місця, часу, руху та залежні прийменники",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "basic prepositions of time (in, on, at, from... to..., by, during)"
+    },
+    {
+      "id": "eng.p.2.19",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Сполучники й зв’язки",
+      "title": "Сурядні та підрядні сполучники, слова-зв’язки (linking words)",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "common linking words for chronological sequence"
+    },
+    {
+      "id": "eng.p.2.20",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Словотвір",
+      "title": "Префікси та суфікси для творення частин мови",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "Охорона здоров’я частини тіла людини"
+    },
+    {
+      "id": "eng.p.2.21",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Фразові дієслова й колокації",
+      "title": "Стійкі словосполучення, фразові дієслова та лексична точність B1–B2",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Додаток 2"
+      },
+      "skill_type": "use_of_english",
+      "quote": "prepositional vs. phrasal verbs"
+    },
+    {
+      "id": "eng.p.2.22",
+      "section": "Використання мови (Use of English)",
+      "subsection": "Лексичні значення B1–B2",
+      "title": "Розрізнення синонімів і контекстного значення слів у текстах Use of English",
+      "kind": "уміти",
+      "in_nmt_2026": true,
+      "nmt_2026_ref": "Harakterystyka-NMT_inozemnimovy_2026.pdf · Частина «Використання мови» (Use of English)",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Використання мови (Use of English)",
+        "item_no": "Пояснювальна записка"
+      },
+      "skill_type": "use_of_english",
+      "quote": "",
+      "uncertain": true
+    },
+    {
+      "id": "eng.p.3.01",
+      "section": "Аудіювання та письмо (поза НМТ-2026)",
+      "subsection": "Аудіювання",
+      "title": "Розуміння мови на слух із програми ЗНО",
+      "kind": "уміти",
+      "in_nmt_2026": false,
+      "nmt_2026_ref": "testportal.gov.ua/inozemni-movy-2026/ · Аудіювання та письмо не входять до НМТ-2026",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Аудіювання та письмо (поза НМТ-2026)",
+        "item_no": "Пояснювальна записка"
+      },
+      "skill_type": "listening",
+      "quote": "Розуміє основну думку складних"
+    },
+    {
+      "id": "eng.p.3.02",
+      "section": "Аудіювання та письмо (поза НМТ-2026)",
+      "subsection": "Письмо",
+      "title": "Власне висловлення (лист/есе) із програми ЗНО",
+      "kind": "уміти",
+      "in_nmt_2026": false,
+      "nmt_2026_ref": "testportal.gov.ua/inozemni-movy-2026/ · Аудіювання та письмо не входять до НМТ-2026",
+      "source": {
+        "url": "https://testportal.gov.ua/progeng/",
+        "section": "Аудіювання та письмо (поза НМТ-2026)",
+        "item_no": "Пояснювальна записка"
+      },
+      "skill_type": "writing",
+      "quote": "висловлень на конкретні та"
+    }
+  ]
+}

@@ -138,12 +138,15 @@ dialog.first-run-dialog::backdrop { background: #080a12cc; backdrop-filter: blur
 @media(max-width:520px){.card-games,.daily-challenge{padding:16px}.pair-board{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.pair-card{min-height:82px;padding:8px;font-size:var(--type-caption)}}
 
 .skip-link{position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-160%);padding:10px 14px;border-radius:10px;background:var(--surface);color:var(--text)}.skip-link:focus{transform:translateY(0)}.sidebar{max-height:100dvh;overflow-y:auto}.more-menu{position:fixed;inset:auto 0 0;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;background:var(--surface);color:var(--text)}.more-menu::backdrop{background:rgba(8,10,18,.62)}.more-menu-sheet{max-height:min(78dvh,720px);overflow:auto;padding:22px max(18px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}.more-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.more-menu-grid button{min-height:54px;padding:12px;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);color:var(--text)}.more-menu .panel-heading{display:flex;justify-content:space-between;align-items:center}.more-menu h2{font-size:var(--type-h3)}
-@media(min-width:601px){.more-menu{inset:50% auto auto 50%;width:min(520px,calc(100vw - 32px));transform:translate(-50%,-50%);border-radius:20px}.more-menu-sheet{max-height:80dvh}}
+@media(min-width:601px){.more-menu{inset:0;margin:auto;width:min(520px,calc(100vw - 32px));height:fit-content;transform:none;border-radius:20px}.more-menu-sheet{max-height:80dvh}}
 
 /* Locally hosted KaTeX: formulas stay readable, selectable, and available offline. */
 .math-rendered { display: inline-block; max-width: 100%; vertical-align: baseline; }
 .math-rendered .katex { font-size: 1.06em; }
 .question-panel .math-rendered, .answer-option-copy .math-rendered { overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+#question-prompt .math-rendered, .answer-option-copy .math-rendered { overflow: visible; display: inline; }
+#exam-library { scroll-margin-top: 76px; }
+body.focus-mode #focus-toggle { display: none; }
 .math-rendered .katex-display { margin: .8em 0; overflow-x: auto; overflow-y: hidden; }
 .math-rendered.math-render-error { color: var(--danger, #b42318); white-space: pre-wrap; }
 @media print {
@@ -560,6 +563,65 @@ body:has(#reference-drawer:not([hidden])) .pet-widget{display:none}
 .exam-finish-button{min-height:44px}
 .exam-question-nav-body{margin-top:8px}
 body.exam-running .session-subject,body.exam-running .session-tip{display:none}
+/* Strict NMT Simulator isolation: keep only the exam bar, task, workpad, nav, submit & exit. */
+.exam-strict-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.exam-strict-bar[hidden]{display:none}
+.exam-strict-status{display:flex;align-items:center;gap:12px}
+.exam-strict-timer{font-variant-numeric:tabular-nums;font-size:1.05rem;letter-spacing:.02em}
+.exam-strict-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.exam-strict .sidebar,body.exam-strict .topbar,body.exam-strict .bottom-nav,body.exam-strict .practice-intro,body.exam-strict .exam-library,body.exam-strict .quiz-builder,body.exam-strict .practice-aside,body.exam-strict .pet-widget,body.exam-strict .offline-assistant,body.exam-strict .question-top,body.exam-strict #exam-note,body.exam-strict #hint-button,body.exam-strict #exam-pill{display:none!important}
+body.exam-strict .app-shell{grid-template-columns:1fr!important;display:block!important}
+body.exam-strict .main-area,body.exam-strict .main-content{margin-left:0!important;width:100%!important;max-width:100%!important;padding:18px 16px 40px!important}
+body.exam-strict .practice-layout{grid-template-columns:1fr!important;max-width:920px;margin:0 auto}
+.question-meta{white-space:nowrap}
+.question-tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.summaries-toolbar,#summary-filter{margin-top:10px}
+.exam-result-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.exam-result-actions .subtle-button{border:1px solid var(--line);background:var(--surface-2)}
+/* Official NMT Math reference sheet image + side-by-side drawer in strict NMT mode. */
+.reference-sheet-wrap{margin-bottom:14px;display:flex;flex-direction:column;gap:8px}
+.reference-sheet-label{margin:0;font-size:var(--type-small)}
+.reference-sheet-img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:block}
+.reference-sheet-zoom-img{max-width:min(900px,100%);max-height:76vh;width:auto;height:auto;border-radius:12px;background:#fff;display:block;margin:0 auto}
+@media(min-width:1100px){
+  body.exam-strict:has(#reference-drawer:not([hidden])) .main-area{padding-right:480px!important}
+  body.exam-strict:has(#reference-drawer:not([hidden])) .practice-layout{max-width:860px;margin:0 auto!important}
+  body.exam-strict .reference-drawer{width:min(460px,92vw)}
+}
+/* Crisp official NMT reference sheet styling */
+.nmt-official-sheet{background:#fff;color:#0f172a;border-radius:12px;padding:12px;font-size:12.5px;line-height:1.4;border:1px solid #cbd5e1}
+.nmt-sheet-title{text-align:center;font-weight:800;font-size:13.5px;letter-spacing:.04em;margin-bottom:8px}
+.nmt-sheet-bar{background:#cbd5e1;color:#0f172a;font-weight:800;font-size:11.5px;padding:4px 8px;border-radius:4px;margin:10px 0 8px;letter-spacing:.03em}
+.nmt-sheet-subhead{background:#e2e8f0;color:#0f172a;font-weight:700;font-size:11.5px;padding:3px 6px;border-radius:4px;margin-bottom:5px}
+.nmt-sheet-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.nmt-sheet-card{border:1px solid #e2e8f0;border-radius:8px;padding:7px 9px;background:#fff}
+.nmt-sheet-card p,.nmt-sheet-block p{margin:3px 0}
+.nmt-squares-table,.nmt-mini-table{width:100%;border-collapse:collapse;font-size:11px;text-align:center;margin-top:4px}
+.nmt-squares-table th,.nmt-squares-table td,.nmt-mini-table th,.nmt-mini-table td{border:1px solid #94a3b8;padding:2px 3px}
+.nmt-squares-table thead th,.nmt-mini-table thead th{background:#e2e8f0;font-weight:700}
+.nmt-trig-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nmt-sheet-svg{max-width:110px;height:auto;display:block;margin:4px auto}
+.nmt-svg-pair,.nmt-svg-quad{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-around;margin:4px 0}
+.nmt-trig-table{font-size:10.5px;display:block;overflow-x:auto;overflow-y:hidden}
+.nmt-trig-table td,.nmt-trig-table th{padding:4px 4px;line-height:1.8}
+.nmt-mini-table:not(.nmt-trig-table){display:table!important;overflow:visible!important}
+.card-games .response-field{max-width:520px}
+.card-games .card-actions{justify-content:flex-start}
+.pet-explanation-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.pet-widget{pointer-events:none}
+.pet-widget [data-gemini-pet-host],.pet-widget [data-pet-bubble],.pet-widget [data-pet-explanation]{pointer-events:auto}
+.nmt-score-card{margin:12px 0;padding:12px 16px;border-radius:14px;border:1px solid var(--accent,#6ee7b7);background:var(--surface-2)}
+.nmt-score-card strong{font-size:1.5rem;display:block;margin-top:4px;color:var(--accent,#6ee7b7)}
+.express-launch-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card-games .response-field + .card-actions{margin-top:10px}
+.practice-diff-select{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:var(--type-small);color:var(--muted)}
+.practice-diff-select select{min-height:36px;padding:4px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
+/* High-contrast light-paper canvas for geometry SVGs and diagrams across all themes. */
+.question-figure{margin:12px 0 4px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.question-figure-canvas{width:100%;max-width:520px;background:#f8fafc;color:#0f172a;border:1px solid var(--line);border-radius:14px;padding:14px;cursor:zoom-in;display:flex;justify-content:center}
+.question-figure-canvas svg{max-width:100%;max-height:280px;height:auto;display:block}
+.figure-zoom-dialog svg{width:min(820px,100%);max-height:70vh;height:auto;background:#f8fafc;color:#0f172a;border-radius:14px;padding:16px;display:block;margin:0 auto}
+.course-visual-img,.course-svg svg{max-width:min(680px,100%);height:auto;border-radius:14px;border:1px solid var(--line);background:#f8fafc;color:#0f172a;padding:8px;display:block;margin:0 auto}
 /* The assistant is a quiet button until opened; the framed panel appears only with its content. */
 .offline-assistant:not(.open){border-color:transparent;background:transparent;padding:0}
 /* Course header on phones: the entry check and the progress pair stack instead of squeezing a 4-line title. */
@@ -675,4 +737,116 @@ dialog#pilot-sus::backdrop{background:#080a12cc;backdrop-filter:blur(5px)}
 .boot-error button{justify-self:start;min-height:44px}
 /* Lesson illustration stored as an SVG file (course.js courseAssetUrl, task 65): same box as inline figures. */
 .course-svg img{display:block;width:100%;height:auto;max-height:280px;object-fit:contain;margin:0 auto;padding:8px;border-radius:12px;background:#fff}
+/* ===== Batch A UX, Z-index, Mobile Grid & Contrast Hardening ===== */
+.app-shell{z-index:auto!important}
+.reference-drawer{display:flex;flex-direction:column;overflow:hidden;z-index:55!important}
+.reference-head,.reference-tabs,.reference-search{flex:0 0 auto}
+.reference-tabs{flex-wrap:wrap}
+.reference-body{flex:1 1 auto;min-height:0;overflow:auto}
+.nmt-squares-table{display:block;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.nmt-sheet-card{min-width:0;overflow:visible}
+.nmt-sheet-card p{line-height:1.75;overflow-wrap:anywhere}
+.nmt-official-sheet .math-rendered{overflow:visible!important;vertical-align:middle}
+.choice-diagram{display:inline-block;padding:8px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;color:#0f172a}
+.lesson-step.done b,.exam-question-number.answered.current,.update-banner button{color:var(--on-accent,#171421)}
+.update-banner{top:calc(68px + env(safe-area-inset-top))!important;z-index:100}
+.update-banner button{min-height:40px}
+.focus-mode .main-area{padding-left:0}
+.focus-mode .main-area>.page.active{max-width:100%;padding:24px 20px 100px}
+.focus-mode .focus-toggle,.focus-mode .reference-toggle{z-index:50}
+.exam-strict-bar{position:sticky;top:8px;z-index:7}
+.exam-strict-bar button,.secondary-button{min-height:44px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex="0"]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.card-study select,.card-games select{max-width:100%;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px}
+.card-study-top label{flex:1 1 180px;min-width:0;max-width:100%}
+.pair-card{min-width:0;overflow-wrap:anywhere}
+.card-games .quiz-actions button,.vocab-trainer-panel .quiz-actions button{min-height:44px;border-radius:999px}
+body[data-theme="light"]{--mint:var(--correct-text,#176b4a);--rose:var(--wrong-text,#a3263b);--amber:#8a520c}
+.brand small{white-space:normal}
+.welcome-row{gap:12px;flex-wrap:wrap}
+@media(max-width:600px){
+  .exam-question-grid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr))!important;gap:6px!important}
+  .update-banner{top:auto!important;bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  .figure-zoom-header{top:-10px}
+  .pet-explanation:not([hidden]){position:fixed;left:10px;right:10px;bottom:calc(78px + env(safe-area-inset-bottom));width:auto;max-width:none;max-height:48vh;overflow:auto;z-index:45}
+  .reference-drawer{inset:0!important;width:100%!important;max-height:100dvh!important;padding-top:max(14px,env(safe-area-inset-top))!important;border-radius:0!important}
+  .theme-options button{white-space:normal;word-break:break-word}
+  .more-menu{overflow:visible!important}
+  .lesson-nav{padding-bottom:84px}
+}
 /* Light plate: file SVGs draw black on transparent and cannot follow the theme colour inside <img>. */
+.vocab-summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:0 0 14px}
+.vocab-summary-card{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2);color:var(--text);text-align:left;cursor:pointer}
+.vocab-summary-card small{color:var(--muted);font-size:12px}
+.vocab-summary-card b{font-size:22px;font-weight:700}
+.vocab-summary-card.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--surface-2))}
+.vocab-summary-card.is-known b,.vocab-stat-known{color:var(--mint,#4ad295)}
+.vocab-summary-card.is-unknown b,.vocab-stat-unknown{color:var(--amber,#eeb86e)}
+.vocab-trainer-panel select,.vocab-trainer-panel input{max-width:100%;min-width:0;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px}
+.vocab-word-list{display:flex;flex-direction:column;gap:10px}
+.vocab-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2)}
+.vocab-row-main{min-width:0;flex:1 1 auto}
+.vocab-row-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.vocab-row-en{font-size:16px;font-weight:650}
+.vocab-row-ua{margin:0;color:var(--text)}
+.vocab-row-example{margin:4px 0 0;font-size:13px}
+.vocab-row-actions{display:flex;flex-wrap:wrap;gap:6px;flex:0 0 auto}
+.vocab-badge-known{background:color-mix(in srgb,var(--mint,#4ad295) 18%,transparent);color:var(--mint,#4ad295);border-color:color-mix(in srgb,var(--mint,#4ad295) 45%,transparent)}
+.vocab-badge-unknown{background:color-mix(in srgb,var(--amber,#eeb86e) 18%,transparent);color:var(--amber,#eeb86e);border-color:color-mix(in srgb,var(--amber,#eeb86e) 45%,transparent)}
+@media(max-width:640px){.vocab-row{flex-direction:column}.vocab-row-actions{width:100%}.vocab-summary-grid{grid-template-columns:repeat(2,1fr)}}
+.vocab-trainer-panel .response-field + .card-actions{margin-top:10px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);margin-bottom:14px}
+.auth-tab{min-height:38px;border:0;border-radius:9px;background:transparent;color:var(--muted);font-weight:600;cursor:pointer}
+.auth-tab.active{background:var(--accent);color:var(--on-accent,#0b0d14)}
+.auth-form{display:flex;flex-direction:column;gap:12px}
+.auth-field{display:flex;flex-direction:column;gap:6px}
+.auth-field span{font-size:13px;color:var(--muted);font-weight:500}
+.auth-field input{width:100%;min-height:42px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text)}
+.auth-password-wrap{position:relative;display:flex;align-items:center}
+.auth-password-wrap input{padding-right:44px}
+.auth-eye-btn{position:absolute;right:0;min-width:44px;min-height:44px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.auth-submit-btn{width:100%;min-height:44px;margin-top:2px}
+.auth-hint{margin:0}
+.auth-user-card{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:12px}
+.auth-user-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px}
+.auth-active-badge{background:color-mix(in srgb,var(--mint,#4ad295) 18%,transparent);color:var(--mint,#4ad295);border-color:color-mix(in srgb,var(--mint,#4ad295) 45%,transparent)}
+.auth-error-text{color:var(--rose,#ff7a8a);margin-top:8px}
+/* ===== Section E: Mobile 375px & Course Reader UX ===== */
+.course-read-progress{position:sticky;top:67px;z-index:7;width:100%;height:4px;background:color-mix(in srgb,var(--line) 60%,transparent);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.course-read-progress-fill{display:block;width:100%;height:100%;background:var(--accent);transform-origin:left center;transform:scaleX(0);transition:transform var(--dur-1) var(--ease-out)}
+.course-toc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:760px;margin:0 auto 20px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.course-toc-link{border:1px solid var(--line);border-radius:999px;background:var(--surface-2);color:var(--text);padding:6px 12px;font-size:var(--type-caption);font-weight:600;cursor:pointer;min-height:34px}
+.course-jump-quiz{margin-left:auto;min-height:36px;padding:6px 12px;font-size:var(--type-caption)}
+#page-practice.is-session-result .practice-intro,#page-practice.is-session-result .quiz-builder,#page-practice.is-session-result .practice-aside,#page-practice.is-session-result .question-top,#page-practice.is-session-result .progress-track{display:none}
+#page-practice.is-session-result .practice-layout{grid-template-columns:1fr}
+@media(max-width:600px){
+  .first-run-dialog{max-height:92dvh;overflow-y:auto;padding:16px}
+  .first-run-content{gap:8px}
+  .onboarding-preferences{padding:10px 12px;gap:8px}
+  .onboarding-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+  .first-run-actions{position:sticky;bottom:0;background:var(--surface);padding:8px 0 4px;z-index:3;display:flex;flex-wrap:wrap;gap:8px}
+  .first-run-actions button{flex:1 1 140px;min-height:42px}
+  .hero-atom{display:none}
+  .hero-card{padding:16px}
+  .express-launch-row{gap:6px}
+  .express-launch-row button{flex:1 1 calc(50% - 6px);min-height:40px;font-size:var(--type-caption)}
+  .top-actions{gap:4px}
+  .top-auth-btn{padding:6px 10px;font-size:var(--type-caption);min-height:36px}
+  .course-toc{gap:6px;padding:8px 10px}
+  .course-jump-quiz{margin-left:0;width:100%}
+}
+#home-subjects{min-height:156px}
+#today-plan{min-height:84px}
+#recommendation-list{min-height:140px}
+@media(max-width:850px){
+  #home-subjects{min-height:368px}
+}
+
+/* First visit, before the app modules arrive: show the welcome card exactly where the modal dialog will sit,
+   so it paints with the first frame (LCP) and nothing moves when app_init calls showModal(). */
+html.ax-first-run #first-run-dialog:not([open]){display:block;position:fixed;inset:0;margin:auto;height:fit-content;max-width:calc(100% - 6px - 2em);max-height:calc(100% - 6px - 2em);overflow:auto;z-index:2147483001}
+html.ax-first-run body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:#080a12cc;backdrop-filter:blur(5px)}
+/* Reserve the rendered height of the subject cards (they arrive with the content) so «Сьогодні» doesn't jump: CLS 0.067 → 0. */
+@media (min-width:851px){#home-subjects{min-height:168px}}
+@media (min-width:851px) and (max-width:1200px){#home-subjects{min-height:188px}}
+@media (max-width:850px){#home-subjects{min-height:374px}}

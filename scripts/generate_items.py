@@ -179,6 +179,7 @@ def instantiate(template: dict, rng: random.Random, index: int, misconceptions: 
         # numerator brace adjacent to ``\dfrac`` (``\dfrac40{100}``).
         # Normalize that numeric form before the KaTeX migration pass.
         text = re.sub(r"\\dfrac(−?\d+)\{(\d+)\}", r"\\dfrac{\1}{\2}", text)
+        text = re.sub(r"\\sqrt(\[\d+\])?(\d+)", lambda m: f"\\sqrt{m.group(1) or ''}{{{m.group(2)}}}", text)
         return text
 
     def render_note(note: str, wrong_answer: int | Fraction) -> str:

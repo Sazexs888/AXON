@@ -812,8 +812,8 @@
             "answer": "„have / been cleaned“ — правильна форма Present Perfect Passive.",
             "wrong_options": [
               "„have / cleaned“ — активний стан без been.",
-              "„were / cleaning“ — активний Past Continuous.",
-              "„are / clean“ — тут clean як прикметник не поєднується природно зі структурою already у цьому тесті."
+              "„were / cleaning“ — активний Past Continuous: вікна самі нічого не мили, і минулий процес не пояснює, чому вони чисті зараз.",
+              "„are / clean“ — «are already clean» мало б інший порядок слів (already стоїть перед clean), а в реченні пропуск розірвано: they _____ already _____."
             ],
             "typical_error": "Пропускають слово been у Present Perfect Passive."
           }
@@ -1238,7 +1238,7 @@
             "wrong_options": [
               "„don't have to“ — означає «не обов'язково» (можна, якщо хочеш).",
               "„needn't“ — також означає відсутність потреби, а не заборону.",
-              "„might not“ — означає «можливо, не»."
+              "„might not“ — «можливо, не» лише припускає, а «it is strictly forbidden» вимагає категоричної заборони."
             ],
             "typical_error": "Обирають don't have to замість mustn't."
           }
@@ -1306,7 +1306,7 @@
             "wrong_options": [
               "„can't“ — заперечувало б можливість прохолоди.",
               "„mustn't“ — виражає заборону, що не має сенсу щодо погоди.",
-              "„has to“ — означає вимушений обов'язок."
+              "„has to“ — означає обов'язок: вечір не «зобов'язаний» похолоднішати, ідеться лише про можливість."
             ],
             "typical_error": "Обирають must або has to для непевного прогнозу."
           }
@@ -1893,7 +1893,7 @@
             "wrong_options": [
               "„very“ — підсилює лише початковий ступінь (very cold).",
               "„more“ — утворює подвійне порівняння з colder.",
-              "„most“ — стосується найвищого ступеня."
+              "„most“ — утворює найвищий ступінь (the most), а перед colder потрібне підсилення вищого ступеня — much."
             ],
             "typical_error": "Ставлять very або more перед прикметником із -er."
           }
@@ -2126,7 +2126,7 @@
             "wrong_options": [
               "„that“ — не допускається після коми у виділених підрядних реченнях.",
               "„what“ — не вживається після іменника.",
-              "„who“ — стосується лише людей."
+              "„who“ — уживається для людей, а laptop — предмет."
             ],
             "typical_error": "Обирають that у реченні з комою."
           }
@@ -4365,7 +4365,7 @@
           "prompt": "In the sentence 'The coach congratulated the players _____ winning the trophy', which word after the gap helps you choose?",
           "stimulus": "",
           "choices": [
-            "The verb 'congratulated' before 'the players' (congratulate someone on doing)",
+            "The verb 'congratulated' before 'the players'",
             "The noun 'trophy' at the end",
             "The article 'the' before 'coach'",
             "The length of the word 'winning'"
@@ -4379,7 +4379,7 @@
               "Прийменник залежить саме від дієслова congratulated.",
               "Трофей і артикль на вибір прийменника не впливають."
             ],
-            "answer": "„The verb 'congratulated' before 'the players' (congratulate someone on doing)“ визначає прийменник.",
+            "answer": "„The verb 'congratulated' before 'the players'“ визначає прийменник: congratulate someone on doing something.",
             "wrong_options": [
               "„The noun 'trophy' at the end“ — іменник у кінці не керує прийменником перед winning.",
               "„The article 'the' before 'coach'“ — артикль не впливає на прийменник.",
@@ -4673,7 +4673,7 @@
             "answer": "„fabric“ — точне слово для тканини.",
             "wrong_options": [
               "„factory“ — хибний друг перекладача («фабрика», а не «тканина»).",
-              "„industry“ — промисловість загалом.",
+              "„industry“ — «промисловість» загалом; «industry label» не повідомляє, з якої тканини пальто.",
               "„plant“ — рослина або великий завод."
             ],
             "typical_error": "Плутають fabric і factory."
@@ -4708,7 +4708,7 @@
             "wrong_options": [
               "„attractive“ — означає «привабливий зовні», що недоречно в контексті хвороби.",
               "„handsome“ — «гарний/вродливий» (переважно про чоловіків).",
-              "„pretty“ — «гарненький» (про зовнішність)."
+              "„pretty“ — «гарненький» описує зовнішність, а речення про друзів, які співчували й запропонували допомогу."
             ],
             "typical_error": "Перекладають sympathetic як «гарний зовні»."
           }

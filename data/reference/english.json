@@ -522,7 +522,8 @@
       "skill_tags": [
         "articles",
         "nouns",
-        "grammar"
+        "grammar",
+        "артикль"
       ],
       "title": "Уживання артиклів a/an, the та нульового артикля (Zero Article)",
       "rule": "Неозначений артикль a (перед приголосним звуком: a university, a European country) та an (перед голосним звуком: an hour, an honest man, an MP) уживається тільки зі злічуваними іменниками в однині при першому згадуванні або у значенні «один якийсь» / з професіями. Означений артикль the вживається з конкретними предметами, унікальними об'єктами (the sun, the sky, the environment, the Internet), найвищим ступенем порівняння, порядковими числівниками, музичними інструментами (play the piano) та множинними географічними назвами. Нульовий артикль ставимо перед незлічуваними й абстрактними іменниками в загальному значенні (advice, information, news, furniture, money), видами спорту (play football), прийомами їжі (have breakfast) та окремими країнами, містами й вершинами гір.",
@@ -565,7 +566,8 @@
       "skill_tags": [
         "quantifiers",
         "pronouns",
-        "countable_uncountable"
+        "countable_uncountable",
+        "злічувані"
       ],
       "title": "Квантифікатори та узгодження займенників (much/many, few/little, either/neither/none/every)",
       "rule": "Зі злічуваними іменниками у множині вживаємо many, (a) few, several, a number of; з незлічуваними в однині — much, (a) little, a great deal of, an amount of; з обома групами — a lot of / lots of, plenty of, some, any, no. Для двох предметів або осіб використовуємо both (обидва + множина), either (будь-який із двох) і neither (жоден із двох); для трьох і більше — all (усі) та none (жоден).",
@@ -796,7 +798,7 @@
         ],
         [
           "used to vs be/get used to",
-          "used to + V1 (didnt use to V1 / Did you use to V1?) vs be/get used to + V-ing / Noun",
+          "used to + V1 (didn't use to V1 / Did you use to V1?) vs be/get used to + V-ing / Noun",
           "I used to wake up late, but now I am used to getting up at 6 a.m."
         ],
         [
@@ -888,7 +890,7 @@
         ],
         [
           "Прикметники + OF",
-          "afraid of, proud of, fond of, full of, tired of,capable of, aware of, jealous of, envious of, ashamed of, typical of, short of",
+          "afraid of, proud of, fond of, full of, tired of, capable of, aware of, jealous of, envious of, ashamed of, typical of, short of",
           "She is very proud of her exam results."
         ],
         [
@@ -960,7 +962,7 @@
         "She decided to take up swimming to keep fit."
       ],
       "exceptions": [
-        "Якщо додок до роздільного фразового дієслова виражений особовим займенником (it, them, him), він ставиться ТІЛЬКИ ВСЕРЕДИНУ між дієсловом і часткою: Turn it off! Put them on! (НЕ Turn off it!)"
+        "Якщо додаток до роздільного фразового дієслова виражений особовим займенником (it, them, him), він ставиться ТІЛЬКИ ВСЕРЕДИНУ між дієсловом і часткою: Turn it off! Put them on! (НЕ Turn off it!)"
       ],
       "trap": "Плутають look for (шукати загублену річ) і look up (шукати невідоме слово в словнику або номер у списку), або плутають put off (відкладати на пізніше) і take off (знімати одяг / злітати).",
       "memory_hint": "Швидкі асоціації: TAKE UP = підняти нове хобі; PUT OFF = відкласти дедлайн; PUT UP WITH = терпіти крінж; RUN OUT OF = нуль ресурсів у інвентарі; TURN DOWN = відмовити (дизлайк пропозиції)!",
@@ -976,7 +978,8 @@
         "vocabulary",
         "confusing_words",
         "make_do",
-        "use_of_english"
+        "use_of_english",
+        "колокації"
       ],
       "title": "Лексичні пари-двійники (do vs make, say vs tell, win vs beat, rob vs steal, trip vs journey)",
       "rule": "У завданнях Use of English перевіряють розрізнення близьких за перекладом слів за їхньою граматичною сполучуваністю (collocations). Наприклад, do вживається для рутинної роботи, обов'язків і завдань загалом, а make — для створення нового продукту, їжі, звуків, планів, вибору та спілкування.",

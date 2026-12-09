@@ -429,6 +429,16 @@ def corrupt_graph(skills: list[dict], rate: float, seed: int) -> list[dict]:
         return skills
 
 
+# Graph-ranking constants. Protocol v3.1 used exactly these values; scripts/research_graph_sensitivity.py
+# overrides them for the MAN sensitivity study (λ, graph weight, misconception labelling) without touching v3.1.
+GRAPH_DECAY = 0.68
+GRAPH_WEIGHT = 0.25
+TOPIC_STATE_WEIGHT = 0.75
+# False = protocol v3.1: a wrong answer gets a random eligible misconception tag. True = the tag names a skill the
+# synthetic learner really lacks (an upper bound for well-written distractors).
+MISCONCEPTION_TRUTHFUL = False
+
+
 def skill_activation(skills: list[dict], errors: dict[str, int], graph: list[dict]) -> dict[str, float]:
     by_id = {row["id"]: row for row in graph}
     activation: dict[str, float] = defaultdict(float)
@@ -441,7 +451,7 @@ def skill_activation(skills: list[dict], errors: dict[str, int], graph: list[dic
             for parent in by_id[node].get("requires", []):
                 if parent in path:
                     continue
-                value = signal * 0.68
+                value = signal * GRAPH_DECAY
                 activation[parent] = max(activation[parent], value)
                 queue.append((parent, value, depth + 1, path | {parent}))
     return activation
@@ -467,12 +477,12 @@ def recommend_skill(variant: str, skills: list[dict], states: dict[str, float],
         topic_groups: dict[str, list[str]] = defaultdict(list)
         for skill in skills:
             topic_groups[skill["topic"]].append(skill["id"])
-        topic_scores = {topic: 0.75 * (1 - sum(states[sid] for sid in ids) / len(ids))
-                        + 0.25 * max((activation.get(sid, 0) for sid in ids), default=0)
+        topic_scores = {topic: TOPIC_STATE_WEIGHT * (1 - sum(states[sid] for sid in ids) / len(ids))
+                        + GRAPH_WEIGHT * max((activation.get(sid, 0) for sid in ids), default=0)
                         for topic, ids in topic_groups.items()}
         target_topic = max(topic_scores, key=lambda topic: (topic_scores[topic], topic))
         return min(topic_groups[target_topic], key=lambda sid: (states[sid], sid))
-    return max((row["id"] for row in skills), key=lambda sid: (1 - states[sid] + 0.25 * activation.get(sid, 0), sid))
+    return max((row["id"] for row in skills), key=lambda sid: (1 - states[sid] + GRAPH_WEIGHT * activation.get(sid, 0), sid))
 
 
 def rank_skills(variant: str, skills: list[dict], states: dict[str, float],
@@ -494,11 +504,11 @@ def rank_skills(variant: str, skills: list[dict], states: dict[str, float],
         topic_groups: dict[str, list[str]] = defaultdict(list)
         for skill in skills:
             topic_groups[skill["topic"]].append(skill["id"])
-        topic_score = {topic: 0.75 * (1 - sum(states[sid] for sid in members) / len(members))
-                       + 0.25 * max((activation.get(sid, 0.0) for sid in members), default=0.0)
+        topic_score = {topic: TOPIC_STATE_WEIGHT * (1 - sum(states[sid] for sid in members) / len(members))
+                       + GRAPH_WEIGHT * max((activation.get(sid, 0.0) for sid in members), default=0.0)
                        for topic, members in topic_groups.items()}
         return sorted(ids, key=lambda sid: (-topic_score[next(row["topic"] for row in skills if row["id"] == sid)], states[sid], sid))
-    return sorted(ids, key=lambda sid: (-(1 - states[sid] + 0.25 * activation.get(sid, 0.0)), sid))
+    return sorted(ids, key=lambda sid: (-(1 - states[sid] + GRAPH_WEIGHT * activation.get(sid, 0.0)), sid))
 
 
 def learning_run(variant: str, participant_seed: int, skills: list[dict], questions: list[dict],
@@ -561,9 +571,14 @@ def learning_run(variant: str, participant_seed: int, skills: list[dict], questi
                 if item and set(targets) & set(item.get("related_skills", [])):
                     eligible.append(item)
             if eligible and rng.random() < misconception_match:
+                unknown = {sid for sid in targets if not truth[sid]}
+                if MISCONCEPTION_TRUTHFUL and unknown:
+                    eligible = [item for item in eligible if unknown & set(item.get("related_skills", []))] or eligible
                 misconception = rng.choice(eligible)
                 misconception_updates += 1
                 implicated = sorted(set(targets) & set(misconception.get("related_skills", [])))
+                if MISCONCEPTION_TRUTHFUL and unknown & set(implicated):
+                    implicated = sorted(unknown & set(implicated))
                 if implicated:
                     targets = implicated[:1]
         for sid in targets:

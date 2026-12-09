@@ -23,8 +23,8 @@ export function createNavigation(ctx) {
   }
 
   function performNavigation(page) {
-    if ((page === 'cards' || page === 'search') && !ctx.content.englishVocabulary?.loaded && !ctx.state.pilot?.enabled) void ctx.ensureEnglishVocabularyContent();
-    if (page !== 'cards') ctx.stopCardGame();
+    if ((page === 'cards' || page === 'vocab' || page === 'search') && !ctx.content.englishVocabulary?.loaded && !ctx.state.pilot?.enabled) void ctx.ensureEnglishVocabularyContent().then(ok => { if (ok && page === 'vocab' && $('#page-vocab')?.classList.contains('active')) ctx.vocabView?.open(); });
+    if (page !== 'cards' && page !== 'vocab') ctx.stopCardGame();
     const moreMenu = $('#more-menu');
     if (moreMenu?.open) moreMenu.close();
     if (!ctx.handlingLocation) {
@@ -56,6 +56,7 @@ export function createNavigation(ctx) {
     // On the narrow layout the menu closes and becomes inert, so move focus to the new page heading.
     if (focusWasInMenu && ctx.isNarrow()) { const h = $(`#page-${page} h1`); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}); } }
     if (page === 'subjects') ctx.renderTopics();
+    if (page === 'exam-library') ctx.renderExamLibrary();
     if (page === 'course') void ctx.courseView.start(ctx.selectedSubject);
     if (page === 'subject-hub') {
       ctx.renderTopics();
@@ -66,9 +67,11 @@ export function createNavigation(ctx) {
     if (page === 'home') ctx.updateDashboard();
     if (page === 'insights') ctx.updateDashboard();
     if (page === 'errors') { ctx.renderErrorLog(); void ctx.completeErrorLogContent(); }
-    if (page === 'diagnostics') ctx.renderDiagnosticCenter();
+    if (page === 'diagnostics') { ctx.renderDiagnosticCenter(); void ctx.ensureAllOfficialContent?.(); }
+    if (page === 'search') void ctx.ensureAllOfficialContent?.();
     if (page === 'placement' && !ctx.placement?.hasRun()) { $('#placement-start').hidden = false; $('#placement-session').hidden = true; $('#placement-result').hidden = true; ctx.renderLastPlacement(); }
     if (page === 'cards') ctx.renderCards();
+    if (page === 'vocab') ctx.vocabView?.open();
     if (page === 'summaries') ctx.renderSummaries($('#summary-filter')?.value || '');
     if (page === 'planner') ctx.renderPlanner();
     // Profile counters (streak, hours, answers) were painted once at start-up and went stale.
@@ -109,7 +112,9 @@ export function createNavigation(ctx) {
     ctx.handlingLocation = true;
     try {
       if (page === 'lesson' && id) ctx.openLesson(id, step);
+      else if (page === 'lesson') navigate('subjects');
       else if (page === 'diagnostic' && id) ctx.openDiagnostic(id);
+      else if (page === 'diagnostic') navigate('diagnostics');
       else if (page === 'subject-hub' && id && ctx.getSubject(id)) { ctx.selectedSubject = id; void openSubjectHub(id); }
       else navigate(page);
     } finally { ctx.handlingLocation = false; }

@@ -27,7 +27,7 @@ function geminiReferenceSection(item, name) {
 }
 let focusBeforeDrawer = null;
 const referenceCache = new Map();
-const referenceUrl = { ukrainian:'../data/reference/ukrainian.json', history:'../data/reference/history.json', english:'../data/reference/english.json' };
+const referenceUrl = { math:'../data/reference/math.json', ukrainian:'../data/reference/ukrainian.json', history:'../data/reference/history.json', english:'../data/reference/english.json' };
 const SUBJECT_REFERENCE = {
   math: [
     ['Алгоритм', 'Випиши дані й запитання, обери формулу, виконай обчислення, перевір знак та одиниці.'],
@@ -90,7 +90,7 @@ async function loadGeminiReference(subjectId) {
 
 async function renderReference() {
   if (!drawerBody) return;
-  const normApostrophe = text => String(text).replace(/[’ʼ`´]/g, "'");
+  const normApostrophe = text => String(text).replace(/\u0301/g, '').replace(/[’ʼ`´]/g, "'");
   const query = normApostrophe((drawerSearch?.value || '').trim().toLocaleLowerCase('uk'));
   drawerBody.replaceChildren();
   let sections = [];
@@ -106,30 +106,55 @@ async function renderReference() {
     const seen = new Set();
     sections = sections.filter(item => { const key = `${item.title || ''}\u0000${item.rule || ''}`; if (seen.has(key)) return false; seen.add(key); return true; });
   }
-  if (referenceTab !== 'gemini') sections = referenceTab === 'exam'
-    ? (current.subjectId === 'math' ? [
-      ['Формули НМТ', 'Квадратне рівняння: ax² + bx + c = 0; дискримінант D = b² − 4ac.'],
-      ['Геометрія', 'Площа трикутника: S = ah / 2. Довжина кола: l = 2πr. Площа круга: S = πr².'],
-      ['Підказка', 'Довідник містить формули, дозволені на іспиті. Вибір формули ще не є розв’язанням задачі.']
-    ] : [['Офіційний довідник', 'У суворому режимі доступні лише матеріали, дозволені форматом іспиту.']])
-    : [
-      ['Поточна тема', current.topicTitle || 'Тема завдання'],
-      ['З чого почати', 'Прочитай, що саме потрібно знайти, випиши відомі величини й обери правило, яке пов’язує їх із відповіддю.'],
-      ['Типова помилка', 'Не підмінюй умову здогадкою. Перевір одиниці, знак і відповідність кожного кроку запитанню.'],
-      ...(SUBJECT_REFERENCE[current.subjectId] || [])
-    ];
+  if (referenceTab !== 'gemini') {
+    if (referenceTab === 'exam') {
+      if (current.subjectId === 'math') {
+        if (!query) {
+          const sheetHost = make('div', '', 'reference-sheet-wrap');
+          drawerBody.append(sheetHost);
+          try {
+            const { renderOfficialNmtSheet } = await import('./nmt_math_sheet.js');
+            renderOfficialNmtSheet(sheetHost);
+          } catch (_) {
+            /* fallback to JSON cards below */
+          }
+          sections = [];
+        } else {
+          const officialMathRef = await loadGeminiReference('math');
+          sections = officialMathRef.length ? officialMathRef : [];
+        }
+      } else {
+        sections = [['Офіційний довідник', 'На реальному НМТ із цього предмета довідкові матеріали не надаються. У тренувальному режимі скористайся вкладкою «Ця тема».']];
+      }
+    } else {
+      sections = [
+        ['Поточна тема', current.topicTitle || 'Тема завдання'],
+        ['З чого почати', 'Прочитай, що саме потрібно знайти, випиши відомі величини й обери правило, яке пов’язує їх із відповіддю.'],
+        ...(current.subjectId === 'math' ? [['Повний бланк НМТ', 'Усі офіційні формули НМТ (таблиця квадратів, алгебра, похідна, тригонометрія, геометрія) дивись на вкладці «Як на іспиті».']] : []),
+        ['Типова помилка', 'Не підмінюй умову здогадкою. Перевір одиниці, знак і відповідність кожного кроку запитанню.'],
+        ...(SUBJECT_REFERENCE[current.subjectId] || [])
+      ];
+    }
+  }
   if (referenceTab === 'topic' && referenceUrl[current.subjectId]) {
     const loaded = await loadGeminiReference(current.subjectId);
-    const topicWords = `${current.topic || ''} ${current.topicTitle || ''}`.toLocaleLowerCase('uk');
-    const filtered = loaded.filter(item => !topicWords || `${item.topic || ''} ${item.title || ''} ${(item.skill_tags || []).join(' ')}`.toLocaleLowerCase('uk').split(/\s+/).some(word => word.length > 3 && topicWords.includes(word)));
-    sections = [...sections, ...(filtered.length ? filtered : loaded)];
+    if (query) {
+      sections = [...sections, ...loaded];
+    } else {
+      const topicWords = `${current.topic || ''} ${current.topicTitle || ''}`.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}\s]/gu, ' ');
+      const filtered = loaded.filter(item => !topicWords.trim() || `${item.topic || ''} ${item.title || ''} ${(item.skill_tags || []).join(' ')}`.toLocaleLowerCase('uk').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).some(word => word.length > 3 && topicWords.includes(word)));
+      sections = [...sections, ...(filtered.length ? filtered : loaded)];
+    }
   }
   const groups = new Map();
   for (const section of sections) {
     const item = !Array.isArray(section) && section && typeof section === 'object' ? section : null;
     const heading = item ? (item.title || item.topic || item.id) : section[0];
     const body = item ? item.rule : section[1];
-    if (query && !normApostrophe(`${heading} ${body} ${(item?.examples || []).join(' ')}`.toLocaleLowerCase('uk')).includes(query)) continue;
+    const searchHaystack = item
+      ? `${heading} ${body} ${item.topic || ''} ${(item.examples || []).join(' ')} ${(item.exceptions || []).join(' ')} ${(item.table || []).flat().join(' ')} ${item.trap || ''} ${item.memory_hint || ''} ${(item.skill_tags || []).join(' ')}`
+      : `${heading} ${body}`;
+    if (query && !normApostrophe(searchHaystack.toLocaleLowerCase('uk')).includes(query)) continue;
     const article = make('article','', 'reference-card');
     article.append(make('h3', heading));
     article.append(make('p', body));
@@ -144,6 +169,9 @@ async function renderReference() {
       table.append(tbody); article.append(table);
     }
     if (item?.examples?.length) article.append(make('p', `Приклади: ${item.examples.join(' · ')}`, 'reference-examples'));
+    if (item?.exceptions?.length) article.append(make('p', `Винятки: ${item.exceptions.join(' · ')}`, 'reference-examples'));
+    if (item?.trap) article.append(make('p', `Пастка НМТ: ${item.trap}`, 'reference-examples'));
+    if (item?.memory_hint) article.append(make('p', `Як запам’ятати: ${item.memory_hint}`, 'reference-examples'));
     const groupName = item?.group;
     if (!groupName) { drawerBody.append(article); continue; }
     if (!groups.has(groupName)) groups.set(groupName, []);
@@ -160,6 +188,7 @@ async function renderReference() {
     drawerBody.append(block);
   }
   if (!drawerBody.children.length) drawerBody.append(make('p','Нічого не знайдено. Спробуй інше слово.','muted'));
+  import('./math_render.js').then(m => m.renderMathIn?.(drawerBody)).catch(() => {});
 }
 function openReference() {
   if (!drawer) return;
@@ -169,7 +198,7 @@ function openReference() {
   document.querySelector('#reference-toggle')?.setAttribute('aria-expanded','true');
   renderReference();
   document.dispatchEvent(new CustomEvent('vektor:reference', {detail:{topic:current.topic, subjectId:current.subjectId, exam:current.exam}}));
-  drawerSearch?.focus({preventScroll:true});
+  if (!window.matchMedia?.('(pointer: coarse)').matches) drawerSearch?.focus({preventScroll:true});
 }
 function closeReference() {
   if (!drawer) return;
@@ -193,8 +222,26 @@ document.querySelectorAll('[data-reference-tab]').forEach(tab => tab.addEventLis
 }));
 document.addEventListener('vektor:question', event => {
   const question = event.detail?.question || {};
+  const wasExam = current.exam;
   current = {subjectId:question.subjectId || 'math', topic:question.topic || '', topicTitle:question.topicTitle || question.topic || 'Поточна тема', exam:Boolean(event.detail?.exam)};
-  if (topicTab) { topicTab.hidden = current.exam; if (current.exam && referenceTab === 'topic') referenceTab = 'exam'; }
+  const geminiTab = document.querySelector('[data-reference-tab="gemini"]');
+  if (topicTab) topicTab.hidden = current.exam;
+  if (geminiTab) geminiTab.hidden = current.exam;
+  if (current.exam && referenceTab !== 'exam') {
+    referenceTab = 'exam';
+    document.querySelectorAll('[data-reference-tab]').forEach(item => {
+      const active = item.dataset.referenceTab === 'exam';
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+  } else if (wasExam && !current.exam && referenceTab === 'exam') {
+    referenceTab = 'topic';
+    document.querySelectorAll('[data-reference-tab]').forEach(item => {
+      const active = item.dataset.referenceTab === 'topic';
+      item.classList.toggle('active', active);
+      item.setAttribute('aria-selected', String(active));
+    });
+  }
   if (!drawer?.hidden) renderReference();
 });
 document.addEventListener('vektor:page', event => {
@@ -204,7 +251,7 @@ document.addEventListener('vektor:page', event => {
 });
 document.addEventListener('keydown', event => {
   if (!drawer?.hidden && event.key === 'Tab') {
-    const focusable = [...drawer.querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+    const focusable = [...drawer.querySelectorAll('button:not([disabled]),input:not([disabled]),summary,a[href],[tabindex]:not([tabindex="-1"])')];
     if (focusable.length) {
       const first = focusable[0], last = focusable[focusable.length - 1];
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
@@ -216,7 +263,10 @@ document.addEventListener('keydown', event => {
   if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
   if (event.key === 'Escape' && document.body.dataset.focus === 'true') setFocus(false);
   if (event.key.toLowerCase() === 'f' && practice?.classList.contains('active')) { event.preventDefault(); setFocus(document.body.dataset.focus !== 'true'); }
-  if (event.key.toLowerCase() === 'd' && practice?.classList.contains('active')) { event.preventDefault(); openReference(); }
+  if (event.key.toLowerCase() === 'd' && practice?.classList.contains('active')) {
+    if (current.exam && current.subjectId !== 'math') return;
+    event.preventDefault(); openReference();
+  }
 });
 
 try { setFocus(localStorage.getItem('vektor-focus-mode') === '1' && practice?.classList.contains('active')); } catch { setFocus(false); }

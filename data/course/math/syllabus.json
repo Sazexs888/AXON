@@ -83,7 +83,8 @@
         "math.functions.08",
         "math.functions.09",
         "math.functions.10",
-        "math.functions.11"
+        "math.functions.11",
+        "math.functions.12"
       ]
     },
     {
@@ -513,6 +514,19 @@
       "id": "math.functions.11",
       "title": "Дослідження функції за похідною",
       "goal": "Ти зможеш знаходити проміжки монотонності й точки екстремуму в простих задачах.",
+      "prerequisites": [
+        "math.functions.10"
+      ],
+      "program_refs": [
+        "math.program.functions"
+      ],
+      "estimated_minutes": 30,
+      "status": "draft"
+    },
+    {
+      "id": "math.functions.12",
+      "title": "Первісна, визначений інтеграл і площа криволінійної трапеції",
+      "goal": "Ти зможеш знаходити первісну та обчислювати площу криволінійної трапеції за формулою Ньютона — Лейбніца.",
       "prerequisites": [
         "math.functions.10"
       ],

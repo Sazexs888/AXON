@@ -8,11 +8,12 @@ export function createDelegatedEvents(ctx) {
   function bindEventsE() {
     $('#lesson-prev').addEventListener('click', () => { if (ctx.lessonView) ctx.goLessonStep(ctx.lessonView.step - 1); });
     $('#lesson-next').addEventListener('click', () => { if (ctx.lessonView) ctx.goLessonStep(ctx.lessonView.step + 1); });
-    ['#log-subject', '#log-topic', '#log-period', '#log-type'].forEach(id => $(id).addEventListener('change', ctx.renderErrorLog));
+    $('#log-subject')?.addEventListener('change', () => { if ($('#log-topic')) $('#log-topic').value = ''; ctx.renderErrorLog(); });
+    ['#log-topic', '#log-period', '#log-type'].forEach(id => $(id).addEventListener('change', ctx.renderErrorLog));
     $('#clear-log').addEventListener('click', ctx.clearErrorLog);
     // Delegated: these buttons are re-rendered often (feedback, topic list, error log).
     document.addEventListener('click', async event => {
-      const el = event.target.closest('[data-open-lesson],[data-diagnostic],[data-practice-topic],[data-extra-practice-topic],[data-exam-jump],[data-exam-finish],[data-exam-nav-toggle],[data-exam-review],[data-lesson-step],[data-page-link],[data-open-question],[data-open-card-search],[data-page],[data-hub-action],[data-subject],[data-placement-next],[data-weak-topic],[data-placement-practice],[data-placement-plan],[data-route-topic],[data-zero-start],[data-zero-resume],[data-zero-cancel],[data-official-topic],#restart-placement');
+      const el = event.target.closest('[data-open-lesson],[data-diagnostic],[data-practice-topic],[data-extra-practice-topic],[data-exam-jump],[data-exam-finish],[data-exam-nav-toggle],[data-exam-review],[data-lesson-step],[data-page-link],[data-open-question],[data-open-similar],[data-open-card-search],[data-page],[data-hub-action],[data-subject],[data-placement-next],[data-weak-topic],[data-placement-practice],[data-placement-plan],[data-route-topic],[data-zero-start],[data-zero-resume],[data-zero-cancel],[data-official-topic],#restart-placement');
       if (!el) return;
       if (el.hasAttribute('data-exam-jump')) ctx.jumpToExamQuestion(Number(el.dataset.examJump));
       else if (el.hasAttribute('data-exam-finish')) ctx.requestFinishExam();
@@ -71,16 +72,43 @@ export function createDelegatedEvents(ctx) {
           if (subjectId === 'english' && !await ctx.ensureEnglishVocabularyContent()) return;
           ctx.navigate('cards'); ctx.cards.selectSubjectDeck(subjectId);
         }
-        else if (action === 'summaries') ctx.navigate('summaries');
-        else if (action === 'progress') { ctx.progressSubjectFilter = subjectId; $('#progress-subject').value = subjectId; ctx.navigate('insights'); }
+        else if (action === 'vocab') {
+          if (!await ctx.ensureEnglishVocabularyContent()) return;
+          ctx.navigate('vocab');
+        }
+        else if (action === 'summaries') {
+          const subjectTitle = ctx.getSubject(subjectId)?.title || '';
+          ctx.navigate('summaries');
+          const filter = $('#summary-filter');
+          if (filter && subjectTitle) { filter.value = subjectTitle; ctx.renderSummaries(subjectTitle); }
+        }
+        else if (action === 'progress') {
+          ctx.progressSubjectFilter = subjectId;
+          if ($('#progress-subject')) $('#progress-subject').value = subjectId;
+          if ($('#km-subject')) $('#km-subject').value = subjectId;
+          ctx.navigate('insights');
+        }
       }
       else if (el.dataset.page) {
-        if (['cards', 'search'].includes(el.dataset.page) && !await ctx.ensureEnglishVocabularyContent()) return;
+        if (['cards', 'vocab', 'search'].includes(el.dataset.page) && !await ctx.ensureEnglishVocabularyContent()) return;
         // These screens used to wait for all 47 banks (~19 MB, >1 min on a slow phone) before opening.
         // Now the screen opens immediately and fills in as banks arrive (search re-runs itself on load).
         const page = el.dataset.page;
         ctx.navigate(page);
         if (page === 'search' || page === 'diagnostics') void ctx.ensureAllOfficialContent().then(ok => { if (ok && page === 'diagnostics' && $('#page-diagnostics')?.classList.contains('active')) ctx.renderDiagnosticCenter(); });
+      }
+      else if (el.dataset.openSimilar) {
+        if (!await ctx.ensureAllOfficialContent()) return;
+        const q = ctx.questionById(el.dataset.openSimilar); if (!q) return;
+        ctx.selectedSubject = q.subjectId; ctx.setMode('learn');
+        ctx.startPractice(q.subjectId, q.topic);
+        const qSkills = new Set(q.skills || []);
+        const similar = ctx.questionPool.find(x => x.id !== q.id && (x.skills || []).some(s => qSkills.has(s))) || ctx.questionPool.find(x => x.id !== q.id);
+        if (similar) {
+          ctx.questionPool = [similar, ...ctx.questionPool.filter(x => x.id !== similar.id)];
+          ctx.poolIndex = 0;
+        }
+        ctx.showQuestion(); ctx.requestReveal(); ctx.navigate('practice');
       }
       else if (el.dataset.openQuestion) {
         if (!await ctx.ensureAllOfficialContent()) return;
@@ -139,26 +167,30 @@ export function createDelegatedEvents(ctx) {
       // Opening a variant can take seconds on a slow phone (bank + mock files): show that the tap registered.
       b.classList.add('is-loading'); b.setAttribute('aria-busy', 'true');
       const unbusy = () => { b.classList.remove('is-loading'); b.removeAttribute('aria-busy'); };
-      setTimeout(unbusy, 20000);
-      const examSubject = mode.startsWith('officialExam') ? mode.slice('officialExam'.length).toLowerCase() : (mode.startsWith('mockMath') ? 'math' : mode.startsWith('mockEnglish') ? 'english' : mode.startsWith('mockUkrainian') ? 'ukrainian' : mode.startsWith('mockHistory') ? 'history' : null);
-      if (ctx.pilotRequested && examSubject && !isPilotSubjectInScope(examSubject)) { showToast('У пілоті доступний лише предмет математика.'); return; }
-      if (!await ctx.ensureSubjectContent(examSubject || ctx.selectedSubject) || stale()) return;
-      if ((mode.startsWith('mockMath') || mode.startsWith('mockEnglish') || mode.startsWith('mockUkrainian') || mode.startsWith('mockHistory'))) {
-        const subject = examSubject || ctx.selectedSubject;
-        if (ctx.content.ensureVektor1Mocks) await ctx.content.ensureVektor1Mocks(subject);
-        if (ctx.content.ensureGeminiPack2Mocks) await ctx.content.ensureGeminiPack2Mocks(subject);
-        if (stale()) return;
+      const busyTimer = setTimeout(unbusy, 20000);
+      try {
+        const examSubject = mode.startsWith('officialExam') ? mode.slice('officialExam'.length).toLowerCase() : (mode.startsWith('mockMath') ? 'math' : mode.startsWith('mockEnglish') ? 'english' : mode.startsWith('mockUkrainian') ? 'ukrainian' : mode.startsWith('mockHistory') ? 'history' : null);
+        if (ctx.pilotRequested && examSubject && !isPilotSubjectInScope(examSubject)) { showToast('У пілоті доступний лише предмет математика.'); return; }
+        if (!await ctx.ensureSubjectContent(examSubject || ctx.selectedSubject) || stale()) return;
+        if ((mode.startsWith('mockMath') || mode.startsWith('mockEnglish') || mode.startsWith('mockUkrainian') || mode.startsWith('mockHistory'))) {
+          const subject = examSubject || ctx.selectedSubject;
+          if (ctx.content.ensureVektor1Mocks) await ctx.content.ensureVektor1Mocks(subject);
+          if (ctx.content.ensureGeminiPack2Mocks) await ctx.content.ensureGeminiPack2Mocks(subject);
+          if (stale()) return;
+        }
+        if (examSubject === 'math' && ctx.content.ensureOfficialMathLoaded) {
+          try { await ctx.content.ensureOfficialMathLoaded(2026); }
+          catch (error) { console.error('Не вдалося завантажити банк математики НМТ-2026', error); showToast('Не вдалося завантажити банк математики. Перевір з’єднання й спробуй ще раз.'); return; }
+        }
+        const officialYear = mode.startsWith('officialMath') ? Number(mode.slice('officialMath'.length)) : null;
+        if (officialYear && ctx.content.ensureOfficialMathLoaded) {
+          try { await ctx.content.ensureOfficialMathLoaded(officialYear); }
+          catch (error) { console.error('Не вдалося завантажити офіційний математичний банк', error); showToast('Не вдалося завантажити завдання. Перевір з’єднання й спробуй ще раз.'); return; }
+        }
+      } finally {
+        clearTimeout(busyTimer);
+        unbusy();
       }
-      if (examSubject === 'math' && ctx.content.ensureOfficialMathLoaded) {
-        try { await ctx.content.ensureOfficialMathLoaded(2026); }
-        catch (error) { console.error('Не вдалося завантажити банк математики НМТ-2026', error); showToast('Не вдалося завантажити банк математики. Перевір з’єднання й спробуй ще раз.'); return; }
-      }
-      const officialYear = mode.startsWith('officialMath') ? Number(mode.slice('officialMath'.length)) : null;
-      if (officialYear && ctx.content.ensureOfficialMathLoaded) {
-        try { await ctx.content.ensureOfficialMathLoaded(officialYear); }
-        catch (error) { console.error('Не вдалося завантажити офіційний математичний банк', error); showToast('Не вдалося завантажити завдання. Перевір з’єднання й спробуй ще раз.'); return; }
-      }
-      unbusy();
       if (stale()) return;
       ctx.setMode(mode);
       if (mode === 'exam') ctx.startExam();

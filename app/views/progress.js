@@ -45,7 +45,7 @@ export function createProgressView({$, getState, getContent, emptyStateMarkup,
     }
     $('#activity-heatmap').innerHTML = days.join('');
     const activeDays = [...byDay.values()].filter(count => count > 0).length;
-    $('#activity-heatmap').setAttribute('aria-label', `Календар активності за 12 тижнів. Активні ${pluralUk(activeDays, ['день', 'дні', 'днів'])}: ${activeDays}.`);
+    $('#activity-heatmap').setAttribute('aria-label', `Календар активності за 12 тижнів. ${pluralUk(activeDays, ['Активний день', 'Активні дні', 'Активних днів'])}: ${activeDays}.`);
     const activity = activitySummary(state.attempts, new Date(), state.studyEvents);
     const lessonSubjects = new Set(state.attempts.filter(attempt => attempt.mode === 'lesson').map(attempt => attempt.subject));
     const reviews = Object.values(state.cardSchedule).reduce((total, row) => total + Number(row.reviews || 0), 0);
@@ -77,7 +77,7 @@ export function createProgressView({$, getState, getContent, emptyStateMarkup,
       const percent = row.maxScore ? Math.round(100 * Number(row.score) / Number(row.maxScore)) : 0;
       const when = new Date(Number(row.finishedAt)).toLocaleString('uk-UA', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'});
       const label = mistakes && skipped ? 'Розібрати помилки й пропущені' : skipped ? 'Розв’язати пропущені' : 'Повторити помилки';
-      return `<article class="exam-history-row"><div class="exam-history-copy"><b>${escapeHTML(row.title || 'Пробний НМТ')}</b><span class="exam-history-meta">${escapeHTML(row.subjectTitle || '')}</span><small>${escapeHTML(when)} · ${Math.max(1, Math.round(Number(row.seconds) / 60))} хв${skipped ? ` · без відповіді: ${skipped}` : ''}</small></div><div class="exam-history-score"><strong>${row.score} з ${row.maxScore}</strong><small>${percent}% тестових балів</small></div>${mistakes || skipped ? `<button class="lesson-link" data-exam-review="${escapeAttr(row.id)}">${label}</button>` : '<span class="muted">Без помилок</span>'}</article>`;
+      return `<article class="exam-history-row"><div class="exam-history-copy"><b>${escapeHTML(row.title || 'Пробний НМТ')}</b><span class="exam-history-meta">${escapeHTML(row.subjectTitle || '')}</span><small>${escapeHTML(when)} · ${Math.max(1, Math.round(Number(row.seconds) / 60))} хв${skipped ? ` · без відповіді: ${skipped}` : ''}</small></div><div class="exam-history-score"><strong>${Number(row.score) || 0} з ${Number(row.maxScore) || 0}</strong><small>${percent}% тестових балів</small></div>${mistakes || skipped ? `<button class="lesson-link" data-exam-review="${escapeAttr(row.id)}">${label}</button>` : '<span class="muted">Без помилок</span>'}</article>`;
     }).join('') : emptyStateMarkup('Пробників ще немає', 'Завершений варіант зʼявиться тут із балами та часом.', 'Відкрити пробні НМТ', 'practice');
   }
 

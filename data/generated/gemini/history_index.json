@@ -31,8 +31,8 @@
     },
     "hist.people": {
       "file": "history/hist_people.json",
-      "count": 211,
-      "bytes": 523574
+      "count": 232,
+      "bytes": 648745
     },
     "hist.periods": {
       "file": "history/hist_periods.json",
@@ -48,7 +48,27 @@
       "file": "history/hist_statehood.json",
       "count": 1130,
       "bytes": 2782279
+    },
+    "hist.people_77": {
+      "file": "history/hist_people_77.json",
+      "count": 42,
+      "bytes": 101707
+    },
+    "hist.people_79": {
+      "file": "history/hist_people_79.json",
+      "count": 40,
+      "bytes": 108955
+    },
+    "hist.people_80": {
+      "file": "history/hist_people_80.json",
+      "count": 38,
+      "bytes": 92051
+    },
+    "hist.people_81": {
+      "file": "history/hist_people_81.json",
+      "count": 42,
+      "bytes": 92136
     }
   },
-  "count": 2200
+  "count": 2383
 }

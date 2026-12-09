@@ -40,11 +40,20 @@ test('research recommender variants match Python on the shared synthetic fixture
 
 test('mastered topics leave the top until 3, 7, then 14 day review is due', () => {
   const now = Date.UTC(2026, 10, 7);
-  const rows = [0, 1, 2].map(day => ({topic: 'x', correct: true, mode: 'learn', timestamp: now - (2 - day) * 86400000}));
-  assert.deepEqual(masteryReviewStatus(rows, 'x', {p: .9, n: 3}, now), {mastered: true, due: false, dueAt: now + 3 * 86400000, intervalDays: 3});
+  // Section V: mastery requires p >= 0.8, >= 4/5 recent correct, and last 2 correct (3 answers are no longer enough).
+  const rows = [0, 1, 2, 3].map(day => ({topic: 'x', correct: true, mode: 'learn', timestamp: now - (3 - day) * 86400000}));
+  assert.deepEqual(masteryReviewStatus(rows, 'x', {p: .9, n: 4}, now), {mastered: true, due: false, dueAt: now + 3 * 86400000, intervalDays: 3});
   const reviewed = [...rows, {topic: 'x', correct: true, mode: 'learn', timestamp: now + 3 * 86400000}];
-  assert.deepEqual(masteryReviewStatus(reviewed, 'x', {p: .95, n: 4}, now + 8 * 86400000), {mastered: true, due: false, dueAt: now + 10 * 86400000, intervalDays: 7});
-  assert.equal(masteryReviewStatus(rows, 'x', {p: .9, n: 3}, now + 4 * 86400000).due, true);
+  assert.deepEqual(masteryReviewStatus(reviewed, 'x', {p: .95, n: 5}, now + 8 * 86400000), {mastered: true, due: false, dueAt: now + 10 * 86400000, intervalDays: 7});
+  assert.equal(masteryReviewStatus(rows, 'x', {p: .9, n: 4}, now + 4 * 86400000).due, true);
+});
+
+test('honest mastery rejects 1,0,1,1,0,0 and accepts 1,1,1,1,1', () => {
+  const now = Date.UTC(2026, 10, 7);
+  const noisy = [true, false, true, true, false, false].map((correct, i) => ({topic: 'x', correct, mode: 'learn', timestamp: now - (6 - i) * 86400000}));
+  assert.equal(masteryReviewStatus(noisy, 'x', {p: .88, n: noisy.length}, now).mastered, false);
+  const solid = [true, true, true, true, true].map((correct, i) => ({topic: 'x', correct, mode: 'learn', timestamp: now - (5 - i) * 86400000}));
+  assert.equal(masteryReviewStatus(solid, 'x', {p: .92, n: solid.length}, now).mastered, true);
 });
 
 test('mastery review does not call a topic mastered after many errors and a short lucky streak', () => {

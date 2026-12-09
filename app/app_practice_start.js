@@ -107,10 +107,11 @@ export function createPracticeStarts(ctx) {
 
   async function startTopicTest() {
     cancelPendingStarts();
+    const req = ctx.practiceRequest;
     const subject = ctx.getSubject($('#quiz-subject').value);
     const topicIds = [...$('#quiz-topic').selectedOptions].map(o => o.value);
     if (!subject || !topicIds.length) { showToast('Обери принаймні одну тему.'); return; }
-    if (!await ctx.ensureSubjectContent(subject.id)) return;
+    if (!await ctx.ensureSubjectContent(subject.id) || req !== ctx.practiceRequest) return;
     const loadedSubject = ctx.getSubject(subject.id);
     const questions = loadedSubject.questions.map(q => ({...q, subjectId: loadedSubject.id}));
     ctx.questionPool = selectTopicQuiz(questions, topicIds, Number($('#quiz-count').value));
@@ -157,11 +158,24 @@ export function createPracticeStarts(ctx) {
       const masteryByTopic = new Map(ctx.allTopics().map(topic => [topic.id, ctx.getMastery(topic)]));
       const grouped = new Map();
       for (const item of eligible) { const rows = grouped.get(item.topic) || []; rows.push(item); grouped.set(item.topic, rows); }
+      const diffPref = $('#practice-difficulty')?.value || 'adaptive';
       const weakFirst = [...grouped.entries()].sort((a, b) => {
         const ma = masteryByTopic.get(a[0]), mb = masteryByTopic.get(b[0]);
         return (ma?.n ? ma.p : ctx.bkt.p_init) - (mb?.n ? mb.p : ctx.bkt.p_init);
       });
-      eligible = weakFirst.flatMap(([, rows]) => randomSample(rows, rows.length));
+      if (diffPref !== 'adaptive') {
+        const targetDiff = Number(diffPref);
+        const exactAll = weakFirst.flatMap(([, rows]) => randomSample(rows.filter(q => ctx.difficultyLevel(q) === targetDiff), rows.length));
+        const nearAll = weakFirst.flatMap(([, rows]) => randomSample(rows, rows.length).sort((a, b) => Math.abs(ctx.difficultyLevel(a) - targetDiff) - Math.abs(ctx.difficultyLevel(b) - targetDiff)));
+        eligible = exactAll.length ? [...exactAll, ...nearAll.filter(q => ctx.difficultyLevel(q) !== targetDiff)] : nearAll;
+      } else {
+        eligible = weakFirst.flatMap(([tId, rows]) => {
+          const m = masteryByTopic.get(tId);
+          const p = m?.n ? m.p : ctx.bkt.p_init;
+          const targetDiff = p < 0.45 ? 1 : (p < 0.75 ? 2 : 3);
+          return randomSample(rows, rows.length).sort((a, b) => Math.abs(ctx.difficultyLevel(a) - targetDiff) - Math.abs(ctx.difficultyLevel(b) - targetDiff));
+        });
+      }
     }
     if (mode === 'mistakes') {
       const failedIds = latestWrongQuestionIds(ctx.state.attempts, ctx.state.errorLogClearedAt || 0);
@@ -171,10 +185,25 @@ export function createPracticeStarts(ctx) {
     } else if (mode === 'flashcards') {
       ctx.questionPool = practice;
     } else if (mode === 'random20') {
-      // Five per subject, so the set really covers all four subjects.
+      // Five per subject, balanced by difficulty (or filtered to chosen difficulty).
+      const diffPref = $('#practice-difficulty')?.value || 'adaptive';
       const bySubject = new Map();
       for (const q of allPractice) { const rows = bySubject.get(q.subjectId) || []; rows.push(q); bySubject.set(q.subjectId, rows); }
-      const picked = [...bySubject.values()].flatMap(rows => randomSample(rows, 5));
+      const picked = [...bySubject.values()].flatMap(rows => {
+        if (diffPref !== 'adaptive') {
+          const exact = rows.filter(q => ctx.difficultyLevel(q) === Number(diffPref));
+          if (exact.length >= 5) return randomSample(exact, 5);
+        }
+        const d1 = randomSample(rows.filter(q => ctx.difficultyLevel(q) === 1), 2);
+        const d2 = randomSample(rows.filter(q => ctx.difficultyLevel(q) === 2), 2);
+        const d3 = randomSample(rows.filter(q => ctx.difficultyLevel(q) === 3), 1);
+        const mix = [...d1, ...d2, ...d3];
+        if (mix.length < 5) {
+          const seen = new Set(mix.map(x => x.id));
+          mix.push(...randomSample(rows.filter(x => !seen.has(x.id)), 5 - mix.length));
+        }
+        return mix.slice(0, 5);
+      });
       const rest = allPractice.filter(q => !picked.includes(q));
       ctx.questionPool = randomSample([...picked, ...randomSample(rest, Math.max(0, 20 - picked.length))], 20);
     } else {

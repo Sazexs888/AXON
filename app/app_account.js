@@ -41,7 +41,7 @@ export function createAccountUi(ctx, {vault = createVault({config: PILOT_CLOUD})
 
   function setBusy(value, label = '') {
     busy = value;
-    for (const id of ['#account-enter-submit', '#account-upload', '#account-download', '#account-delete', '#account-create', '#account-restore']) {
+    for (const id of ['#account-enter-submit', '#account-upload', '#account-download', '#account-signout', '#account-delete', '#account-create', '#account-restore']) {
       const button = $(id); if (button) button.disabled = value;
     }
     if (label) $('#account-status').textContent = label;
@@ -167,7 +167,7 @@ export function createAccountUi(ctx, {vault = createVault({config: PILOT_CLOUD})
     $('#account-download').addEventListener('click', () => withAccount(async account => {
       const result = await download(account);
       if (!result.found) return 'empty';
-      writeAccount({...account, version: result.version});
+      if (result.replaced) writeAccount({...account, version: result.version, syncedAt: new Date().toISOString()});
       return null; // restoreBackup already told the learner whether progress was replaced
     }, () => 'У хмарі ще немає збереженого прогресу.'));
     $('#account-signout').addEventListener('click', async () => {

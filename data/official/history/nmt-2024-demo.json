@@ -934,7 +934,9 @@
       "pilot_scope": false,
       "original_prompt": "18 Що призвело до виникнення в Українській РСР явища, на якому акцентує увагу карикатура?",
       "review_note": "Словесний опис звірено із зображенням на сторінці 6 PDF; учитель може перевірити точність історичного тлумачення.",
-      "stimulus_id": "official-nmt24-history-stimulus-store-cartoon"
+      "stimulus_id": "official-nmt24-history-stimulus-store-cartoon",
+      "illustration_alt": "Схематична карикатура: черга до порожніх полиць у радянському магазині періоду застою",
+      "illustration_svg": "<svg role=\"img\" aria-label=\"Схематична карикатура: черга до порожніх полиць у радянському магазині періоду застою\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\"><rect width=\"360\" height=\"180\" rx=\"12\" fill=\"#f8fafc\"/><text x=\"180\" y=\"26\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">Карикатура: дефіцит товарів (період «застою»)</text><rect x=\"30\" y=\"45\" width=\"130\" height=\"95\" fill=\"none\" stroke=\"#0f172a\" stroke-width=\"2\"/><line x1=\"30\" y1=\"75\" x2=\"160\" y2=\"75\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><line x1=\"30\" y1=\"108\" x2=\"160\" y2=\"108\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"95\" y=\"65\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#64748b\">ПОРОЖНІ ПОЛИЦІ</text><text x=\"95\" y=\"96\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#dc2626\">ТОВАРУ НЕМАЄ</text><rect x=\"200\" y=\"55\" width=\"130\" height=\"85\" rx=\"8\" fill=\"#e2e8f0\" stroke=\"#0f172a\" stroke-width=\"1.5\"/><text x=\"265\" y=\"88\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#0f172a\">ЧЕРГА ПОКУПЦІВ</text><text x=\"265\" y=\"112\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#334155\">«Займайте чергу!»</text></svg>"
     },
     {
       "id": "official-nmt24-history-19",
@@ -1071,12 +1073,14 @@
       "pilot_scope": false,
       "original_prompt": "20 Яке поняття треба використати, визначаючи головну ідею карикатури? А   «геноцид»",
       "review_note": "Авторський словесний опис карикатури додано за зображенням на сторінці 7 PDF; бажано підтвердити відповідність опису вчителем історії.",
-      "stimulus_id": "official-nmt24-history-stimulus-crimea-cartoon"
+      "stimulus_id": "official-nmt24-history-stimulus-crimea-cartoon",
+      "illustration_alt": "Схематична карикатура: політичні події довкола Криму",
+      "illustration_svg": "<svg role=\"img\" aria-label=\"Схематична карикатура: політичні події довкола Криму\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 180\"><rect width=\"360\" height=\"180\" rx=\"12\" fill=\"#f8fafc\"/><text x=\"180\" y=\"28\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#0f172a\">Політична карикатура (Крим, 1990-ті — 2014)</text><polygon points=\"110,60 220,55 265,95 195,145 125,120\" fill=\"#dbeafe\" stroke=\"#0284c7\" stroke-width=\"2\"/><text x=\"185\" y=\"102\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#0f172a\">КРИМ</text><text x=\"180\" y=\"165\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#475569\">Див. текст умови завдання</text></svg>"
     },
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1158,7 +1162,7 @@
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1237,7 +1241,7 @@
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1316,7 +1320,7 @@
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 4,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1395,7 +1399,7 @@
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],
@@ -1474,7 +1478,7 @@
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "skills": [],
       "skills_source": "claude_estimate",
@@ -1556,7 +1560,7 @@
     {
       "format_year": 2024,
       "points": 1,
-      "max_score": 1,
+      "max_score": 3,
       "verified": "key_only",
       "topic": "hist.periods",
       "skills": [],

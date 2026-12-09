@@ -10,33 +10,29 @@ import { attachSpaceFx, spawnRewardParticles, isReducedMotion } from './space_fx
 import { showBubble } from './bubble.js';
 import { ensurePetStyles } from './pet_styles.js';
 
-import atomik from './atomik.js';
+export const PET_IDS = ['atomik', 'sigma', 'teabit', 'planetka', 'kometa', 'chorna_dira', 'molekula', 'sonechko'];
+export const PET_REGISTRY = {};
+const PET_PENDING = new Map();
 
-// Only the default character ships with the first load; the other eight (~38 KB
-// each) are fetched when chosen. createPet() falls back to Atomik until then.
-export const PET_REGISTRY = { atomik };
-const PET_LOADERS = {
-  sigma: () => import('./sigma.js'),
-  teabit: () => import('./teabit.js'),
-  planetka: () => import('./planetka.js'),
-  kometa: () => import('./kometa.js'),
-  chorna_dira: () => import('./chorna_dira.js'),
-  molekula: () => import('./molekula.js'),
-  sonechko: () => import('./sonechko.js')
-};
-export const PET_IDS = ['atomik', ...Object.keys(PET_LOADERS)];
-
-/** Resolves once the character's data is in PET_REGISTRY (unknown ids → Atomik). */
+/** Resolves once the character's JSON data is in PET_REGISTRY (unknown ids -> Atomik). */
 export async function loadPetData(id) {
-  if (PET_REGISTRY[id]) return PET_REGISTRY[id];
-  const loader = PET_LOADERS[id];
-  if (!loader) return PET_REGISTRY.atomik;
-  try {
-    PET_REGISTRY[id] = (await loader()).default;
-    return PET_REGISTRY[id];
-  } catch {
-    return PET_REGISTRY.atomik;
-  }
+  const key = PET_IDS.includes(id) ? id : 'atomik';
+  if (PET_REGISTRY[key]) return PET_REGISTRY[key];
+  if (PET_PENDING.has(key)) return PET_PENDING.get(key);
+  const task = (async () => {
+    try {
+      const response = await fetch(new URL(`./${key}.json`, import.meta.url));
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      PET_REGISTRY[key] = await response.json();
+      return PET_REGISTRY[key];
+    } catch {
+      return PET_REGISTRY.atomik || (key !== 'atomik' ? loadPetData('atomik') : null);
+    } finally {
+      PET_PENDING.delete(key);
+    }
+  })();
+  PET_PENDING.set(key, task);
+  return task;
 }
 
 const STORAGE_KEY = 'vector_pet_corner_v1';

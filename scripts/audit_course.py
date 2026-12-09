@@ -98,6 +98,8 @@ def main():
      errors.append(f"{lid}/{q.get('id','?')}: doubled backslash inside KaTeX formula")
    step_texts.append(' '.join(norm(x) for x in exp.get('steps',[])))
    if len(wrong)!=max(0,len(ch)-1): errors.append(f"{lid}/{q.get('id','?')}: wrong_options count mismatch")
+   for wi, wtxt in enumerate(wrong):
+    if len(str(wtxt).strip()) < 20: warns.append(f"{lid}/{q.get('id','?')}: short wrong_options[{wi}] (<20 chars)")
    if len(set(norm(x) for x in wrong))<len(wrong): errors.append(f"{lid}/{q.get('id','?')}: duplicate wrong-option notes")
    wrong_indices=[i for i in range(len(ch)) if i != q.get('answer')]
    if len(wrong)==len(wrong_indices):

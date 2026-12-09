@@ -1,0 +1,15 @@
+{
+  "_instructions": "Заповнює людина з офіційних PDF УЦОЯО: для кожного bank_id вкажіть ключі {question_id: expected_answer}. Порожній об'єкт означає, що банк ще не звірено.",
+  "banks": {
+    "nmt-2026-demo": {
+      "subject": "math",
+      "source_pdf": "УЦОЯО НМТ-2026 демоваріант",
+      "keys": {}
+    },
+    "nmt-2024-demo": {
+      "subject": "math",
+      "source_pdf": "УЦОЯО НМТ-2024 демоваріант",
+      "keys": {}
+    }
+  }
+}
