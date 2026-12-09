@@ -292,12 +292,14 @@ def render_docx(blocks) -> bytes:
                 '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
                 "</w:body></w:document>")
     buffer = io.BytesIO()
-    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+    # Stored (uncompressed) members: deflate output differs between zlib builds (Windows,
+    # CI Linux), so a compressed file made on one machine never passed --check on another.
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_STORED) as archive:
         for name, data in (("[Content_Types].xml", _CONTENT_TYPES), ("_rels/.rels", _RELS),
                            ("word/_rels/document.xml.rels", _DOC_RELS), ("word/styles.xml", _DOCX_STYLES),
                            ("word/document.xml", document)):
             info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))  # fixed time: reproducible bytes for --check
-            info.compress_type = zipfile.ZIP_DEFLATED
+            info.compress_type = zipfile.ZIP_STORED
             archive.writestr(info, data.encode("utf-8"))
     return buffer.getvalue()
 

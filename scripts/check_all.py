@@ -53,7 +53,8 @@ def main() -> int:
     ]
     for path in app_javascript_files():
         jobs.append((f'JS syntax {path.name}', ['node', '--check', str(path)]))
-    jobs.append(('Node tests', ['node', '--test', 'tests/*.test.mjs']))
+    # Expand the glob here: Node 20 (used in CI) does not expand 'tests/*.test.mjs' itself.
+    jobs.append(('Node tests', ['node', '--test', *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'tests').glob('*.test.mjs'))]))
     with tempfile.TemporaryDirectory(prefix='vektor-check-all-') as temp:
         if not args.skip_simulation:
             cfg = json.loads((ROOT / 'docs/sim/config.json').read_text(encoding='utf-8'))
