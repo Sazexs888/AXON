@@ -74,12 +74,12 @@ python3 scripts/check_all.py --skip-simulation
 
 ## Ліцензія та джерела
 
-- **Код** — MIT (див. [LICENSE](LICENSE)).
-- **Авторський навчальний контент** (уроки, пояснення, згенеровані завдання) — CC BY-NC 4.0: можна використовувати для навчання з посиланням на AXON, але не комерційно.
+- **Код, дизайн і авторський контент** (уроки, пояснення, згенеровані завдання, граф навичок) — © 2026 Козачук Максим, **усі права захищені** (див. [LICENSE](LICENSE)). Код відкрито для перегляду журі МАН і вчителями; копіювання, розміщення копій і комерційне використання — лише з письмової згоди автора. Назва та логотип AXON — фірмове позначення автора.
+- Версії до 12.12.2026 поширювалися за MIT (код) і CC BY-NC 4.0 (контент); для вже отриманих копій тих версій ці ліцензії зберігаються.
 - **Офіційні завдання ЗНО/НМТ** належать УЦОЯО. Вони включені з посиланням на джерело в навчальних цілях і не підпадають під ліцензії вище. Перелік джерел — у [docs/SOURCES.md](docs/SOURCES.md).
 - Частотні ранги NGSL 1.2 — Browne, Culligan & Phillips (CC BY-SA 4.0). KaTeX — MIT.
 - Частину контенту й коду створено з допомогою ШІ-асистентів (Claude, Codex, Gemini), а кожен етап перевірено автоматичними тестами й аудитом контенту. Журнал робіт — у `docs/WORK_JOURNAL_*.md`.
 
 ---
 
-**English summary.** AXON is a free, offline-capable PWA for Ukraine's national university entrance test (NMT). It tracks student knowledge per skill with Bayesian Knowledge Tracing, combines it with a prerequisite graph to recommend what to study next, and ships reproducible experiments: EM parameter recovery and a pre-registered model comparison. Code is MIT-licensed. The project is a Junior Academy of Sciences of Ukraine (MAN) research work, currently in open beta.
+**English summary.** AXON is a free, offline-capable PWA for Ukraine's national university entrance test (NMT). It tracks student knowledge per skill with Bayesian Knowledge Tracing, combines it with a prerequisite graph to recommend what to study next, and ships reproducible experiments: EM parameter recovery and a pre-registered model comparison. Source is visible for review; all rights reserved © 2026 Maksym Kozachuk (see LICENSE). Official site: https://axonnmt.com. The project is a Junior Academy of Sciences of Ukraine (MAN) research work, currently in open beta.

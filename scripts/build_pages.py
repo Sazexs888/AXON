@@ -60,6 +60,69 @@ def verify_pages(destination: Path) -> None:
         raise ValueError("PWA start_url/scope мають лишатися відносними для Pages-підпапки.")
 
 
+AUTHOR_NOTICE = "© 2026 Козачук Максим. AXON — усі права захищені. Копіювання заборонене. Офіційний сайт: https://axonnmt.com"
+
+
+def install_deploy_files(destination: Path) -> None:
+    """Copy Cloudflare Pages root files (_headers, robots.txt, .well-known/security.txt)."""
+    source = ROOT / "deploy"
+    for path in sorted(source.rglob("*")):
+        if path.is_file():
+            target = destination / path.relative_to(source)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+
+
+LOCAL_HOSTS_ALT = r"|localhost|127\.0\.0\.1|\[::1\]"
+
+
+def strip_local_hosts(app_out: Path) -> None:
+    """The deployed allowlist of official domains must not trust local addresses (dev runs from app/)."""
+    for name in ("pilot_config.js", "origin_guard.js"):
+        path = app_out / name
+        text = path.read_text(encoding="utf-8")
+        if text.count(LOCAL_HOSTS_ALT) != 1:
+            raise ValueError(f"Не знайшов локальні адреси у списку офіційних доменів: {name}")
+        path.write_text(text.replace(LOCAL_HOSTS_ALT, ""), encoding="utf-8")
+
+
+def stamp_authorship(app_out: Path) -> None:
+    """Put an authorship notice at the top of our own JS/CSS/HTML in the build (vendor code untouched)."""
+    for path in sorted(app_out.rglob("*")):
+        if not path.is_file() or "vendor" in path.relative_to(app_out).parts:
+            continue
+        suffix = path.suffix.lower()
+        if suffix not in {".js", ".css", ".html"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if AUTHOR_NOTICE in text:
+            continue
+        if suffix == ".js":
+            text = f"/* {AUTHOR_NOTICE} */\n" + text
+        elif suffix == ".css":
+            if text.startswith("@charset"):
+                continue
+            text = f"/* {AUTHOR_NOTICE} */\n" + text
+        else:
+            first, sep, rest = text.partition("\n")
+            if not first.lower().startswith("<!doctype") or not sep:
+                continue
+            text = f"{first}\n<!-- {AUTHOR_NOTICE} -->\n{rest}"
+        path.write_text(text, encoding="utf-8")
+
+
+def verify_deploy_files(destination: Path) -> None:
+    headers = (destination / "_headers").read_text(encoding="utf-8")
+    for required in ("frame-ancestors 'none'", "Strict-Transport-Security", "X-Content-Type-Options: nosniff", "/app/sw.js"):
+        if required not in headers:
+            raise ValueError(f"У _headers бракує обов'язкового правила: {required}")
+    if not (destination / ".well-known" / "security.txt").is_file() or not (destination / "robots.txt").is_file():
+        raise ValueError("У збірці бракує security.txt або robots.txt.")
+    for page in ("privacy.html", "terms.html"):
+        if not (destination / "app" / page).is_file():
+            raise ValueError(f"У збірці бракує сторінки {page}.")
+
+
 def build_pages(out: Path) -> None:
     from scripts.build_static import build as build_static
 
@@ -83,7 +146,11 @@ def build_pages(out: Path) -> None:
     (destination / "404.html").write_text(
         '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=app/">'
         '<title>AXON</title><a href="app/">Відкрити AXON</a>\n', encoding="utf-8")
+    install_deploy_files(destination)
+    strip_local_hosts(app_out)
+    stamp_authorship(app_out)
     verify_pages(destination)
+    verify_deploy_files(destination)
     manifest = {
         "format": "axon-github-pages-v1",
         "artifact": "dist/pages",

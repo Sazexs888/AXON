@@ -1,26 +1,47 @@
-MIT License
+AXON — власна (пропрієтарна) ліцензія
+Copyright © 2026 Козачук Максим Сергійович. Усі права захищені.
+Контакт: axonnmt@gmail.com · Офіційний сайт: https://axonnmt.com
 
-Copyright (c) 2026 Sazexs888 (AXON)
+1. Що охоплює ця ліцензія
+   Вихідний код, дизайн та інтерфейс застосунку AXON, граф навичок, авторські
+   пояснення, уроки, картки, згенеровані завдання, тексти, логотип і назва AXON
+   (далі — «Твір»), у версіях, опублікованих починаючи з 12 грудня 2026 року.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+2. Що дозволено без окремої згоди
+   а) користуватися застосунком на офіційному сайті https://axonnmt.com для
+      власного навчання;
+   б) переглядати вихідний код і дані з метою оцінювання наукової роботи
+      (журі та рецензенти МАН, учителі, науковий керівник), без копіювання
+      в інші проєкти;
+   в) цитувати невеликі фрагменти з посиланням на AXON і автора в наукових,
+      навчальних і журналістських цілях, у межах вільного використання за
+      Законом України «Про авторське право і суміжні права».
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+3. Що заборонено без письмової згоди автора
+   а) копіювати, поширювати, публікувати чи розміщувати Твір або його частини
+      на інших сайтах, у застосунках, ботах чи репозиторіях;
+   б) створювати похідні твори, клони, «дзеркала» і модифіковані версії;
+   в) використовувати Твір у комерційних цілях, зокрема продавати доступ до
+      нього чи до матеріалів, отриманих із нього;
+   г) масово завантажувати (скрапити) контент, а також використовувати його
+      для навчання моделей штучного інтелекту;
+   ґ) використовувати назву AXON, логотип і фірмовий стиль так, що це може
+      ввести людей в оману щодо походження продукту.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+4. Сторонні компоненти
+   Сторонні частини зберігають власні ліцензії і цією ліцензією не охоплюються:
+   KaTeX (MIT), шрифти Inter і Literata (SIL Open Font License 1.1),
+   частотні ранги NGSL 1.2 (Browne, Culligan & Phillips, CC BY-SA 4.0).
+   Офіційні завдання ЗНО/НМТ належать УЦОЯО і використані з посиланням
+   на джерело в навчальних цілях (див. docs/SOURCES.md).
 
----
-This license covers the source code only. Original educational content is
-licensed CC BY-NC 4.0; official ZNO/NMT tasks remain the property of UCEQA
-(УЦОЯО). See README.md and docs/SOURCES.md.
+5. Попередні версії
+   Версії, опубліковані до 12 грудня 2026 року, поширювалися за ліцензіями MIT
+   (код) і CC BY-NC 4.0 (контент); для вже отриманих копій тих версій ці
+   ліцензії зберігаються. Усі нові зміни поширюються лише за цією ліцензією.
+
+6. Без гарантій
+   Твір надається «як є», без будь-яких гарантій. Автор не відповідає за
+   результати НМТ чи інших іспитів.
+
+Щодо дозволів, співпраці чи порушень пишіть на axonnmt@gmail.com.
